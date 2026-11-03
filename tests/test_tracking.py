@@ -11,6 +11,7 @@ import yaml
 from fakes import make_video
 
 from visionflow import tracking
+from visionflow.model_registry import COCO_CLASS_MAP, COCO_NAMES, ModelSpec
 from visionflow.models import VehicleClass
 from visionflow.tracking import (
     TRACK_LOW_THRESH,
@@ -94,6 +95,14 @@ def test_non_vehicle_class_is_filtered():
     assert [(d.track_id, d.cls) for d in dets] == [(2, VehicleClass.car)]
 
 
+def test_custom_four_class_mapping():
+    b = boxes([1, 2], [2, 3], [0.9, 0.8], [[0, 0, 1, 1], [0, 0, 2, 2]])
+    mapping = {0: VehicleClass.car, 1: VehicleClass.bus,
+               2: VehicleClass.truck, 3: VehicleClass.motorcycle}
+    dets = _to_frame_result(0, 0.0, result(b), mapping).detections
+    assert [d.cls for d in dets] == [VehicleClass.truck, VehicleClass.motorcycle]
+
+
 def test_empty_result_gives_no_detections():
     assert _to_frame_result(0, 0.0, result(None)).detections == []
     empty = boxes([], [], [], [])
@@ -151,6 +160,7 @@ class FakeYOLO:
 
     def __init__(self, model_name):
         self.model_name = model_name
+        self.names = dict(COCO_NAMES)
         self.kwargs = None
         self.tracker_yaml = None
         self.results = FakeResults([result(boxes([1], [2], [0.9], [[0, 0, 10, 10]]))] * 3)
@@ -164,12 +174,19 @@ class FakeYOLO:
 
 
 @pytest.fixture
-def fake_ultralytics(monkeypatch):
+def fake_ultralytics(monkeypatch, tmp_path):
     FakeYOLO.instances = []
     module = types.ModuleType("ultralytics")
     module.YOLO = FakeYOLO
     monkeypatch.setitem(sys.modules, "ultralytics", module)
     monkeypatch.setattr(tracking, "bytetrack_defaults", lambda: dict(BASE))
+    registry = {}
+    for model_id in ("yolo11n.pt", "yolo11s.pt"):
+        weights = tmp_path / model_id
+        weights.write_bytes(b"fake")
+        registry[model_id] = ModelSpec(model_id, weights, "", dict(COCO_CLASS_MAP),
+                                       dict(COCO_NAMES))
+    monkeypatch.setattr(tracking, "default_registry", lambda: registry)
     return FakeYOLO
 
 
@@ -178,11 +195,12 @@ def test_track_is_called_with_low_detector_conf_and_per_run_tracker(tmp_path, fa
     frames = list(UltralyticsTrackSource().frames(video, "yolo11n.pt", 0.4))
     assert len(frames) == 3
     (model,) = fake_ultralytics.instances
-    assert model.model_name == "yolo11n.pt"
+    assert model.model_name == str(tmp_path / "yolo11n.pt")
     kw = model.kwargs
     assert kw["conf"] == pytest.approx(0.1)
     assert kw["stream"] is True and kw["persist"] is True
     assert kw["classes"] == [2, 3, 5, 7]
+    assert kw["agnostic_nms"] is True  # one box per object, not one per class
     assert kw["source"] == str(video)
     assert model.tracker_yaml["track_high_thresh"] == 0.4
     assert model.tracker_yaml["new_track_thresh"] == 0.4
@@ -191,6 +209,14 @@ def test_track_is_called_with_low_detector_conf_and_per_run_tracker(tmp_path, fa
     assert not tracker_path.exists()  # temp YAML removed after the run
     assert Path(tempfile.gettempdir()).resolve() in tracker_path.resolve().parents
     assert model.results.closed
+
+
+def test_inference_size_is_passed_to_the_detector(tmp_path, fake_ultralytics):
+    video = make_video(tmp_path / "v.avi")
+    list(UltralyticsTrackSource().frames(video, "yolo11n.pt", 0.25))
+    assert fake_ultralytics.instances[-1].kwargs["imgsz"] == 640  # default
+    list(UltralyticsTrackSource().frames(video, "yolo11n.pt", 0.25, 1280))
+    assert fake_ultralytics.instances[-1].kwargs["imgsz"] == 1280
 
 
 def test_detector_conf_follows_a_low_user_threshold(tmp_path, fake_ultralytics):
@@ -207,3 +233,17 @@ def test_generator_closes_results_and_removes_yaml_when_consumer_stops(tmp_path,
     (model,) = fake_ultralytics.instances
     assert model.results.closed
     assert not Path(model.kwargs["tracker"]).exists()
+
+
+def test_name_mismatch_stops_before_track(tmp_path, fake_ultralytics, monkeypatch):
+    video = make_video(tmp_path / "v.avi")
+    original = FakeYOLO.__init__
+
+    def wrong_names(self, model_name):
+        original(self, model_name)
+        self.names[2] = "wrong"
+
+    monkeypatch.setattr(FakeYOLO, "__init__", wrong_names)
+    with pytest.raises(ValueError, match="names mismatch"):
+        list(UltralyticsTrackSource().frames(video, "yolo11n.pt", 0.25))
+    assert fake_ultralytics.instances[-1].kwargs is None

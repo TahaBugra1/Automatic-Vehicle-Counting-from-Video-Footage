@@ -68,6 +68,28 @@ def test_out_of_segment_then_in_segment_crossing_counts_once():
     assert sum(counter.counts.values()) == 1
 
 
+def test_diagonal_step_past_segment_end_counts_when_intersection_is_inside():
+    # Crosses the line at x=200 (the segment end), but the post-crossing point is at x=230.
+    counter = LineCounter(LINE)
+    events = feed(counter, 1, [(170, 80), (230, 120)])
+    assert [e.direction for e in events] == [Direction.ONE]
+
+
+def test_diagonal_step_into_segment_is_ignored_when_intersection_is_outside():
+    # Crosses the line at x=230 (outside the extended segment) although the next point is at x=200.
+    counter = LineCounter(LINE)
+    events = feed(counter, 1, [(260, 80), (200, 120)])
+    assert events == []
+    assert sum(counter.counts.values()) == 0
+
+
+def test_intersection_uses_last_stable_point_not_deadband_points():
+    # A deadband point between the two sides must not become the interpolation start.
+    counter = LineCounter(LINE)
+    events = feed(counter, 1, [(100, 70), (100, 99), (100, 130)])
+    assert [e.direction for e in events] == [Direction.ONE]
+
+
 def test_two_distinct_tracks_counted_separately():
     counter = LineCounter(LINE)
     feed(counter, 2, [(50, 80), (50, 120)])

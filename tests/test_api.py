@@ -1,3 +1,4 @@
+import gc
 import json
 import os
 import sys
@@ -9,7 +10,7 @@ import pytest
 from fakes import TEST_HOSTS, TIMEOUT_S, FakeSource, make_bad_video, make_video
 from fastapi.testclient import TestClient
 
-from visionflow import api, jobs
+from visionflow import api, jobs, paths
 from visionflow.api import create_app
 from visionflow.jobs import JobRunner
 
@@ -160,6 +161,65 @@ def test_model_name_not_in_allow_list_is_rejected(client, video_bytes):
         assert resp.status_code == 400, name
 
 
+def test_models_endpoint_does_not_expose_weights_or_hash(client):
+    response = client.get("/api/models")
+    assert response.status_code == 200
+    models = response.json()
+    assert {item["id"] for item in models} == {"yolo11n.pt", "yolo11s.pt", "yolo11m.pt"}
+    assert all(set(item) == {"id", "name", "classes", "available"} for item in models)
+
+
+def test_api_accepts_only_ids_in_source_registry(runner, upload_dir, video_bytes, tmp_path):
+    from visionflow.model_registry import ModelSpec
+    from visionflow.models import VehicleClass
+
+    weights = tmp_path / "traffic.pt"
+    weights.write_bytes(b"fake")
+    runner.source.registry = {"traffic-v1": ModelSpec(
+        "traffic-v1", weights, "", {0: VehicleClass.car, 1: VehicleClass.bus,
+        2: VehicleClass.truck, 3: VehicleClass.motorcycle},
+        {0: "car", 1: "bus", 2: "truck", 3: "motorcycle"})}
+    custom = make_client(runner, upload_dir)
+    assert [item["id"] for item in custom.get("/api/models").json()] == ["traffic-v1"]
+    vid = upload(custom, video_bytes).json()[0]["video_id"]
+    for name in ("traffic.pt", "yolo11n.pt"):
+        assert custom.post("/api/jobs", json=job_body([vid], model_name=name)).status_code == 400
+    response = custom.post("/api/jobs", json=job_body([vid], model_name="traffic-v1"))
+    assert response.status_code == 200
+
+
+def test_registered_model_with_missing_weights_is_rejected_before_job(
+    runner, upload_dir, video_bytes, tmp_path,
+):
+    from visionflow.model_registry import ModelSpec
+    from visionflow.models import VehicleClass
+
+    runner.source.registry = {"missing": ModelSpec(
+        "missing", tmp_path / "absent.pt", "0" * 64,
+        {0: VehicleClass.car, 1: VehicleClass.bus, 2: VehicleClass.truck,
+         3: VehicleClass.motorcycle},
+        {0: "car", 1: "bus", 2: "truck", 3: "motorcycle"})}
+    custom = make_client(runner, upload_dir)
+    vid = upload(custom, video_bytes).json()[0]["video_id"]
+    response = custom.post("/api/jobs?lang=en", json=job_body([vid], model_name="missing"))
+    assert response.status_code == 400
+    assert "weights" in response.json()["detail"].lower()
+    assert custom.get("/api/jobs").json() == []
+    assert stored_files(upload_dir)
+
+
+def test_detection_resolution_is_validated_and_stored(client, video_bytes):
+    vid = upload(client, video_bytes).json()[0]["video_id"]
+    for bad in (0, 320, 1000, 4096):
+        resp = client.post("/api/jobs", json=job_body([vid], imgsz=bad))
+        assert resp.status_code == 400, bad
+    detail = client.post("/api/jobs?lang=en", json=job_body([vid], imgsz=1000)).json()["detail"]
+    assert "960" in detail
+    job_id = client.post("/api/jobs", json=job_body([vid], imgsz=960)).json()[0]["job_id"]
+    assert wait_done(client, [job_id]) == ["DONE"]
+    assert client.get(f"/api/jobs/{job_id}/result").json()["imgsz"] == 960
+
+
 def test_each_video_uses_its_own_line(client, video_bytes):
     ids = [d["video_id"] for d in upload(client, video_bytes, names=("a.avi", "b.avi")).json()]
     body = {
@@ -238,23 +298,146 @@ def test_delete_job(client, video_bytes):
     assert client.delete(f"/api/jobs/{job_id}").status_code == 404
 
 
-def test_delete_job_with_locked_file_is_409_and_job_stays(client, video_bytes, monkeypatch):
+@pytest.mark.parametrize(
+    "locked", ["crossings.csv", "summary.csv", "annotated.mp4", "result.json", "job.json"]
+)
+def test_delete_job_with_locked_file_is_409_and_job_stays(
+    client, video_bytes, monkeypatch, locked
+):
     job_id = run_job(client, video_bytes)
-    real_delete = jobs._delete_path
+    real_delete, real_rename = jobs._delete_path, jobs._rename
 
-    def locked(path):
-        if path.name == "annotated.mp4":
+    def is_locked(path):
+        return path.name.removesuffix(".deleting") == locked
+
+    def delete(path):
+        if is_locked(path):
             raise PermissionError("in use")
         real_delete(path)
 
+    def rename(src, dst):
+        if is_locked(src):
+            raise PermissionError("in use")
+        real_rename(src, dst)
+
     monkeypatch.setattr(jobs, "DELETE_DELAY_S", 0.0)
-    monkeypatch.setattr(jobs, "_delete_path", locked)
-    resp = client.delete(f"/api/jobs/{job_id}?lang=en")
-    assert resp.status_code == 409
-    assert "close the video" in resp.json()["detail"].lower()
-    assert client.get(f"/api/jobs/{job_id}").json()["status"] == "DONE"
-    monkeypatch.setattr(jobs, "_delete_path", real_delete)
+    monkeypatch.setattr(jobs, "_delete_path", delete)
+    monkeypatch.setattr(jobs, "_rename", rename)
+    en = client.delete(f"/api/jobs/{job_id}?lang=en")
+    tr = client.delete(f"/api/jobs/{job_id}?lang=tr")
+    assert en.status_code == tr.status_code == 409
+    assert en.json()["detail"] == (
+        "A file (the video or a CSV) is open in another program. Close it and try again."
+    )
+    assert tr.json()["detail"] == (
+        "Bir dosya (video veya CSV) başka bir programda açık. Dosyayı kapatıp tekrar deneyin."
+    )
+    status = client.get(f"/api/jobs/{job_id}").json()
+    assert status["status"] == "ERROR" and status["error"] == "deletion_pending"
+    assert client.get(f"/api/jobs/{job_id}/result").status_code == 409
+    video = client.get(f"/api/jobs/{job_id}/video")
+    assert video.status_code == 409
+    monkeypatch.undo()
     assert client.delete(f"/api/jobs/{job_id}").status_code == 204
+
+
+def _stale_job_files(data):
+    """Files of a QUEUED job of a running first instance (source, job.json, a temp file)."""
+    vid, job_id = "a" * 32, "b" * 32
+    source = data / "uploads" / vid / "v.avi"
+    source.parent.mkdir(parents=True)
+    source.write_bytes(b"video")
+    empty_upload = data / "uploads" / ("c" * 32)
+    empty_upload.mkdir()  # an upload in progress
+    folder = data / "outputs" / job_id
+    folder.mkdir(parents=True)
+    record = {"job_id": job_id, "video_name": "v", "line": [0, 0.5, 1, 0.5],
+              "status": "QUEUED", "error": None, "created": 1.0, "source": str(source)}  # fmt: skip
+    (folder / "job.json").write_text(json.dumps(record), encoding="utf-8")
+    (folder / "annotated.raw.tmp.mp4").write_bytes(b"x")
+    files = [source, folder / "job.json", folder / "annotated.raw.tmp.mp4"]
+    return {p: p.read_bytes() for p in files}, empty_upload
+
+
+def test_second_instance_on_the_same_data_dir_fails_without_touching_it(tmp_path, monkeypatch):
+    data = tmp_path / "data"
+    monkeypatch.setenv("VISIONFLOW_DATA_DIR", str(data))
+    first = create_app(allowed_hosts=TEST_HOSTS)
+    with TestClient(first):  # runs the lifespan; leaving it releases the lock
+        before, empty_upload = _stale_job_files(data)
+        with pytest.raises(paths.InstanceLockError) as info:
+            create_app(allowed_hosts=TEST_HOSTS)
+        message = str(info.value)
+        assert str(data) in message and "already running" in message
+        assert {p: p.read_bytes() for p in before} == before  # nothing loaded or swept
+        assert empty_upload.is_dir()
+    second = create_app(allowed_hosts=TEST_HOSTS)  # lock released: starts normally
+    with TestClient(second):
+        pass
+    assert not empty_upload.exists()  # the second instance did its normal start-up sweep
+
+
+def test_fully_explicit_paths_do_not_take_the_lock(runner, upload_dir, tmp_path, monkeypatch):
+    data = tmp_path / "data"
+    monkeypatch.setenv("VISIONFLOW_DATA_DIR", str(data))
+    held = paths.acquire_instance_lock(data)
+    try:
+        create_app(runner, upload_dir, allowed_hosts=TEST_HOSTS)
+    finally:
+        held.release()
+
+
+def test_any_default_folder_takes_the_lock(runner, upload_dir, tmp_path, monkeypatch):
+    """Explicit runner + default uploads, or default runner + explicit uploads, still use the
+    shared data dir, so a second instance must be refused while the first one holds the lock."""
+    data = tmp_path / "data"
+    monkeypatch.setenv("VISIONFLOW_DATA_DIR", str(data))
+    held = paths.acquire_instance_lock(data)
+    try:
+        with pytest.raises(paths.InstanceLockError):
+            create_app(runner, allowed_hosts=TEST_HOSTS)  # default upload dir
+        with pytest.raises(paths.InstanceLockError):
+            create_app(upload_dir=upload_dir, allowed_hosts=TEST_HOSTS)  # default runner
+    finally:
+        held.release()
+
+
+def test_lock_is_released_when_the_app_body_raises(tmp_path, monkeypatch):
+    monkeypatch.setenv("VISIONFLOW_DATA_DIR", str(tmp_path / "data"))
+    app = create_app(allowed_hosts=TEST_HOSTS)
+    with pytest.raises(RuntimeError, match="boom"):
+        with TestClient(app):
+            raise RuntimeError("boom")
+    again = create_app(allowed_hosts=TEST_HOSTS)  # would raise InstanceLockError if still held
+    with TestClient(again):
+        pass
+
+
+def test_lock_outlives_the_app_object_and_is_released_when_the_worker_ends(tmp_path, monkeypatch):
+    monkeypatch.setenv("VISIONFLOW_DATA_DIR", str(tmp_path / "data"))
+    worker_done = threading.Event()
+    monkeypatch.setattr(api.JobRunner, "worker_alive", lambda self: not worker_done.is_set())
+    monkeypatch.setattr(
+        api.JobRunner, "wait_for_worker", lambda self, timeout=None: worker_done.wait(timeout)
+    )
+    app = create_app(allowed_hosts=TEST_HOSTS)
+    with TestClient(app):
+        pass
+    del app
+    gc.collect()  # the app object is gone, the "worker" still runs: the lock must stay held
+    with pytest.raises(paths.InstanceLockError):
+        create_app(allowed_hosts=TEST_HOSTS)
+    worker_done.set()  # the worker ends: the watcher releases the lock exactly once
+    deadline = time.monotonic() + 5
+    while True:
+        try:
+            again = create_app(allowed_hosts=TEST_HOSTS)
+            break
+        except paths.InstanceLockError:
+            assert time.monotonic() < deadline, "lock was never released"
+            time.sleep(0.02)
+    with TestClient(again):
+        pass
 
 
 def test_delete_uploaded_video(client, video_bytes, upload_dir):
@@ -362,9 +545,9 @@ def test_default_hosts_exclude_testserver(runner, upload_dir):
 
 def test_default_folders_come_from_the_data_dir(runner, tmp_path, video_bytes, monkeypatch):
     monkeypatch.setenv("VISIONFLOW_DATA_DIR", str(tmp_path / "data"))
-    client = TestClient(create_app(runner, allowed_hosts=TEST_HOSTS))
-    vid = upload(client, video_bytes).json()[0]["video_id"]
-    assert (tmp_path / "data" / "uploads" / vid).is_dir()
+    with TestClient(create_app(runner, allowed_hosts=TEST_HOSTS)) as client:
+        vid = upload(client, video_bytes).json()[0]["video_id"]
+        assert (tmp_path / "data" / "uploads" / vid).is_dir()
     default = api._default_runner()
     try:
         assert default.output_root == tmp_path / "data" / "outputs"
@@ -473,3 +656,30 @@ def test_same_video_id_cannot_be_submitted_twice(runner, upload_dir, video_bytes
     second = client.post("/api/jobs", json=job_body([other]))
     assert second.status_code == 200
     assert wait_done(client, [second.json()[0]["job_id"]]) == ["DONE"]
+
+
+def test_failed_batch_can_be_resubmitted(runner, upload_dir, video_bytes, monkeypatch):
+    client = make_client(runner, upload_dir)
+    ids = [r["video_id"] for r in upload(client, video_bytes, names=("a.avi", "b.avi")).json()]
+    real_write = jobs._write_json
+    written = 0
+
+    def fail_second_job(path, data):
+        nonlocal written
+        if path.name == "job.json":
+            written += 1
+            if written == 2:
+                raise PermissionError("simulated OneDrive lock")
+        real_write(path, data)
+
+    monkeypatch.setattr(jobs, "_write_json", fail_second_job)
+    first = client.post("/api/jobs?lang=en", json=job_body(ids))
+    assert first.status_code == 503
+    assert client.get("/api/jobs").json() == []
+    assert len(stored_files(upload_dir)) == 2
+
+    monkeypatch.setattr(jobs, "_write_json", real_write)
+    second = client.post("/api/jobs", json=job_body(ids))
+    assert second.status_code == 200
+    assert [item["video_id"] for item in second.json()] == ids
+    assert wait_done(client, [item["job_id"] for item in second.json()]) == ["DONE", "DONE"]

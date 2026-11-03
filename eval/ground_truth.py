@@ -39,6 +39,14 @@ class GtCrossing:
     direction: Direction
 
 
+@dataclass(frozen=True, slots=True)
+class RawAnnotation:
+    frame: int
+    track_id: int
+    bbox: tuple[float, float, float, float]
+    raw_class: str
+
+
 def _number(elem: ET.Element, attr: str, path: Path) -> float:
     raw = elem.get(attr)
     try:
@@ -101,11 +109,11 @@ def segment_hits_box(line: Line, box: Box) -> bool:
     return True
 
 
-def load_annotations(xml_path: Path) -> list[Detection]:
-    """One Detection per (frame, target), frame indices 0-based, ignored regions removed."""
+def load_raw_annotations(xml_path: Path) -> list[RawAnnotation]:
+    """Keep UA-DETRAC's original class instead of guessing a four-class mapping."""
     root = _parse(xml_path)
     ignored = _ignored(root, xml_path)
-    detections: list[Detection] = []
+    annotations: list[RawAnnotation] = []
     for frame_elem in root.iter("frame"):
         frame = int(_number(frame_elem, "num", xml_path)) - 1
         for target in frame_elem.iter("target"):
@@ -115,13 +123,21 @@ def load_annotations(xml_path: Path) -> list[Detection]:
             track_id = int(_number(target, "id", xml_path))
             left, top, width, height = _box(box_elem, xml_path)
             bbox = (left, top, left + width, top + height)
-            det = Detection(
-                frame, frame / UA_DETRAC_FPS, track_id, VehicleClass.car, 1.0, bbox
-            )
-            if not any(_inside(det.bottom_center, region) for region in ignored):
-                detections.append(det)
-    detections.sort(key=lambda d: (d.frame, d.track_id))
-    return detections
+            bottom_center = ((bbox[0] + bbox[2]) / 2, bbox[3])
+            if not any(_inside(bottom_center, region) for region in ignored):
+                attribute = target.find("attribute")
+                raw_class = attribute.get("vehicle_type", "") if attribute is not None else ""
+                annotations.append(RawAnnotation(frame, track_id, bbox, raw_class))
+    annotations.sort(key=lambda item: (item.frame, item.track_id))
+    return annotations
+
+
+def load_annotations(xml_path: Path) -> list[Detection]:
+    """Legacy class-agnostic counting adapter; vehicle class is a placeholder only."""
+    return [
+        Detection(a.frame, a.frame / UA_DETRAC_FPS, a.track_id, VehicleClass.car, 1.0, a.bbox)
+        for a in load_raw_annotations(xml_path)
+    ]
 
 
 def derive_ground_truth_crossings(

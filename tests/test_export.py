@@ -133,6 +133,16 @@ def test_summary_csv_has_all_metrics(tmp_path):
     }
 
 
+def test_summary_csv_records_inference_settings(tmp_path):
+    path = tmp_path / "summary.csv"
+    write_summary_csv(_summary_result(), "a.mp4", "local", path,
+                      confidence=0.4, imgsz=960)
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = dict(list(csv.reader(stream))[1:])
+    assert rows["confidence"] == "0.4"
+    assert rows["imgsz"] == "960"
+
+
 def test_summary_csv_neutralizes_formula_video_name(tmp_path):
     path = tmp_path / "summary.csv"
     write_summary_csv(_summary_result(), "=cmd", "yolo11n.pt", path)
@@ -162,6 +172,41 @@ def _frames(n: int, w: int, h: int) -> list[FrameResult]:
         det = Detection(i, i / 10, 1, VehicleClass.car, 0.9, (10.0 + i, 20.0, 80.0 + i, 70.0))
         out.append(FrameResult(i, i / 10, w, h, [det], image))
     return out
+
+
+def _blank(w=200, h=200):
+    return np.zeros((h, w, 3), dtype=np.uint8)
+
+
+def _colored(img, color) -> int:
+    return int((img == np.array(color, dtype=np.uint8)).all(axis=2).sum())
+
+
+def test_label_is_drawn_above_the_box_on_a_filled_class_coloured_background():
+    img = _blank()
+    export._draw_label(img, "#1 car 0.85", 50, 100, (0, 200, 0), 0.6, 1)
+    above, below = img[:101], img[101:]  # the label's bottom edge may touch the box top row
+    assert _colored(above, (0, 200, 0)) > 100  # filled background, not just thin text strokes
+    assert _colored(below, (0, 200, 0)) == 0
+
+
+def test_label_falls_back_below_the_top_edge_and_stays_inside_the_image():
+    img = _blank(120, 60)
+    export._draw_label(img, "#12345 motorcycle 0.99", 100, 2, (255, 200, 0), 0.6, 1)  # no room
+    assert _colored(img, (255, 200, 0)) > 100  # drawn (clamped into the image), not lost
+
+
+def test_detection_label_shows_track_id_class_and_confidence(tmp_path, monkeypatch):
+    labels: list[str] = []
+    monkeypatch.setattr(
+        export, "_draw_label", lambda img, text, *a, **k: labels.append(text)
+    )
+    w, h = 160, 120
+    det = Detection(0, 0.0, 7, VehicleClass.motorcycle, 0.873, (40.0, 40.0, 80.0, 100.0))
+    frame = FrameResult(0, 0.0, w, h, [det], np.zeros((h, w, 3), dtype=np.uint8))
+    with AnnotatedWriter(tmp_path / "a.mp4", w, h, 10.0, Line((0.0, 0.5), (1.0, 0.5))) as writer:
+        writer.write(frame, [])
+    assert labels == ["#7 motorcycle 0.87"]
 
 
 def test_annotated_video_is_h264_and_readable(tmp_path):

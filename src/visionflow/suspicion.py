@@ -5,7 +5,7 @@ from enum import StrEnum
 
 from .counter import DEADBAND_PX, PROJECTION_MARGIN
 from .geometry import Line
-from .models import CrossingEvent, Detection, Direction
+from .models import CrossingEvent, Detection, Direction, VehicleClass
 
 
 class FlagKind(StrEnum):
@@ -38,9 +38,16 @@ class FlagConfig:
     lost_near_line_px: float = 60.0
     min_approach_px: float = 20.0
     end_of_video_frames: int = 5
+    # Late detection: a vehicle first seen already PAST the line, close to it (within this many
+    # box heights) and moving away, probably crossed before the detector found it.
+    late_detection_box_heights: float = 3.0
+    start_of_video_frames: int = 5
     double_count_px: float = 40.0
     double_count_frames: int = 15
     crowd_iou: float = 0.5
+    # A track is "class uncertain" only if its second most frequent class covers at least this
+    # share of its detections (one stray frame of another class is just detector noise).
+    class_uncertain_min_share: float = 0.2
     # Same as LineCounter: points this close to the line have no side; crossings are only
     # judged inside the segment extended by this fraction of its length at both ends.
     deadband_px: float = DEADBAND_PX
@@ -75,6 +82,21 @@ class TrackRecorder:
         self._tracks[det.track_id].append(det)
         self._by_frame[det.frame].append(det)
 
+    @staticmethod
+    def _class_counts(history: list[Detection]) -> list[tuple[VehicleClass, int]]:
+        """(class, number of detections) most frequent first; ties by summed confidence."""
+        count: dict[VehicleClass, int] = defaultdict(int)
+        weight: dict[VehicleClass, float] = defaultdict(float)
+        for d in history:
+            count[d.cls] += 1
+            weight[d.cls] += d.confidence
+        ranked = sorted(count, key=lambda c: (-count[c], -weight[c], c.value))
+        return [(c, count[c]) for c in ranked]
+
+    def track_classes(self) -> dict[int, VehicleClass]:
+        """The class of each track over its whole life (majority vote), not a single frame's."""
+        return {tid: self._class_counts(h)[0][0] for tid, h in self._tracks.items() if h}
+
     def finish(self, events: list[CrossingEvent], last_frame: int | None = None) -> list[Flag]:
         """Flags for all tracks. `last_frame` is the video's final frame index (default: the
         last frame with a detection); tracks still visible near it are not "missed"."""
@@ -84,6 +106,7 @@ class TrackRecorder:
         self._last_frame = observed if last_frame is None else max(last_frame, observed)
         rules = (
             self._missed,
+            self._late_detected,
             self._double_count,
             self._unstable,
             self._weak,
@@ -130,6 +153,40 @@ class TrackRecorder:
         approach = Direction.ONE if start_side < 0 else Direction.TWO
         detail = f"çizgiye {abs(last):.0f} px kala kayboldu, yaklaşma yönü {approach}"
         return Flag(FlagKind.MISSED, track_id, end.frame, end.time_s, False, detail, approach)
+
+    def _late_detected(
+        self, track_id: int, history: list[Detection], event: CrossingEvent | None
+    ) -> Flag | None:
+        """A vehicle first seen just past the line and moving away from it was most likely
+        missed by the detector while crossing (e.g. a small, distant motorcycle). Reported as a
+        MISSED flag: it is not in the total, so it widens the "eksik" side of the uncertainty."""
+        cfg = self.config
+        if event is not None or len(history) < cfg.short_track_frames:
+            return None
+        first_det, end = history[0], history[-1]
+        if first_det.frame <= cfg.start_of_video_frames:
+            return None  # already in the picture when the video started: not a late detection
+        first = self.line.signed_distance(first_det.bottom_center)
+        last = self.line.signed_distance(end.bottom_center)
+        side = self._side(first)
+        if side == 0 or self._side(last) != side:
+            return None  # first seen on the line, or it later came back across it
+        box_height = first_det.bbox[3] - first_det.bbox[1]
+        if abs(first) > cfg.late_detection_box_heights * box_height:
+            return None  # far from the line: it entered the picture there
+        if abs(last) - abs(first) <= cfg.min_approach_px:
+            return None  # not moving away from the line (e.g. a parked or slow vehicle)
+        projection = self.line.projection(first_det.bottom_center)
+        if not -cfg.projection_margin <= projection <= 1 + cfg.projection_margin:
+            return None  # next to the extended line, outside the counting segment
+        crossed = Direction.ONE if side > 0 else Direction.TWO  # it came from the other side
+        detail = (
+            f"çizginin {abs(first):.0f} px ardında ilk kez görüldü (geç tespit), "
+            f"muhtemel geçiş yönü {crossed}"
+        )
+        return Flag(
+            FlagKind.MISSED, track_id, first_det.frame, first_det.time_s, False, detail, crossed
+        )
 
     def _double_count(self, track_id, history, event) -> Flag | None:
         # Only a real double count if the earlier track was itself counted before this one.
@@ -183,11 +240,13 @@ class TrackRecorder:
         return Flag(FlagKind.WEAK, track_id, event.frame, event.time_s, True, detail)
 
     def _class_uncertain(self, track_id, history, event) -> Flag | None:
-        classes = sorted({d.cls for d in history})
-        if len(classes) < 2:
+        ranked = self._class_counts(history)
+        if len(ranked) < 2 or ranked[1][1] / len(history) < self.config.class_uncertain_min_share:
             return None
         ref = event if event is not None else history[-1]
-        detail = "sınıflar: " + ", ".join(classes)
+        detail = "sınıflar: " + ", ".join(
+            f"{cls} %{round(100 * n / len(history))}" for cls, n in ranked
+        )
         return Flag(
             FlagKind.CLASS_UNCERTAIN, track_id, ref.frame, ref.time_s, event is not None, detail
         )

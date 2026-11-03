@@ -32,7 +32,7 @@ def _env(name: str) -> str | None:
 def data_dir() -> Path:
     override = _env(ENV_DATA_DIR)
     if override is not None:
-        return Path(override)
+        return Path(override).expanduser().resolve()
     if sys.platform == "win32":
         local = _env("LOCALAPPDATA")
         base = Path(local) if local is not None else Path.home() / "AppData" / "Local"
@@ -48,6 +48,15 @@ def upload_dir() -> Path:
 
 def output_dir() -> Path:
     return data_dir() / "outputs"
+
+
+def resolve_within(root: Path, candidate: Path) -> Path:
+    """Resolve a source path and require it to stay strictly below root."""
+    root = Path(root).resolve()
+    candidate = Path(candidate).resolve()
+    if candidate == root or root not in candidate.parents:
+        raise ValueError(f"path outside allowed root: {candidate}")
+    return candidate
 
 
 def _newest_mtime(folder: Path) -> float:
@@ -83,6 +92,77 @@ def sweep_uploads(root: Path, max_age_s: float = UPLOAD_MAX_AGE_S) -> list[str]:
         except OSError:
             continue
     return removed
+
+
+LOCK_FILE = ".lock"
+
+
+class InstanceLockError(RuntimeError):
+    """Another process already uses this data folder."""
+
+
+def _lock_handle(handle) -> None:
+    """Non-blocking exclusive lock on an open file; raises OSError if it is held."""
+    if sys.platform == "win32":
+        import msvcrt
+
+        handle.seek(0)
+        msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+    else:
+        import fcntl
+
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def _unlock_handle(handle) -> None:
+    if sys.platform == "win32":
+        import msvcrt
+
+        handle.seek(0)
+        msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+    else:
+        import fcntl
+
+        fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
+class InstanceLock:
+    """Held for the process lifetime (the OS also releases it when the process ends)."""
+
+    def __init__(self, path: Path, handle):
+        self.path = path
+        self._handle = handle
+
+    def release(self) -> None:
+        handle, self._handle = self._handle, None
+        if handle is None:
+            return
+        try:
+            _unlock_handle(handle)
+        except OSError:
+            pass
+        finally:
+            handle.close()
+
+
+def acquire_instance_lock(folder: Path) -> InstanceLock:
+    """Lock `<folder>/.lock` so only one VisionFlow server uses a data folder at a time.
+
+    Raises InstanceLockError (with the folder in the message) if another instance holds it.
+    """
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / LOCK_FILE
+    handle = open(path, "a+b")  # noqa: SIM115 - kept open while the lock is held
+    try:
+        _lock_handle(handle)
+    except OSError:
+        handle.close()
+        raise InstanceLockError(
+            f"Another VisionFlow instance is already running with the data folder {folder} "
+            f"(lock file {path}). Stop it first, or set {ENV_DATA_DIR} to use another folder."
+        ) from None
+    return InstanceLock(path, handle)
 
 
 def remove_empty_upload_folder(path: Path) -> None:

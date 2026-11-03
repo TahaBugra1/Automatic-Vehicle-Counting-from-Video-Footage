@@ -37,7 +37,8 @@
     previewEmpty: $("preview-empty"), editor: $("editor"), stage: $("stage"),
     frame: $("frame"), overlay: $("overlay"), flip: $("flip"), reset: $("reset"),
     lineState: $("line-state"), videos: $("videos"), videosEmpty: $("videos-empty"),
-    model: $("model"), modelGpu: $("model-gpu"), conf: $("conf"), confRange: $("conf-range"),
+    model: $("model"), modelGpu: $("model-gpu"), imgsz: $("imgsz"), conf: $("conf"),
+    confRange: $("conf-range"),
     drop: $("drop"), files: $("files"), start: $("start"), jobs: $("jobs"),
   };
 
@@ -511,6 +512,7 @@
         line: v.line.map((n) => Math.round(clamp(n, 0, 1) * 1e6) / 1e6),
       })),
       model_name: dom.model.value,
+      imgsz: Number(dom.imgsz.value) || 640,
       confidence: readConfidence(),
     };
     try {
@@ -581,15 +583,33 @@
   async function loadSystemInfo() {
     let info;
     try {
-      const response = await api("/api/system");
-      info = await response.json();
+      const [modelsResponse, systemResponse] = await Promise.all([
+        api("/api/models"), api("/api/system"),
+      ]);
+      const models = await modelsResponse.json();
+      info = await systemResponse.json();
+      const selected = dom.model.value;
+      dom.model.replaceChildren();
+      for (const item of models) {
+        if (!item || typeof item.id !== "string" || typeof item.name !== "string") continue;
+        const option = el("option", { value: item.id, text: item.name });
+        option.disabled = !item.available;
+        dom.model.append(option);
+      }
+      const prior = Array.from(dom.model.options).find((option) => option.value === selected);
+      if (state.modelTouched && prior && !prior.disabled) dom.model.value = selected;
     } catch (e) {
-      return; // keep the page defaults
+      return;
     }
     if (!info || typeof info !== "object") return;
     const model = info.default_model;
-    const known = Array.from(dom.model.options).some((option) => option.value === model);
-    if (!state.modelTouched && typeof model === "string" && known) dom.model.value = model;
+    const preferred = Array.from(dom.model.options).find((option) => option.value === model);
+    if (!state.modelTouched && preferred && !preferred.disabled) dom.model.value = model;
+    if (!dom.model.selectedOptions[0] || dom.model.selectedOptions[0].disabled) {
+      const available = Array.from(dom.model.options).find((option) => !option.disabled);
+      if (available) dom.model.value = available.value;
+    }
+    dom.start.disabled = !Array.from(dom.model.options).some((option) => !option.disabled);
     dom.modelGpu.hidden = info.cuda !== false;
   }
 
@@ -803,11 +823,15 @@
       badgeIcon(level),
       document.createTextNode(t("rel.badge", { level: t("rel." + level) })),
     ])]));
+    if (result.reliability_calibrated !== true) {
+      card.append(el("p", { class: "muted small", text: t("result.experimental") }));
+    }
 
     const duration = Number(result.duration_s);
     const pfps = Number(result.processing_fps);
     card.append(el("p", { class: "muted small", text: t("result.meta", {
       model: String(result.model_name || ""),
+      imgsz: Number.isFinite(Number(result.imgsz)) && result.imgsz ? String(result.imgsz) : "-",
       duration: Number.isFinite(duration) ? formatTime(duration) : "-",
       fps: Number.isFinite(pfps) ? pfps.toFixed(1) : "-",
     }) }));

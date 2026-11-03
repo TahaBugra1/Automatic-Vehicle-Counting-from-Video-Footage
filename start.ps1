@@ -55,7 +55,7 @@ if ($LASTEXITCODE -ne 0) {
 
 $currentHash = (Get-FileHash -Path $pyproject -Algorithm SHA256).Hash
 $storedHash = ""
-if (Test-Path $hashFile) { $storedHash = (Get-Content -Path $hashFile -Raw).Trim() }
+if (Test-Path $hashFile) { $content = Get-Content -Path $hashFile -Raw; if ($null -ne $content) { $storedHash = ([string]$content).Trim() } }
 
 if ($justCreated -or ($storedHash -ne $currentHash)) {
     Write-Host "Installing dependencies (the first run downloads several hundred MB) ..."

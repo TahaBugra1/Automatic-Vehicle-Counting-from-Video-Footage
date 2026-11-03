@@ -1,5 +1,6 @@
 import time
 from collections.abc import Iterator
+from dataclasses import replace
 from pathlib import Path
 
 import cv2
@@ -37,7 +38,9 @@ class FakeSource:
         self.height = height
         self.script = script
 
-    def frames(self, video_path: Path, model_name: str, confidence: float) -> Iterator[FrameResult]:
+    def frames(
+        self, video_path: Path, model_name: str, confidence: float, imgsz: int = 640
+    ) -> Iterator[FrameResult]:
         w, h = self.width, self.height
         for i in range(N_FRAMES):
             t = i / FPS
@@ -48,6 +51,33 @@ class FakeSource:
                 dets.append(Detection(i, t, track_id, VehicleClass.car, 0.9, bbox))
             image = np.zeros((h, w, 3), dtype=np.uint8)
             yield FrameResult(i, t, w, h, dets, image)
+
+
+class RecordingSource(FakeSource):
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.args: tuple | None = None
+
+    def frames(self, video_path, model_name, confidence, imgsz=640):
+        self.args = (model_name, confidence, imgsz)
+        yield from super().frames(video_path, model_name, confidence, imgsz)
+
+
+def test_pipeline_passes_model_confidence_and_imgsz_to_the_source(tmp_path):
+    video = make_video(tmp_path / "v.avi", 640, 360)
+    source = RecordingSource(640, 360, SCRIPT)
+    options = ProcessOptions(model_name="yolo11n.pt", confidence=0.3, imgsz=1280)
+    process_video(video, LINE, options, source)
+    assert source.args == ("yolo11n.pt", 0.3, 1280)
+
+
+def test_pipeline_reports_loading_and_frame_time_separately(tmp_path):
+    video = make_video(tmp_path / "timed.avi", 64, 48)
+    result = process_video(video, LINE, ProcessOptions(), FakeSource(64, 48, SCRIPT))
+    assert result.model_load_s >= 0
+    assert result.frame_processing_s >= 0
+    assert result.pipeline_elapsed_s >= result.model_load_s
+    assert result.pipeline_elapsed_s >= result.frame_processing_s
 
 
 def run(tmp_path, width=640, height=360, script=SCRIPT, **kwargs):
@@ -103,7 +133,9 @@ class SlowStartSource:
         self.n_frames = n_frames
         self.delay_s = delay_s
 
-    def frames(self, video_path: Path, model_name: str, confidence: float) -> Iterator[FrameResult]:
+    def frames(
+        self, video_path: Path, model_name: str, confidence: float, imgsz: int = 640
+    ) -> Iterator[FrameResult]:
         time.sleep(self.delay_s)
         for i in range(self.n_frames):
             yield FrameResult(i, i / FPS, 64, 48, [], np.zeros((48, 64, 3), dtype=np.uint8))
@@ -112,7 +144,9 @@ class SlowStartSource:
 class LostTrackSource:
     """One car approaches the line for 12 frames and vanishes; the video goes on to 30 frames."""
 
-    def frames(self, video_path: Path, model_name: str, confidence: float) -> Iterator[FrameResult]:
+    def frames(
+        self, video_path: Path, model_name: str, confidence: float, imgsz: int = 640
+    ) -> Iterator[FrameResult]:
         w, h = 640, 360
         for i in range(30):
             dets = []
@@ -135,3 +169,24 @@ def test_processing_fps_excludes_time_before_first_frame(tmp_path):
     video = make_video(tmp_path / "v.avi", 64, 48)
     result = process_video(video, LINE, ProcessOptions(), SlowStartSource(n, delay))
     assert result.processing_fps > 5 * n / delay
+
+
+class FlickerSource(FakeSource):
+    """One car track whose class flips to truck exactly in the frame where it crosses."""
+
+    def frames(self, video_path, model_name, confidence, imgsz=640):
+        for frame in super().frames(video_path, model_name, confidence, imgsz):
+            crossing = frame.frame == 6  # both scripted tracks cross the line in frame 6
+            cls = VehicleClass.truck if crossing else VehicleClass.car
+            dets = [Detection(d.frame, d.time_s, d.track_id, cls, d.confidence, d.bbox)
+                    for d in frame.detections]
+            yield replace(frame, detections=dets)
+
+
+def test_event_class_is_the_tracks_majority_class_not_the_crossing_frames(tmp_path):
+    video = make_video(tmp_path / "v.avi", 640, 360)
+    result = process_video(video, LINE, ProcessOptions(), FlickerSource(640, 360, SCRIPT))
+    assert result.events, "scripted track must cross the line"
+    assert {e.cls for e in result.events} == {VehicleClass.car}
+    assert result.summary.by_class[VehicleClass.car] == len(result.events)
+    assert result.summary.by_class.get(VehicleClass.truck, 0) == 0

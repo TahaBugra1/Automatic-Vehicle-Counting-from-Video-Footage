@@ -16,6 +16,7 @@ import os
 import queue
 import re
 import shutil
+import stat
 import threading
 import time
 import unicodedata
@@ -27,9 +28,11 @@ from typing import Any
 
 from .export import AnnotatedWriter, write_csv, write_summary_csv
 from .geometry import Line
+from .job_storage import mark_deleting, resume_deletions, valid_completion, write_completion
 from .models import CrossingEvent, Direction
-from .paths import remove_empty_upload_folder
+from .paths import remove_empty_upload_folder, resolve_within
 from .pipeline import ProcessOptions, VideoResult, process_video
+from .provenance import build_metadata
 from .summary import format_total
 from .tracking import FrameResult, TrackSource, probe_video
 
@@ -47,7 +50,7 @@ CSV_FILE = "crossings.csv"
 SUMMARY_FILE = "summary.csv"
 INTERRUPTED = "interrupted"
 # Phases of a RUNNING job, shown next to the progress bar.
-PHASE_LOADING = "loading"  # model start-up (and a first-run weight download)
+PHASE_LOADING = "loading"  # local model start-up
 PHASE_PROCESSING = "processing"  # frames are being tracked and counted
 PHASE_ENCODING = "encoding"  # the annotated video is being transcoded
 
@@ -74,7 +77,12 @@ def safe_stem(name: str) -> str:
         .decode("ascii")
     )
     cleaned = _UNSAFE.sub("_", ascii_stem).strip("_-")
-    return cleaned[:MAX_STEM].strip("_-") or "video"
+    result = cleaned[:MAX_STEM].strip("_-") or "video"
+    if result.upper() in {"CON", "PRN", "AUX", "NUL"} or re.fullmatch(
+        r"(?:COM|LPT)[1-9]", result, re.IGNORECASE
+    ):
+        result = "video_" + result
+    return result
 
 
 class JobStatus(StrEnum):
@@ -102,6 +110,7 @@ class _Entry:
     video_path: Path | None = None
     options: ProcessOptions | None = None
     last_progress_at: float = 0.0
+    batch_id: str | None = None
 
 
 class _Interrupted(Exception):
@@ -134,8 +143,28 @@ def _remove_source(path: Path) -> None:
 def _delete_path(path: Path) -> None:
     if path.is_dir():
         shutil.rmtree(path)
-    else:
+        return
+    try:
         path.unlink(missing_ok=True)
+    except PermissionError:
+        # On Windows a read-only file can be renamed but not deleted; clear the attribute and
+        # retry once (a file another program holds open still fails and is retried by the caller).
+        # If the delete still fails, the original mode is restored: a file we could not delete
+        # must not silently lose its read-only protection.
+        try:
+            original = path.stat().st_mode
+            os.chmod(path, stat.S_IWRITE)
+        except OSError:
+            original = None
+        try:
+            path.unlink(missing_ok=True)
+        except OSError:
+            if original is not None:
+                try:
+                    os.chmod(path, original)
+                except OSError:
+                    pass
+            raise
 
 
 def _with_retries(action, *args) -> None:
@@ -150,19 +179,53 @@ def _with_retries(action, *args) -> None:
             time.sleep(DELETE_DELAY_S)
 
 
-def _remove_job_folder(folder: Path) -> None:
-    """Remove a job folder: every other file first, `job.json` and the folder last.
+def _rename(src: Path, dst: Path) -> None:
+    os.replace(src, dst)
 
-    Raises OSError if a file stays locked; `job.json` is then still there, so the job is
-    listed again after a restart and can be deleted later.
+
+# Files a listed job needs to stay consistent, in removal order (job.json last).
+_ESSENTIAL = (VIDEO_FILE, RESULT_FILE, JOB_FILE)
+_STAGED = ".deleting"
+
+
+def _remove_job_folder(folder: Path) -> None:
+    """Remove a job folder so that a locked file never leaves a half-deleted job.
+
+    1. Non-essential files (the CSVs, leftovers) are deleted first; a lock stops here and the
+       job keeps its video, result and job.json.
+    2. The essential files are renamed aside (`*.deleting`); on Windows a file another program
+       holds open cannot be renamed, so a lock is found here, the files already renamed are
+       renamed back and the job is fully intact again.
+    3. The renamed files are deleted, then the (now empty) folder, best effort.
+    Raises OSError (after retries) when a file stays locked.
     """
     if not folder.is_dir():
         return
     for path in sorted(folder.iterdir()):
-        if path.name != JOB_FILE:
+        if path.name not in _ESSENTIAL:
             _with_retries(_delete_path, path)
-    _with_retries(_delete_path, folder / JOB_FILE)
-    _with_retries(folder.rmdir)
+    staged: list[tuple[Path, Path]] = []
+    try:
+        for name in _ESSENTIAL:
+            original = folder / name
+            if original.exists():
+                aside = original.with_name(name + _STAGED)
+                _with_retries(_rename, original, aside)
+                staged.append((original, aside))
+        while staged:  # video, result, then job.json last
+            _with_retries(_delete_path, staged[0][1])
+            staged.pop(0)
+    except OSError:
+        for original, aside in staged:  # put back what was not deleted yet
+            try:
+                _rename(aside, original)
+            except OSError:
+                pass
+        raise
+    try:
+        folder.rmdir()
+    except OSError:
+        pass  # nothing of the job is left (no job.json): it is not listed again
 
 
 def _short_error(exc: BaseException) -> str:
@@ -170,16 +233,22 @@ def _short_error(exc: BaseException) -> str:
     return text if len(text) <= MAX_ERROR else text[: MAX_ERROR - 3] + "..."
 
 
-def build_result(job: VideoJob, options: ProcessOptions, result: VideoResult) -> dict[str, Any]:
+def build_result(
+    job: VideoJob, options: ProcessOptions, result: VideoResult,
+    metadata: dict[str, Any] | None = None, timings: dict[str, float] | None = None,
+) -> dict[str, Any]:
     s = result.summary
     return {
         "job_id": job.job_id,
         "video_name": job.video_name,
         "line": _line_list(job.line),
         "model_name": options.model_name,
+        "imgsz": options.imgsz,
         "fps": result.fps,
         "duration_s": result.duration_s,
         "processing_fps": result.processing_fps,
+        "metadata": metadata if metadata is not None else {"status": "unavailable"},
+        "timings": timings if timings is not None else {},
         "totals": {d.value: s.total.get(d, 0) for d in Direction},
         "total_count": s.total_count,
         "by_class": {cls.value: n for cls, n in s.by_class.items()},
@@ -187,6 +256,7 @@ def build_result(job: VideoJob, options: ProcessOptions, result: VideoResult) ->
         "too_many": s.too_many,
         "too_few": s.too_few,
         "reliability": s.reliability.value,
+        "reliability_calibrated": result.reliability_calibrated,
         "total_text": {"tr": format_total(s, "tr"), "en": format_total(s, "en")},
         "flags": [
             {
@@ -209,9 +279,12 @@ class JobRunner:
     result (not DONE); `delete` raises ValueError for a RUNNING job.
     """
 
-    def __init__(self, output_root: Path, source: TrackSource):
+    def __init__(
+        self, output_root: Path, source: TrackSource, *, source_root: Path | None = None
+    ):
         self.output_root = Path(output_root)
         self.output_root.mkdir(parents=True, exist_ok=True)
+        self.source_root = Path(source_root or self.output_root.parent / "uploads").resolve()
         self.source = source
         self._lock = threading.Lock()
         self._jobs: dict[str, _Entry] = {}
@@ -226,20 +299,69 @@ class JobRunner:
     def submit(
         self, video_path: Path, display_name: str, line: Line, options: ProcessOptions
     ) -> str:
-        video_path = Path(video_path)
-        if not video_path.is_file():
-            raise FileNotFoundError(f"video not found: {video_path.name}")
-        if self._stop.is_set():
-            raise RuntimeError("job runner is shut down")
-        job_id = uuid.uuid4().hex
-        job = VideoJob(job_id, safe_stem(display_name), line, JobStatus.QUEUED, 0.0, None)
-        entry = _Entry(job, time.time(), video_path, options)
-        (self.output_root / job_id).mkdir()
+        return self.submit_batch([(video_path, display_name, line, options)])[0]
+
+    def submit_batch(self, items: list[tuple[Path, str, Line, ProcessOptions]]) -> list[str]:
+        """Publish a complete batch before allowing its first job to run."""
+        if not items:
+            raise ValueError("batch is empty")
+        prepared = [(Path(path), name, line, options) for path, name, line, options in items]
+        for path, _, _, _ in prepared:
+            if not path.is_file():
+                raise FileNotFoundError(f"video not found: {path.name}")
+        batch_id = uuid.uuid4().hex
+        batch_folder = self.output_root / ".batches" / batch_id
+        entries: list[_Entry] = []
         with self._lock:
-            self._jobs[job_id] = entry
-            self._persist(entry)
-        self._queue.put(job_id)
-        return job_id
+            if self._stop.is_set():
+                raise RuntimeError("job runner is shut down")
+            batch_folder.mkdir(parents=True)
+            published: list[Path] = []
+            try:
+                for path, name, line, options in prepared:
+                    job_id = uuid.uuid4().hex
+                    job = VideoJob(job_id, safe_stem(name), line, JobStatus.QUEUED, 0.0, None)
+                    entry = _Entry(job, time.time(), path, options, batch_id=batch_id)
+                    entries.append(entry)
+                transaction = {"schema_version": 1, "state": "preparing",
+                               "job_ids": [e.job.job_id for e in entries]}
+                _write_json(batch_folder / "transaction.json", transaction)
+                for entry in entries:
+                    staged = batch_folder / entry.job.job_id
+                    staged.mkdir()
+                    _write_json(staged / JOB_FILE, self._record(entry))
+                for entry in entries:
+                    target = self.output_root / entry.job.job_id
+                    os.replace(batch_folder / entry.job.job_id, target)
+                    published.append(target)
+                transaction["state"] = "committed"
+                _write_json(batch_folder / "transaction.json", transaction)
+                for entry in entries:
+                    self._jobs[entry.job.job_id] = entry
+                    self._queue.put(entry.job.job_id)
+            except Exception:
+                # A journal that is not committed makes any locked leftovers invisible on restart.
+                try:
+                    _write_json(batch_folder / "transaction.json", {
+                        "schema_version": 1, "state": "aborted",
+                        "job_ids": [e.job.job_id for e in entries],
+                    })
+                except OSError:
+                    pass
+                for entry in entries:
+                    self._jobs.pop(entry.job.job_id, None)
+                for folder in published:
+                    try:
+                        shutil.rmtree(folder)
+                    except OSError:
+                        pass
+                for entry in entries:
+                    try:
+                        shutil.rmtree(batch_folder / entry.job.job_id)
+                    except OSError:
+                        pass
+                raise
+        return [entry.job.job_id for entry in entries]
 
     def get(self, job_id: str) -> VideoJob:
         with self._lock:
@@ -266,11 +388,18 @@ class JobRunner:
             if entry.job.status == JobStatus.RUNNING:
                 raise ValueError(f"job {job_id} is running and cannot be deleted")
             # Under the lock, so a QUEUED job cannot start while its folder is removed.
-            _remove_job_folder(self.output_root / job_id)
+            mark_deleting(self.output_root, job_id)
+            try:
+                _remove_job_folder(self.output_root / job_id)
+            except OSError:
+                entry.job.status, entry.job.error = JobStatus.ERROR, "deletion_pending"
+                self._persist_quietly(entry)
+                raise
+            resume_deletions(self.output_root)
             del self._jobs[job_id]
             # A QUEUED job is skipped by the worker; drop its source video here.
             if entry.video_path is not None:
-                _remove_source(entry.video_path)
+                self._remove_source(entry.video_path)
 
     def sweep_temp_files(self) -> list[Path]:
         """Delete `*.tmp*` leftovers (e.g. from a crash) in the folders of jobs that are not
@@ -291,6 +420,15 @@ class JobRunner:
                         continue
         return removed
 
+    def worker_alive(self) -> bool:
+        """True while the worker thread still runs (e.g. after a shutdown that timed out)."""
+        return self._worker.is_alive()
+
+    def wait_for_worker(self, timeout: float | None = None) -> bool:
+        """Block until the worker thread ends; True if it has ended."""
+        self._worker.join(timeout)
+        return not self._worker.is_alive()
+
     def shutdown(self, timeout: float = SHUTDOWN_TIMEOUT_S) -> None:
         """Stop the worker: the running job and all queued jobs end as ERROR "interrupted"."""
         self._stop.set()
@@ -307,11 +445,14 @@ class JobRunner:
             raise KeyError(job_id)
         return entry
 
-    def _persist(self, entry: _Entry) -> None:
-        """Write job.json; caller holds the lock. Skipped if the job folder was deleted."""
-        folder = self.output_root / entry.job.job_id
-        if entry.job.job_id not in self._jobs or not folder.is_dir():
+    def _remove_source(self, path: Path) -> None:
+        try:
+            safe = resolve_within(self.source_root, path)
+        except ValueError:
             return
+        _remove_source(safe)
+
+    def _record(self, entry: _Entry) -> dict[str, Any]:
         job = entry.job
         record: dict[str, Any] = {
             "job_id": job.job_id,
@@ -324,6 +465,16 @@ class JobRunner:
         if entry.video_path is not None and job.status in (JobStatus.QUEUED, JobStatus.RUNNING):
             # Lets a later start-up delete the source if this process dies before it does.
             record["source"] = str(entry.video_path)
+        if entry.batch_id is not None:
+            record["batch_id"] = entry.batch_id
+        return record
+
+    def _persist(self, entry: _Entry) -> None:
+        """Write job.json; caller holds the lock. Skipped if the job folder was deleted."""
+        folder = self.output_root / entry.job.job_id
+        if entry.job.job_id not in self._jobs or not folder.is_dir():
+            return
+        record = self._record(entry)
         _write_json(folder / JOB_FILE, record)
 
     def _persist_quietly(self, entry: _Entry) -> None:
@@ -335,38 +486,89 @@ class JobRunner:
             pass
 
     def _load_persisted(self) -> None:
+        pending_deletions = resume_deletions(self.output_root)
+        committed: set[str] = set()
+        unfinished: set[str] = set()
+        batches = self.output_root / ".batches"
+        if batches.is_dir():
+            for batch in batches.iterdir():
+                if not (batch.is_dir() and _JOB_ID.fullmatch(batch.name)):
+                    continue
+                try:
+                    transaction = json.loads(
+                        (batch / "transaction.json").read_text(encoding="utf-8")
+                    )
+                    if transaction.get("state") == "committed":
+                        committed.add(batch.name)
+                    else:
+                        unfinished.add(batch.name)
+                except (OSError, ValueError, TypeError):
+                    unfinished.add(batch.name)
         for folder in self.output_root.iterdir():
             if not (folder.is_dir() and _JOB_ID.fullmatch(folder.name)):
                 continue
             try:
-                data = json.loads((folder / JOB_FILE).read_text(encoding="utf-8"))
+                try:
+                    data = json.loads((folder / JOB_FILE).read_text(encoding="utf-8"))
+                except (OSError, ValueError, TypeError):
+                    data = json.loads((folder / "complete.json").read_text(encoding="utf-8"))
+                batch_id = data.get("batch_id")
+                if batch_id is not None and batch_id not in committed:
+                    if batch_id in unfinished:
+                        try:
+                            shutil.rmtree(folder)
+                        except OSError:
+                            pass
+                    continue
                 x1, y1, x2, y2 = (float(v) for v in data["line"])
                 job = VideoJob(
                     folder.name,
                     safe_stem(str(data["video_name"])),
                     Line((x1, y1), (x2, y2)),
-                    JobStatus(data["status"]),
+                    JobStatus(data.get("status", "DONE")),
                     0.0,
                     data.get("error"),
                 )
                 created = float(data.get("created", 0.0))
                 source = data.get("source")
             except (OSError, ValueError, KeyError, TypeError):
+                if folder.name in pending_deletions:
+                    self._jobs[folder.name] = _Entry(
+                        VideoJob(folder.name, "video", Line((0, 0), (1, 1)),
+                                 JobStatus.ERROR, 0.0, "deletion_pending"), 0.0
+                    )
                 continue  # not a readable job folder; leave it alone
+            if folder.name in pending_deletions:
+                job.status, job.error = JobStatus.ERROR, "deletion_pending"
+                self._jobs[job.job_id] = _Entry(job, created, batch_id=batch_id)
+                continue
+            marker_exists = (folder / "complete.json").exists()
+            if marker_exists and valid_completion(folder, folder.name):
+                job.status, job.error = JobStatus.DONE, None
+            elif marker_exists or (batch_id is not None and job.status == JobStatus.DONE):
+                job.status, job.error = JobStatus.ERROR, "completion_invalid"
             stale = job.status in (JobStatus.QUEUED, JobStatus.RUNNING)
             if stale:
                 job.status, job.error = JobStatus.ERROR, INTERRUPTED
                 if isinstance(source, str) and source:
                     orphan = Path(source)
                     if orphan.is_file():  # best effort: the old process never got to it
-                        _remove_source(orphan)
+                        self._remove_source(orphan)
                     else:
-                        remove_empty_upload_folder(orphan)
+                        try:
+                            remove_empty_upload_folder(resolve_within(self.source_root, orphan))
+                        except ValueError:
+                            pass
             job.progress = 1.0 if job.status == JobStatus.DONE else 0.0
-            entry = _Entry(job, created)
+            entry = _Entry(job, created, batch_id=batch_id)
             self._jobs[job.job_id] = entry
             if stale:  # only rewrite records that changed; never let a write stop startup
                 self._persist_quietly(entry)
+        for batch_id in unfinished:
+            try:
+                shutil.rmtree(batches / batch_id)
+            except OSError:
+                pass
 
     def _set_status(self, job_id: str, status: JobStatus, error: str | None = None) -> None:
         with self._lock:
@@ -436,6 +638,12 @@ class JobRunner:
         folder = self.output_root / job.job_id
         assert entry.video_path is not None and entry.options is not None
         try:
+            job_started = time.perf_counter()
+            registry = getattr(self.source, "registry", {})
+            spec = registry.get(entry.options.model_name) if isinstance(registry, dict) else None
+            metadata = (dataclasses.asdict(build_metadata(
+                entry.video_path, job.line, entry.options, spec,
+            )) if spec is not None else {"status": "unavailable", "reason": "no model registry"})
             info = probe_video(entry.video_path)
             with AnnotatedWriter(
                 folder / VIDEO_FILE, info.width, info.height, info.fps, job.line
@@ -461,16 +669,25 @@ class JobRunner:
                 )
                 # Leaving the `with` transcodes the annotated video (can take a while).
                 self._set_phase(job.job_id, PHASE_ENCODING)
+                encoding_started = time.perf_counter()
+            encoding_s = time.perf_counter() - encoding_started
             write_csv(result, job.video_name, folder / CSV_FILE)
             write_summary_csv(
-                result, job.video_name, entry.options.model_name, folder / SUMMARY_FILE
+                result, job.video_name, entry.options.model_name, folder / SUMMARY_FILE,
+                confidence=entry.options.confidence, imgsz=entry.options.imgsz,
             )
-            _write_json(folder / RESULT_FILE, build_result(job, entry.options, result))
+            timings = {"model_load_s": result.model_load_s,
+                       "frame_processing_s": result.frame_processing_s,
+                       "encoding_s": encoding_s,
+                       "end_to_end_s": time.perf_counter() - job_started}
+            _write_json(folder / RESULT_FILE,
+                        build_result(job, entry.options, result, metadata, timings))
+            write_completion(folder, job.job_id)
         except Exception as exc:  # any failure ends this job only; the worker keeps going
             self._finish(entry, folder, exc)
             return
         finally:
-            _remove_source(entry.video_path)
+            self._remove_source(entry.video_path)
         self._set_status(job.job_id, JobStatus.DONE)
 
     def _finish(self, entry: _Entry, folder: Path | None, exc: Exception) -> None:
@@ -479,6 +696,6 @@ class JobRunner:
             for name in (VIDEO_FILE, CSV_FILE, SUMMARY_FILE, RESULT_FILE):
                 _remove_quietly(folder / name)
         if entry.video_path is not None:
-            _remove_source(entry.video_path)
+            self._remove_source(entry.video_path)
         error = INTERRUPTED if isinstance(exc, _Interrupted) else _short_error(exc)
         self._set_status(entry.job.job_id, JobStatus.ERROR, error)

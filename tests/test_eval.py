@@ -63,6 +63,24 @@ def write_xml(path: Path, tracks: dict[int, list], ignored: list[tuple] = ()) ->
     return path
 
 
+def test_diagnostic_classes_not_coerced(tmp_path):
+    from eval.ground_truth import load_raw_annotations
+
+    targets = "".join(
+        f'<target id="{i}"><box left="{i*10}" top="0" width="8" height="8"/>'
+        f'<attribute vehicle_type="{kind}"/></target>'
+        for i, kind in enumerate(("car", "bus", "van", "others"), 1)
+    )
+    xml = tmp_path / "classes.xml"
+    xml.write_text(
+        f'<sequence><frame num="1"><target_list>{targets}</target_list></frame></sequence>',
+        encoding="utf-8",
+    )
+    assert [item.raw_class for item in load_raw_annotations(xml)] == [
+        "car", "bus", "van", "others",
+    ]
+
+
 class ScriptedSource:
     """Yields the given pixel tracks frame by frame (frame indices are 0-based)."""
 
@@ -70,7 +88,9 @@ class ScriptedSource:
         self.tracks = tracks
         self.n_frames = n_frames
 
-    def frames(self, video_path: Path, model_name: str, confidence: float) -> Iterator[FrameResult]:
+    def frames(
+        self, video_path: Path, model_name: str, confidence: float, imgsz: int = 640
+    ) -> Iterator[FrameResult]:
         for i in range(self.n_frames):
             dets = [
                 Detection(i, i / 25.0, tid, VehicleClass.car, 0.9, bbox)
@@ -263,6 +283,17 @@ def test_test_split_requires_frozen_lines(tmp_path):
     assert load_lines(lines, ["MVI_1"], "test") == {"MVI_1": LINE}
 
 
+@pytest.mark.parametrize(
+    "coords",
+    ([0, 2, 1, 2], [0, float("nan"), 1, 0.5], [0, float("inf"), 1, 0.5],
+     [0.5, 0.5, 0.5, 0.5]),
+)
+def test_invalid_lines_rejected(tmp_path, coords):
+    lines = write_lines(tmp_path / "lines.json", {"MVI_1": coords})
+    with pytest.raises(ValueError):
+        load_lines(lines, ["MVI_1"], "train")
+
+
 def test_report_has_row_per_model(tmp_path, monkeypatch):
     scratch = tmp_path / "scratch"
     scratch.mkdir()
@@ -310,7 +341,9 @@ class PerSequenceSource:
         self.fail = fail
         self.on_call = None
 
-    def frames(self, video_path: Path, model_name: str, confidence: float) -> Iterator[FrameResult]:
+    def frames(
+        self, video_path: Path, model_name: str, confidence: float, imgsz: int = 640
+    ) -> Iterator[FrameResult]:
         if self.on_call is not None:
             self.on_call(video_path.stem)
         if video_path.stem in self.fail:

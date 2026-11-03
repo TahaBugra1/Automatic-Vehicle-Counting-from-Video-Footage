@@ -190,13 +190,43 @@ def test_weak_flag_for_short_counted_track():
     assert flags[0].frame == events[0].frame
 
 
-def test_class_uncertain_when_class_changes():
+def _track_with_trucks(n_truck: int):
     ys = [40 + i * 10 for i in range(12)]
     track = straight_track(1, 100, 0, ys)
-    track[3] = det(3, 1, 100, ys[3], cls=VehicleClass.truck)
-    events, flags = run(track)
+    for i in range(n_truck):
+        track[i] = det(i, 1, 100, ys[i], cls=VehicleClass.truck)
+    return track
+
+
+def test_class_uncertain_when_a_second_class_has_a_real_share():
+    events, flags = run(_track_with_trucks(4))  # 4 of 12 frames (33 %)
     assert len(events) == 1
     assert kinds(flags) == [FlagKind.CLASS_UNCERTAIN]
+    assert "car %67" in flags[0].detail and "truck %33" in flags[0].detail
+
+
+def test_no_class_uncertain_flag_for_a_single_stray_frame():
+    events, flags = run(_track_with_trucks(1))  # 1 of 12 frames (8 %) is noise
+    assert len(events) == 1
+    assert flags == []
+
+
+def test_class_uncertain_threshold_is_configurable():
+    cfg = FlagConfig(class_uncertain_min_share=0.05)
+    _, flags = run(_track_with_trucks(1), cfg)
+    assert kinds(flags) == [FlagKind.CLASS_UNCERTAIN]
+
+
+def test_track_classes_is_the_majority_class_with_confidence_tie_break():
+    rec = TrackRecorder(LINE)
+    for i in range(7):
+        rec.observe(det(i, 1, 100, 40 + i, cls=VehicleClass.car))
+    for i in range(7, 10):
+        rec.observe(det(i, 1, 100, 40 + i, cls=VehicleClass.truck))
+    for i in range(4):  # tie: 2 bus vs 2 motorcycle, the more confident one wins
+        cls = VehicleClass.bus if i < 2 else VehicleClass.motorcycle
+        rec.observe(det(i, 2, 50, 40 + i, cls=cls, confidence=0.5 if i < 2 else 0.9))
+    assert rec.track_classes() == {1: VehicleClass.car, 2: VehicleClass.motorcycle}
 
 
 def test_crowded_flag_on_overlapping_boxes_at_crossing():
@@ -215,3 +245,52 @@ def test_clean_track_produces_no_flags():
     events, flags = run(straight_track(1, 100, 0, ys))
     assert len(events) == 1
     assert flags == []
+
+
+# --- late detection: first seen just past the line, moving away ---------------------------
+
+
+def late_flags(ys, x=100, start_frame=20, **kw):
+    _, flags = run(straight_track(1, x, start_frame, ys, **kw), last_frame=VIDEO_END)
+    return [f for f in flags if f.kind == FlagKind.MISSED]
+
+
+def test_late_detection_flag_for_vehicle_first_seen_past_the_line_moving_away():
+    ys = [130 + 5 * i for i in range(12)]  # 30 px past the line (positive side), moving away
+    (flag,) = late_flags(ys)
+    assert flag.direction == Direction.ONE  # it must have crossed negative -> positive
+    assert flag.counted is False and flag.frame == 20
+    assert "geç tespit" in flag.detail
+
+
+def test_late_detection_direction_two_on_the_negative_side():
+    ys = [70 - 5 * i for i in range(12)]  # 30 px before the line, moving up and away
+    (flag,) = late_flags(ys)
+    assert flag.direction == Direction.TWO
+
+
+def test_no_late_detection_flag_when_first_seen_far_from_the_line():
+    assert late_flags([190 + 5 * i for i in range(12)]) == []  # 90 px > 3 box heights (60 px)
+
+
+def test_no_late_detection_flag_for_vehicle_present_at_video_start():
+    assert late_flags([130 + 5 * i for i in range(12)], start_frame=0) == []
+
+
+def test_no_late_detection_flag_for_vehicle_that_is_not_moving_away():
+    assert late_flags([130, 131, 130, 131, 130, 131, 130, 131, 130, 131, 130, 131]) == []
+
+
+def test_no_late_detection_flag_outside_the_counting_segment():
+    assert late_flags([130 + 5 * i for i in range(12)], x=400) == []
+
+
+def test_no_late_detection_flag_for_a_counted_vehicle():
+    ys = [70, 80, 90, 110, 120, 130, 140, 150, 160, 170, 180, 190]  # a normal crossing
+    events, flags = run(straight_track(1, 100, 20, ys), last_frame=VIDEO_END)
+    assert len(events) == 1
+    assert [f for f in flags if f.kind == FlagKind.MISSED] == []
+
+
+def test_no_late_detection_flag_for_a_short_track():
+    assert late_flags([130 + 5 * i for i in range(5)]) == []

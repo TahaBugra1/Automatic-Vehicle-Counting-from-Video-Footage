@@ -28,15 +28,16 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from . import paths
 from .geometry import Line
 from .jobs import CSV_FILE, SUMMARY_FILE, VIDEO_FILE, JobRunner, JobStatus, safe_stem
+from .model_registry import default_registry, resolve_model
 from .pipeline import ProcessOptions
-from .tracking import VideoReadError, probe_video
+from .tracking import DEFAULT_IMGSZ, VideoReadError, probe_video
 
 ALLOWED_EXTENSIONS = (".mp4", ".mov", ".avi", ".mkv")
-ALLOWED_MODELS = ("yolo11n.pt", "yolo11s.pt", "yolo11m.pt")
 MAX_FILES = 5
 MAX_UPLOAD_BYTES = 500 * 1024 * 1024
 CHUNK_BYTES = 1024 * 1024
 MIN_CONFIDENCE, MAX_CONFIDENCE = 0.05, 0.95
+ALLOWED_IMGSZ = (640, 960, 1280)  # YOLO inference sizes the UI offers
 DEFAULT_MODEL = "yolo11s.pt"  # POST /api/jobs default when model_name is missing
 CPU_DEFAULT_MODEL = "yolo11n.pt"  # suggested by GET /api/system when CUDA is unavailable
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -67,6 +68,10 @@ MESSAGES: dict[str, dict[str, str]] = {
         "tr": "Bu video zaten bir işe gönderildi.",
         "en": "This video was already submitted.",
     },
+    "submit_unavailable": {
+        "tr": "İşler kaydedilemedi; videoları tekrar gönderebilirsiniz.",
+        "en": "Jobs could not be saved; you can submit the videos again.",
+    },
     "invalid_request": {"tr": "Geçersiz istek.", "en": "Invalid request."},
     "invalid_id": {"tr": "Geçersiz kimlik.", "en": "Invalid id."},
     "video_not_found": {"tr": "Video bulunamadı.", "en": "Video not found."},
@@ -82,8 +87,11 @@ MESSAGES: dict[str, dict[str, str]] = {
     },
     "result_corrupt": {"tr": "Sonuç dosyası okunamadı.", "en": "The result file is unreadable."},
     "file_in_use": {
-        "tr": "Bir dosya kullanımda. Videoyu kapatıp tekrar deneyin.",
-        "en": "A file is in use. Close the video and try again.",
+        "tr": (
+            "Bir dosya (video veya CSV) başka bir programda açık. "
+            "Dosyayı kapatıp tekrar deneyin."
+        ),
+        "en": "A file (the video or a CSV) is open in another program. Close it and try again.",
     },
     "bad_video_count": {
         "tr": "Bir iş için 1-{max} video seçilmelidir.",
@@ -101,10 +109,18 @@ MESSAGES: dict[str, dict[str, str]] = {
         "tr": "Geçersiz model. İzin verilenler: {allowed}.",
         "en": "Invalid model. Allowed: {allowed}.",
     },
+    "model_unavailable": {
+        "tr": "Model ağırlığı eksik veya doğrulanamadı: {model}.",
+        "en": "Model weights are missing or could not be verified: {model}.",
+    },
     "bad_host": {"tr": "Bu ana makine adına izin verilmiyor.", "en": "This host is not allowed."},
     "bad_origin": {
         "tr": "Farklı kaynaktan gelen istek reddedildi.",
         "en": "Cross-origin request rejected.",
+    },
+    "bad_imgsz": {
+        "tr": "Geçersiz algılama çözünürlüğü. İzin verilenler: {allowed}.",
+        "en": "Invalid detection resolution. Allowed: {allowed}.",
     },
     "bad_confidence": {
         "tr": "Güven eşiği {lo} ile {hi} arasında olmalı.",
@@ -139,12 +155,13 @@ class JobRequest(BaseModel):
     videos: list[VideoLine]
     model_name: str = DEFAULT_MODEL
     confidence: float = 0.25
+    imgsz: int = DEFAULT_IMGSZ
 
 
 def _default_runner() -> JobRunner:
     from .tracking import UltralyticsTrackSource  # lazy: keeps torch/ultralytics off import
 
-    return JobRunner(paths.output_dir(), UltralyticsTrackSource())
+    return JobRunner(paths.output_dir(), UltralyticsTrackSource(), source_root=paths.upload_dir())
 
 
 @functools.cache
@@ -275,6 +292,12 @@ class _HostOriginGuard:
         await self.app(scope, receive, send)
 
 
+def _release_when_idle(job_runner: JobRunner, lock: paths.InstanceLock) -> None:
+    """Release the instance lock once the runner's worker thread has ended."""
+    job_runner.wait_for_worker()
+    lock.release()
+
+
 def create_app(
     runner: JobRunner | None = None,
     upload_dir: Path | None = None,
@@ -283,17 +306,51 @@ def create_app(
 ) -> FastAPI:
     """Build the app. Defaults keep data outside the repository (see `paths.data_dir`)."""
     owns_runner = runner is None
-    job_runner = runner if runner is not None else _default_runner()
-    uploads = Path(upload_dir) if upload_dir is not None else paths.upload_dir()
-    # Start-up cleanup (NFR-7): stale/empty upload folders and temp files of crashed jobs.
-    paths.sweep_uploads(uploads)
-    job_runner.sweep_temp_files()
+    # The default data folder is shared by every checkout: a second server (e.g. one that will
+    # fail with "address in use", since uvicorn runs this factory before binding) must not load
+    # or sweep the first one's jobs. Lock first, before anything touches the folder. The lock is
+    # needed whenever ANY default folder under the data dir is used (default runner = shared
+    # outputs, default upload dir = shared uploads); only fully explicit paths skip it.
+    instance_lock = None
+    if runner is None or upload_dir is None:
+        instance_lock = paths.acquire_instance_lock(paths.data_dir())
+    try:
+        job_runner = runner if runner is not None else _default_runner()
+        registry = getattr(job_runner.source, "registry", None)
+        if registry is None:
+            registry = default_registry()
+        uploads = Path(upload_dir) if upload_dir is not None else paths.upload_dir()
+        # Start-up cleanup (NFR-7): stale/empty upload folders and temp files of crashed jobs.
+        paths.sweep_uploads(uploads)
+        job_runner.sweep_temp_files()
+    except BaseException:
+        if instance_lock is not None:
+            instance_lock.release()
+        raise
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-        yield
-        if owns_runner:
-            job_runner.shutdown()
+        try:
+            yield
+        finally:
+            try:
+                if owns_runner:
+                    job_runner.shutdown()
+            finally:
+                # A worker that outlives the shutdown timeout (model load / video encoding cannot
+                # be interrupted) may still use the data folder, so the lock must outlive this
+                # app object too: hand it to a daemon thread that releases it exactly once, when
+                # the worker has ended (the OS drops it at process exit anyway).
+                if instance_lock is not None:
+                    if owns_runner and job_runner.worker_alive():
+                        threading.Thread(
+                            target=_release_when_idle,
+                            args=(job_runner, instance_lock),
+                            name="visionflow-lock-release",
+                            daemon=True,
+                        ).start()
+                    else:
+                        instance_lock.release()
 
     app = FastAPI(title="visionflow", lifespan=lifespan)
     app.add_middleware(
@@ -346,6 +403,20 @@ def create_app(
     def system() -> dict[str, object]:
         cuda = _cuda_available()
         return {"cuda": cuda, "default_model": DEFAULT_MODEL if cuda else CPU_DEFAULT_MODEL}
+
+    @app.get("/api/models")
+    def models() -> list[dict[str, object]]:
+        items = []
+        for model_id, spec in registry.items():
+            try:
+                resolve_model(model_id, registry)
+                available = True
+            except ValueError:
+                available = False
+            items.append({"id": model_id, "name": model_id,
+                          "classes": sorted(set(spec.class_map.values())),
+                          "available": available})
+        return items
 
     @app.post("/api/videos")
     def upload_videos(files: list[UploadFile]) -> list[dict[str, object]]:
@@ -413,13 +484,21 @@ def create_app(
         ids = [v.video_id for v in body.videos]
         if len(set(ids)) != len(ids):
             raise ApiError(400, "duplicate_video")
-        if body.model_name not in ALLOWED_MODELS:
-            raise ApiError(400, "bad_model", allowed=" ".join(ALLOWED_MODELS))
+        if body.model_name not in registry:
+            raise ApiError(400, "bad_model", allowed=" ".join(registry))
+        if hasattr(job_runner.source, "registry"):
+            try:
+                resolve_model(body.model_name, registry)
+            except ValueError:
+                raise ApiError(400, "model_unavailable", model=body.model_name) from None
+        if body.imgsz not in ALLOWED_IMGSZ:
+            raise ApiError(400, "bad_imgsz", allowed=" ".join(str(s) for s in ALLOWED_IMGSZ))
         if not MIN_CONFIDENCE <= body.confidence <= MAX_CONFIDENCE:
             raise ApiError(400, "bad_confidence", lo=MIN_CONFIDENCE, hi=MAX_CONFIDENCE)
         lines = [_parse_line(v.line) for v in body.videos]
-        options = ProcessOptions(model_name=body.model_name, confidence=body.confidence)
-        created = []
+        options = ProcessOptions(
+            model_name=body.model_name, confidence=body.confidence, imgsz=body.imgsz
+        )
         with submit_lock:  # check all, mark all, then submit: atomic for the whole request
             if any(i in submitted for i in ids):
                 raise ApiError(409, "video_used")
@@ -427,15 +506,20 @@ def create_app(
                 paths = [find_video(i) for i in ids]
             except ApiError as exc:
                 raise ApiError(400, exc.key) from None
+            try:
+                job_ids = job_runner.submit_batch([
+                    (path, path.stem, line, options)
+                    for path, line in zip(paths, lines, strict=True)
+                ])
+            except FileNotFoundError:
+                raise ApiError(400, "video_not_found") from None
+            except OSError:
+                raise ApiError(503, "submit_unavailable") from None
             submitted.update(ids)
-            for video_id, path, line in zip(ids, paths, lines, strict=True):
-                try:
-                    job_id = job_runner.submit(path, path.stem, line, options)
-                except FileNotFoundError:
-                    submitted.discard(video_id)
-                    raise ApiError(400, "video_not_found") from None
-                created.append({"job_id": job_id, "video_id": video_id})
-        return created
+        return [
+            {"job_id": job_id, "video_id": video_id}
+            for job_id, video_id in zip(job_ids, ids, strict=True)
+        ]
 
     def status_of(job_id: str) -> dict[str, object]:
         _check_id(job_id)

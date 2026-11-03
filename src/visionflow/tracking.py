@@ -12,15 +12,11 @@ import cv2
 import numpy as np
 import yaml
 
+from .model_registry import COCO_CLASS_MAP, default_registry, resolve_model, validate_names
 from .models import Detection, VehicleClass
 
 DEFAULT_FPS = 25.0
-COCO_TO_VEHICLE = {
-    2: VehicleClass.car,
-    3: VehicleClass.motorcycle,
-    5: VehicleClass.bus,
-    7: VehicleClass.truck,
-}
+COCO_TO_VEHICLE = COCO_CLASS_MAP
 
 
 class VideoReadError(Exception):
@@ -46,9 +42,12 @@ class FrameResult:
     image: np.ndarray
 
 
+DEFAULT_IMGSZ = 640  # YOLO inference size (long side); larger finds smaller vehicles but is slower
+
+
 class TrackSource(Protocol):
     def frames(
-        self, video_path: Path, model_name: str, confidence: float
+        self, video_path: Path, model_name: str, confidence: float, imgsz: int = DEFAULT_IMGSZ
     ) -> Iterator[FrameResult]: ...
 
 
@@ -128,9 +127,15 @@ def _write_tracker_yaml(cfg: dict[str, object]) -> Path:
 
 
 class UltralyticsTrackSource:
-    """YOLO11 detection + ByteTrack tracking, restricted to COCO vehicle classes."""
+    """YOLO detection + ByteTrack with a verified, local class map."""
 
-    def frames(self, video_path: Path, model_name: str, confidence: float) -> Iterator[FrameResult]:
+    def __init__(self, registry=None):
+        self.registry = registry if registry is not None else default_registry()
+
+    def frames(
+        self, video_path: Path, model_name: str, confidence: float, imgsz: int = DEFAULT_IMGSZ
+    ) -> Iterator[FrameResult]:
+        spec = resolve_model(model_name, self.registry)
         from ultralytics import YOLO
 
         fps = probe_video(video_path).fps
@@ -138,26 +143,33 @@ class UltralyticsTrackSource:
         tracker_path = _write_tracker_yaml(cfg)
         try:
             # A fresh model per video so tracker state never leaks between videos.
-            model = YOLO(model_name)
+            model = YOLO(str(spec.weights))
+            validate_names(spec, model.names)
             results = model.track(
                 source=str(video_path),
                 stream=True,
                 persist=True,
                 tracker=str(tracker_path),
-                classes=list(COCO_TO_VEHICLE),
+                classes=list(spec.class_map),
                 conf=min(confidence, float(cfg["track_low_thresh"])),
+                imgsz=imgsz,
+                # One box per object: without this YOLO keeps a separate box for every class (a van
+                # as both "car" and "truck"), and each box gets its own track id.
+                agnostic_nms=True,
                 verbose=False,
             )
             # Close the stream deterministically (releases the video reader) when the consumer
             # stops early or raises, instead of waiting for garbage collection.
             with contextlib.closing(results):
                 for index, result in enumerate(results):
-                    yield _to_frame_result(index, index / fps, result)
+                    yield _to_frame_result(index, index / fps, result, spec.class_map)
         finally:
             tracker_path.unlink(missing_ok=True)
 
 
-def _to_frame_result(index: int, time_s: float, result) -> FrameResult:
+def _to_frame_result(
+    index: int, time_s: float, result, class_map: dict[int, VehicleClass] = COCO_TO_VEHICLE
+) -> FrameResult:
     height, width = result.orig_shape[:2]
     detections: list[Detection] = []
     boxes = result.boxes
@@ -166,7 +178,7 @@ def _to_frame_result(index: int, time_s: float, result) -> FrameResult:
         classes = boxes.cls.int().tolist()
         confs = boxes.conf.tolist()
         for track_id, cls, conf, xyxy in zip(ids, classes, confs, boxes.xyxy.tolist()):
-            vehicle = COCO_TO_VEHICLE.get(cls)
+            vehicle = class_map.get(cls)
             if vehicle is None:
                 continue
             bbox = (xyxy[0], xyxy[1], xyxy[2], xyxy[3])

@@ -78,7 +78,10 @@ def write_csv(result: VideoResult, video_name: str, path: Path) -> None:
             )  # fmt: skip
 
 
-def write_summary_csv(result: VideoResult, video_name: str, model_name: str, path: Path) -> None:
+def write_summary_csv(
+    result: VideoResult, video_name: str, model_name: str, path: Path, *,
+    confidence: float | None = None, imgsz: int | None = None,
+) -> None:
     """Summary metrics of one video as `metrik,deger` rows (UTF-8 with BOM)."""
     s = result.summary
     rows: list[tuple[str, object]] = [
@@ -93,17 +96,47 @@ def write_summary_csv(result: VideoResult, video_name: str, model_name: str, pat
         ("model", _neutralize_formula(model_name)),
         *((cls.value, s.by_class.get(cls, 0)) for cls in VehicleClass),
     ]
+    if confidence is not None:
+        rows.append(("confidence", confidence))
+    if imgsz is not None:
+        rows.append(("imgsz", imgsz))
     with path.open("w", encoding=CSV_ENCODING, newline="") as f:
         writer = csv.writer(f)
         writer.writerow(SUMMARY_COLUMNS)
         writer.writerows(rows)
 
 
-_GREEN = (0, 200, 0)
 _RED = (0, 0, 220)
 _YELLOW = (0, 220, 220)
 _WHITE = (255, 255, 255)
+_BLACK = (0, 0, 0)
 _FONT = cv2.FONT_HERSHEY_SIMPLEX
+# One bright colour per vehicle class (BGR), so classes are told apart at a glance.
+_CLASS_COLORS = {
+    VehicleClass.car: (0, 200, 0),
+    VehicleClass.bus: (0, 165, 255),
+    VehicleClass.truck: (255, 120, 255),
+    VehicleClass.motorcycle: (255, 200, 0),
+}
+
+
+def _draw_label(image, text: str, x: int, y_top: int, color, scale: float, thickness: int) -> None:
+    """Text on a filled, class-coloured background with dark text, kept inside the image.
+
+    Placed above `y_top` (the box top); if there is no room above, just below it.
+    """
+    (tw, th), baseline = cv2.getTextSize(text, _FONT, scale, thickness)
+    pad = max(2, round(3 * scale))
+    box_w, box_h = tw + 2 * pad, th + baseline + 2 * pad
+    height, width = image.shape[:2]
+    x0 = min(max(x, 0), max(width - box_w, 0))
+    y0 = y_top - box_h
+    if y0 < 0:
+        y0 = min(y_top, max(height - box_h, 0))
+    cv2.rectangle(image, (x0, y0), (x0 + box_w, y0 + box_h), color, -1)
+    cv2.putText(
+        image, text, (x0 + pad, y0 + pad + th), _FONT, scale, _BLACK, thickness, cv2.LINE_AA
+    )
 
 
 class AnnotatedWriter:
@@ -120,6 +153,8 @@ class AnnotatedWriter:
         self._writer: cv2.VideoWriter | None = None
         self._counts: dict[Direction, int] = {d: 0 for d in Direction}
         self._seen: set[tuple[int, int]] = set()
+        # Overlay sizes follow the frame height (720 px = 1.0), so labels stay readable in 4K.
+        self._scale = max(height / 720.0, 0.5)
 
     def __enter__(self) -> "AnnotatedWriter":
         writer = cv2.VideoWriter(
@@ -146,19 +181,33 @@ class AnnotatedWriter:
                 self._counts[e.direction] += 1
         image = frame.image.copy()
         self._draw_line(image)
+        scale = self._scale
+        box_thickness = max(2, round(2 * scale))
+        text_scale, text_thickness = 0.6 * scale, max(1, round(1.5 * scale))
         for det in frame.detections:
             x1, y1, x2, y2 = (round(v) for v in det.bbox)
-            cv2.rectangle(image, (x1, y1), (x2, y2), _GREEN, 2)
-            label = f"#{det.track_id} {det.cls.value}"
-            cv2.putText(image, label, (x1, max(y1 - 6, 12)), _FONT, 0.5, _GREEN, 1, cv2.LINE_AA)
-        # ASCII labels: cv2 Hershey fonts cannot render "ö".
-        cv2.putText(
-            image, f"Yon 1: {self._counts[Direction.ONE]}", (10, 25), _FONT, 0.7, _WHITE, 2
-        )
-        cv2.putText(
-            image, f"Yon 2: {self._counts[Direction.TWO]}", (10, 55), _FONT, 0.7, _WHITE, 2
-        )
+            color = _CLASS_COLORS.get(det.cls, (0, 200, 0))
+            cv2.rectangle(image, (x1, y1), (x2, y2), color, box_thickness)
+            label = f"#{det.track_id} {det.cls.value} {det.confidence:.2f}"
+            _draw_label(image, label, x1, y1, color, text_scale, text_thickness)
+        self._draw_counters(image)
         self._writer.write(image)
+
+    def _draw_counters(self, image) -> None:
+        # ASCII labels: cv2 Hershey fonts cannot render "ö". Dark panel keeps them readable.
+        scale = self._scale
+        lines = [f"Yon 1: {self._counts[Direction.ONE]}", f"Yon 2: {self._counts[Direction.TWO]}"]
+        font_scale, thickness = 0.8 * scale, max(1, round(2 * scale))
+        line_h = round(34 * scale)
+        panel_w = max(cv2.getTextSize(t, _FONT, font_scale, thickness)[0][0] for t in lines)
+        x0, y0 = round(8 * scale), round(8 * scale)
+        x1, y1 = x0 + panel_w + round(16 * scale), y0 + line_h * len(lines) + round(8 * scale)
+        shade = image.copy()
+        cv2.rectangle(shade, (x0, y0), (x1, y1), _BLACK, -1)
+        cv2.addWeighted(shade, 0.55, image, 0.45, 0, image)
+        for i, text in enumerate(lines):
+            org = (x0 + round(8 * scale), y0 + round(28 * scale) + i * line_h)
+            cv2.putText(image, text, org, _FONT, font_scale, _WHITE, thickness, cv2.LINE_AA)
 
     def _draw_line(self, image) -> None:
         (sx, sy), (ex, ey) = self.line.start, self.line.end

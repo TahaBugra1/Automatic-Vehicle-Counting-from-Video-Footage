@@ -54,12 +54,19 @@
       <div class="field">
         <label for="model" data-i18n="settings.model">Model</label>
         <select id="model" aria-describedby="model-help model-gpu">
-          <option value="yolo11n.pt">yolo11n</option>
-          <option value="yolo11s.pt" selected>yolo11s</option>
-          <option value="yolo11m.pt">yolo11m</option>
         </select>
         <p id="model-help" class="muted small" data-i18n="settings.modelHelp"></p>
         <p id="model-gpu" class="muted small" data-i18n="settings.noGpu" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="imgsz" data-i18n="settings.imgsz">Algılama çözünürlüğü</label>
+        <select id="imgsz" aria-describedby="imgsz-help">
+          <option value="640" selected data-i18n="settings.imgsz640">640 (hızlı)</option>
+          <option value="960" data-i18n="settings.imgsz960">960</option>
+          <option value="1280" data-i18n="settings.imgsz1280">1280 (küçük araçlar, yavaş)</option>
+        </select>
+        <p id="imgsz-help" class="muted small" data-i18n="settings.imgszHelp"></p>
       </div>
 
       <div class="field">

@@ -58,11 +58,13 @@ Beklenen: `True` ve `+cuXXX` ekli bir sürüm. `False` ise GPU kullanılmıyordu
 
 ## Kullanım
 
-1. **Video ekleyin:** 1-5 video (`.mp4`, `.mov`, `.avi`, `.mkv`; her biri en çok 500 MB). Sürükleyip bırakabilir veya tıklayıp seçebilirsiniz.
+1. **Video ekleyin:** 1-5 video (`.mp4`, `.mov`, `.avi`, `.mkv`; her biri en çok 500 MiB = 524.288.000 bayt). Sürükleyip bırakabilir veya tıklayıp seçebilirsiniz.
 2. **Sayım çizgisini çizin:** Soldaki önizlemede (videonun ilk karesi) çizginin iki ucunu sürükleyin ya da odaklanıp ok tuşlarıyla taşıyın. Her videonun kendi çizgisi vardır. Ok, "Yön 1" tarafını gösterir; çizgiyi geçen araç oka doğru gidiyorsa Yön 1, tersiyse Yön 2 sayılır. **Yönü çevir** düğmesi okun yönünü değiştirir (Yön 1 ile Yön 2'nin yerini değiştirir).
-3. **Ayarlar:** Model `yolo11n` / `yolo11s` / `yolo11m` (büyük model daha doğru ama daha yavaştır). Arayüz açılışta sunucuya CUDA olup olmadığını sorar (`GET /api/system`): GPU varsa `yolo11s`, yoksa `yolo11n` önceden seçilir ve model seçicinin altında "GPU yok: yolo11n önerilir" notu görünür; elle yaptığınız seçim korunur. (`POST /api/jobs` isteğinde model belirtilmezse sunucu varsayılanı `yolo11s`'tir.) Güven eşiği 0,05-0,95 arasıdır (varsayılan 0,25); düşük değer daha çok araç yakalar ama daha çok yanlış alarm verir. Eşik ByteTrack'in içinde uygulanır (bkz. "Bilinen sınırlamalar"). "Listeden çıkar" yüklenen videoyu sunucudan da siler.
-4. **Sayımı başlatın.** Videolar sırayla işlenir (aynı anda bir video); ilerleme çubuğunun yanında aşama görünür: *model yükleniyor* (ilk çalıştırmada ağırlık indirmesi dahil), *kareler işleniyor*, *sonuç videosu hazırlanıyor*.
-5. **Sonuçlar:** İş bitince toplam, yöne/sınıfa göre dağılım, dakikalık grafik, güvenilirlik rozeti, çizgili sonuç videosu (tarayıcıda oynar), MP4, CSV ve Özet CSV indirme düğmeleri ile şüpheli geçiş listesi görünür. Listedeki bir satıra tıklamak videoyu o ana atlatır. Sonuçlar veri klasöründe (`outputs/<iş kimliği>/`, bkz. "Gizlilik ve veri klasörü") saklanır; sayfa yenilense veya sunucu yeniden başlasa da arayüzde yeniden listelenir ve arayüzden silinebilir (hatalı/yarıda kalmış işler dahil). Silerken dosya başka bir programda açıksa iş silinmez ve "videoyu kapatıp tekrar deneyin" uyarısı görünür. Kaynak video işlemden sonra silinir.
+3. **Ayarlar:** Model `yolo11n` / `yolo11s` / `yolo11m` (büyük model daha doğru ama daha yavaştır). Arayüz açılışta sunucuya CUDA olup olmadığını sorar (`GET /api/system`): GPU varsa `yolo11s`, yoksa `yolo11n` önceden seçilir ve model seçicinin altında "GPU yok: yolo11n önerilir" notu görünür; elle yaptığınız seçim korunur. (`POST /api/jobs` isteğinde model belirtilmezse sunucu varsayılanı `yolo11s`'tir.) **Algılama çözünürlüğü** (640 / 960 / 1280, varsayılan 640): YOLO'nun girdi boyutudur; yüksek değer uzaktaki küçük araçları (örneğin motosiklet) daha iyi bulur ama işlem süresi yaklaşık boyutun karesiyle artar (1280, 640'a göre kabaca 4 kat yavaş; bu oran ölçülmedi, tahmindir). Güven eşiği 0,05-0,95 arasıdır (varsayılan 0,25); düşük değer daha çok araç yakalar ama daha çok yanlış alarm verir. Eşik ByteTrack'in içinde uygulanır (bkz. "Bilinen sınırlamalar"). "Listeden çıkar" yüklenen videoyu sunucudan da siler.
+Model seçenekleri artık `/api/models` kaydından yüklenir; yukarıdaki GPU varsayılanı yalnızca seçilen ağırlık yerel olarak mevcut ve doğrulanmışsa uygulanır. Eksik veya karma uyuşmazlığı olan ağırlıkla API iş başlatmayı da reddeder.
+
+4. **Sayımı başlatın.** Videolar sırayla işlenir (aynı anda bir video); ilerleme çubuğunun yanında aşama görünür: *model yükleniyor*, *kareler işleniyor*, *sonuç videosu hazırlanıyor*. Ağırlık dosyası önceden yerel olarak hazırlanmış olmalıdır.
+5. **Sonuçlar:** İş bitince toplam, yöne/sınıfa göre dağılım, dakikalık grafik, güvenilirlik rozeti, çizgili sonuç videosu (tarayıcıda oynar), MP4, CSV ve Özet CSV indirme düğmeleri ile şüpheli geçiş listesi görünür. Listedeki bir satıra tıklamak videoyu o ana atlatır. Sonuçlar veri klasöründe (`outputs/<iş kimliği>/`, bkz. "Gizlilik ve veri klasörü") saklanır; sayfa yenilense veya sunucu yeniden başlasa da arayüzde yeniden listelenir ve arayüzden silinebilir (hatalı/yarıda kalmış işler dahil). Silerken dosya başka bir programda açıksa iş `deletion_pending` durumunda kalır, sonuçları indirilemez; dosyayı kapatıp tekrar silin. Yeniden başlatmada silme işlemi sürdürülür. Uygulamanın yüklediği kaynak kopyası işlemden sonra silinir; yeniden çalıştırma için asıl videoyu yeniden yükleyin.
 
 Arayüz Türkçe ve İngilizcedir (sağ üstteki dil seçici).
 
@@ -70,13 +72,14 @@ Arayüz Türkçe ve İngilizcedir (sağ üstteki dil seçici).
 
 - **Toplam:** `N araç (a fazla, b eksik olabilir)`. `a`, toplamda sayılmış ama şüpheli işaretlenmiş (yanlış fazla sayılmış olabilecek) geçiş sayısıdır; `b`, çizgiye varmadan kaybolan, sayılmamış olası kaçırılan araç sayısıdır. Bu bir güven aralığı değil, sezgisel bir uyarıdır.
 - **Olası kaçırılan araçlar toplama dahil DEĞİLDİR.** Yalnızca listede ve CSV'de görünür.
-- **Güvenilirlik rozeti:** `(a + b) / (toplam + b)` oranına göre. Oran `< 0,05` ise Yüksek, `< 0,15` ise Orta, değilse Düşük; hiç araç sayılmadıysa Belirsiz. Eşikler `config/reliability.json` dosyasındadır ve **yer tutucudur** (`"placeholder": true`); UA-DETRAC ile ayarlanmamıştır.
+- **Güvenilirlik rozeti:** `(a + b) / (toplam + b)` oranına göre. Oran `< 0,05` ise Yüksek, `< 0,15` ise Orta, değilse Düşük; hiç araç sayılmadıysa Belirsiz. Eşikler `config/reliability.json` dosyasındadır ve **yer tutucudur** (`"placeholder": true`); UA-DETRAC ile ayarlanmamıştır. Sonuç kartında “Deneysel gösterge; doğruluk garantisi değildir.” açıklaması görünür. Eski sonuçlarda kalibrasyon alanı yoksa açıklama yine gösterilir.
 - **Şüpheli geçiş türleri:**
   - *olası kaçırılan araç:* Sayılmamış bir takip, çizgi parçasının hizasında (çizgi uzunluğunun %5'i kadar pay ile; sayaçla aynı) çizgiye 60 px'ten yakın bir yerde kayboldu. Ayrıca: takip en az 10 kare sürmüş olmalı, çizgiye ilk görüldüğü yerden en az 20 px yaklaşmış olmalı, çizginin hâlâ başladığı tarafında olmalı ve videonun son 5 karesinde görünmüyor olmalı (video bittiği için "kaybolmuş" sayılmaz). Yaklaşma yönü (gittiği taraf) listede ve CSV'nin `yön` sütununda verilir. Toplamda yoktur.
+  - *olası kaçırılan araç (geç tespit):* Aynı işaret türü, ikinci bir durum için de verilir: sayılmamış bir takip çizginin **ardında**, çizgiye en çok 3 kutu yüksekliği kadar yakın ve çizgi parçasının hizasında **ilk kez** görüldü, çizgiden en az 20 px uzaklaştı ve videonun ilk 5 karesinde başlamadı. Böyle bir araç büyük olasılıkla çizgiyi geçerken dedektör tarafından görülemedi (örneğin uzaktaki küçük bir motosiklet). Açıklamada "geç tespit" yazar; muhtemel geçiş yönü verilir. **Bu kural sezgiseldir, gerçek veriyle yanlış alarm oranı ölçülmedi** (çizgi ardındaki bir yan yoldan çıkan araç da işaretlenebilir).
   - *olası çift sayım:* Sayılan bir takip, 15 kare içinde ve 40 px yakında biten başka bir sayılmış takibin hemen ardından başladı (aynı araç iki kimlik almış olabilir).
   - *kararsız geçiş:* Takip 30 kare içinde çizginin iki yanı arasında 3 kez gidip geldi (çizgiye 2 px'ten yakın noktalar sayaçtaki gibi yok sayılır; çizgi üzerinde duran aracın titremesi işaretlenmez).
   - *zayıf tespit:* Sayılan takip 10 kareden kısa sürdü veya ortalama güveni 0,35'ten düşük.
-  - *sınıf belirsiz:* Takibin kareleri arasında araç sınıfı değişti.
+  - *sınıf belirsiz:* Takibin kareleri arasında araç sınıfı değişti ve ikinci en sık sınıf, takibin karelerinin en az %20'sini kapsıyor (tek tük bir karedeki yanlış sınıf gürültü sayılır, işaretlenmez). Açıklamada sınıf payları yazar (örneğin `car %67, truck %33`). Sayılan bir geçişin sınıfı, geçiş karesindeki anlık sınıf değil, takibin **tüm ömrü boyunca en sık görülen sınıfıdır** (CSV, sınıf dağılımı ve özet bunu kullanır). İşaretli videodaki kutu etiketi ise o karedeki anlık sınıfı ve güven değerini gösterir (`#kimlik sınıf güven`; kutu rengi sınıfa göre).
   - *kalabalık geçiş:* Sayım anında araç kutusu başka bir kutuyla %50'den fazla örtüşüyordu.
 
   Bu eşiklerin hepsi de **yer tutucudur** (`src/visionflow/suspicion.py` içindeki `FlagConfig`) ve ayarlanmamıştır. "Şüpheli" bir geçiş sayılmış olabilir; işaret yalnızca gözle kontrol içindir.
@@ -86,9 +89,15 @@ Arayüz Türkçe ve İngilizcedir (sağ üstteki dil seçici).
 
 ## Gizlilik ve veri klasörü
 
+### Yerel model hazırlığı
+
+Hazır YOLO11 ağırlıklarını veri kökündeki `models/` klasörüne `yolo11n.pt`, `yolo11s.pt` veya `yolo11m.pt` adıyla elle koyun. Depoda önceden bulunan `yolo11n.pt` geçiş kolaylığı için hâlâ kullanılabilir. Ağırlığı olmayan modeller arayüzde seçilemez ve çıkarım sırasında hiçbir ağırlık indirilmez.
+
+Özel dört sınıflı model için aynı klasöre `registry.json` hazırlayın. Her kayıt `id`, klasör içi göreli `weights` yolu, dosyanın küçük harfli SHA-256 `sha256` değeri, gerçek YOLO sınıf kimliklerinden `car`/`bus`/`truck`/`motorcycle` değerlerine `class_map` ve modelin gerçek sınıf adlarını içeren `names` alanlarını taşır. Örnek: `{"models":[{"id":"traffic-v1","weights":"traffic-v1.pt","sha256":"<64 karakterlik hex>","class_map":{"0":"car","1":"bus","2":"truck","3":"motorcycle"},"names":{"0":"car","1":"bus","2":"truck","3":"motorcycle"}}]}`. Dört hedef sınıfın tamamı açıkça eşlenmelidir. API yalnızca kayıt kimliğini kabul eder; dosya yolunu ve SHA değerini arayüze açmaz.
+
 Video işleme yerel makinede yapılır; uygulama videoları veya sonuçları hiçbir sunucuya yüklemez. Ağ erişimi şunlardır:
 
-- İlk kullanımda Ultralytics model ağırlıklarını (`yolo11*.pt`) indirir (ilk kurulumda `pip` de paketleri indirir).
+- Model ağırlıkları otomatik indirilmez. İlk bağımlılık kurulumunda `pip` paketleri indirebilir.
 - **Ultralytics, kapatılmadıkça anonim kullanım istatistikleri (telemetri) gönderebilir** (Ultralytics'in varsayılanı açık `sync` ayarı; video içeriği değil, ör. Python/torch sürümü, CPU bilgisi ve kullanılan işlem türü gibi kullanım olayları). Uygulama bu kullanıcı genelindeki ayarı kendisi değiştirmez. Kapatmak için sanal ortamın içinde bir kez çalıştırın:
 
   ```powershell
@@ -106,6 +115,16 @@ Yüklenen videolar ve sonuçlar **depo klasörünün dışında**, bir veri klas
 
 Temizlik: kaynak video işlemden sonra (başarı veya hata) silinir; "Listeden çıkar" yüklenen videoyu siler; sunucu her başlangıçta 24 saatten eski veya boş yükleme klasörlerini ve yarıda kalmış işlerin geçici (`*.tmp*`) dosyalarını siler. Sonuçlar siz silene kadar kalır.
 
+## Dört sınıflı değerlendirme
+
+İnsan tarafından gözden geçirilmiş `car`, `bus`, `truck`, `motorcycle` referansı ve kaynak karmalarını taşıyan manifest ile çalıştırın. Protokol dosyasında `max_time_s`, `min_mean_iou`, `frozen` alanları gerekir. Video/etiket kaynak klasöründen ayrı bir çıktı klasörü seçin:
+
+```powershell
+.venv\Scripts\python -m eval.evaluate --manifest C:\veri\manifest.json --protocol C:\veri\protocol.json --out-dir C:\deney\visionflow --models yolo11n.pt --split val --repeats 3
+```
+
+Her tekrar ayrı süreçte çalışır ve kaynak/video/model/ayar karmalarını, geçiş kutu kanıtını, sınıf metriklerini, süreleri ve tepe RAM/VRAM bilgisini kaydeder. Test split yalnızca dondurulmuş protokolün SHA-256 karması manifestte eşleşiyorsa çalışır. Ölçüm ve etiketleme kuralları [değerlendirme protokolünde](docs/evaluation-protocol.md) bulunur. Gerçek dört sınıflı kabul sonucu henüz üretilmedi.
+
 ## Değerlendirme betiği (UA-DETRAC)
 
 `eval/evaluate.py`, sayım hattını UA-DETRAC dizilerinde YOLO11 modelleriyle karşılaştırır. Beklenen yapı:
@@ -118,7 +137,7 @@ Temizlik: kaynak video işlemden sonra (başarı veya hata) silinir; "Listeden �
 .venv\Scripts\python -m eval.evaluate --images C:\veri\DETRAC-train-data\Insight-MVT_Annotation_Train --annotations C:\veri\DETRAC-Train-Annotations-XML --lines eval\lines.json --out rapor.csv --models yolo11n.pt yolo11s.pt --split train --repeats 3
 ```
 
-Diğer bayraklar: `--sequences MVI_20011 ...` (varsayılan: tüm XML'ler), `--confidence` (varsayılan 0,25). Çıktı sütunları: `model`, `sequence`, `gt_count`, `system_count`, `matched`, `total_error`, `abs_error`, `relative_error`, `precision`, `recall`, `f1`, `flagged`, `flagged_wrong`, `flag_precision`, `missed_flags`, `missed_hits`, `missed_flag_hit_rate`, `median_fps`, `mean_relative_error`, `warnings`, `error`. Her model için sonda `sequence=ALL` satırı vardır; başarılı dizilerin ham sayımlarını toplayarak hesaplanır (hatalı diziler dışarıda kalır). Metrik tanımları için `eval/evaluate.py` dosyasının başındaki açıklamaya bakın. Çıkış kodu: 0 başarı, 1 bazı çalıştırmalar başarısız, 2 argüman/dosya hatası. Yukarıdaki klasör yolları örnektir; kendi veri konumunuza göre değiştirin.
+Diğer bayraklar: `--sequences MVI_20011 ...` (varsayılan: tüm XML'ler), `--confidence` (varsayılan 0,25), `--imgsz` (varsayılan 640). Çıktı sütunları: `model`, `sequence`, `gt_count`, `system_count`, `matched`, `total_error`, `abs_error`, `relative_error`, `precision`, `recall`, `f1`, `flagged`, `flagged_wrong`, `flag_precision`, `missed_flags`, `missed_hits`, `missed_flag_hit_rate`, `median_fps`, `mean_relative_error`, `warnings`, `error`. Her model için sonda `sequence=ALL` satırı vardır; başarılı dizilerin ham sayımlarını toplayarak hesaplanır (hatalı diziler dışarıda kalır). Metrik tanımları için `eval/evaluate.py` dosyasının başındaki açıklamaya bakın. Çıkış kodu: 0 başarı, 1 bazı çalıştırmalar başarısız, 2 argüman/dosya hatası. Yukarıdaki klasör yolları örnektir; kendi veri konumunuza göre değiştirin.
 
 ## Test ve lint
 
@@ -155,8 +174,9 @@ API uçları: `GET /api/health`, `GET /api/system` (`{"cuda", "default_model"}`)
 
 ## Bilinen sınırlamalar
 
-- **Gerçek YOLO + ByteTrack hattı bu depodaki otomatik çalıştırmalarda uçtan uca doğrulanmadı.** Otomatik testler sahte (fake) takip kaynağı kullanır; gerçek model için ağırlık dosyası ve örnek video gerekir. Elle kontrol: (1) `.\start.ps1` ile sunucuyu başlatın (ilk işte seçilen modelin ağırlığı, ör. `yolo11n.pt`, indirilir; bu sırada aşama "model yükleniyor" görünür); (2) trafik içeren kısa bir video yükleyin, çizgiyi yolu kesecek şekilde çizin, sayımı başlatın; (3) iş "Tamamlandı" olunca sonuç videosunun tarayıcıda oynadığını, çizginin ve kutuların göründüğünü ve toplamın gözle saydığınız sayıya yakın olduğunu kontrol edin; (4) CSV'de `geçiş` satırları (varsa `olası_kaçırılan` satırları) olduğunu doğrulayın. İsterseniz yukarıdaki `pytest -m slow` testini de çalıştırın.
+- **Gerçek YOLO + ByteTrack hattı bu depodaki otomatik çalıştırmalarda uçtan uca doğrulanmadı.** Otomatik testler sahte (fake) takip kaynağı kullanır; gerçek model için yerel ağırlık dosyası ve örnek video gerekir. Elle kontrol: (1) ağırlığı yerel model klasörüne hazırlayıp `.\start.ps1` ile sunucuyu başlatın; (2) trafik içeren kısa bir video yükleyin, çizgiyi yolu kesecek şekilde çizin, sayımı başlatın; (3) iş "Tamamlandı" olunca sonuç videosunun tarayıcıda oynadığını, çizginin ve kutuların göründüğünü ve toplamı insan referansıyla karşılaştırın; (4) CSV'de `geçiş` satırları (varsa `olası_kaçırılan` satırları) olduğunu doğrulayın. İsterseniz yukarıdaki `pytest -m slow` testini de çalıştırın.
 - **Güven eşiği ByteTrack içinde uygulanır, bu değişiklik gerçek modelle DOĞRULANMADI.** Dedektör ByteTrack'in ikinci (düşük skorlu) eşleştirme aşamasını besleyebilmek için düşük bir tabanla (`min(eşik, 0,1)`) çalışır; kullanıcının eşiği her iş için üretilen geçici bir ByteTrack ayar dosyasında `track_high_thresh` ve `new_track_thresh` olarak, `track_low_thresh` 0,1 olarak verilir (Ultralytics'in kurulu `bytetrack.yaml` dosyasından kopyalanır, sistemin geçici klasörüne yazılır ve iş bitince silinir). Birim testleri yalnızca sahte bir YOLO ile yapıldı; etkisi gerçek bir çalıştırma ve UA-DETRAC değerlendirmesiyle ölçülmelidir.
+- **Sınıftan bağımsız kutu birleştirme (`agnostic_nms`) açıktır.** Kapalıyken YOLO aynı araç için her sınıfta ayrı kutu üretir (örneğin bir kamyon hem `truck` hem `bus`), her kutu ayrı takip kimliği alır ve etiketler üst üste biner. Tek bir 47 saniyelik videoda ölçüm (CPU, `yolo11n`, 640): takip kimliği sayısı 126 → 96, 10 kareden kısa takip 47 → 25, iç içe çift kutu 301 → 107, "sınıf belirsiz" işareti 17 → 3; toplam sayım değişmedi (42). Tek video ve gerçek sayıyla karşılaştırılmadı, genellenemez. Sınıf titremesi (`bus`/`truck`) bu ayarla da sürer, modelin sınırıdır.
 - **Ctrl+C ile durdurma:** çalışan iş ve kuyruktaki işler "interrupted" hatasıyla biter ve **kaynak videoları silinir**; bu videoları yeniden yüklemeniz gerekir. Sunucu beklenmedik şekilde kapanırsa, yarıda kalan işlerin kaynak videoları bir sonraki başlangıçta (bulunabilirse) silinir.
 - **Motosiklet** sınıfı desteklenir ancak benchmark ile ölçülmedi (UA-DETRAC'ta motosiklet etiketi yoktur).
 - **Güvenilirlik eşikleri ve şüpheli geçiş eşikleri yer tutucudur**; UA-DETRAC ile ayarlanması gerekir.

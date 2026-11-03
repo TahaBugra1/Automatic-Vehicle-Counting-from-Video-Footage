@@ -46,7 +46,9 @@ class FakeSource:
         self.started = threading.Event()
         self._lock = threading.Lock()
 
-    def frames(self, video_path: Path, model_name: str, confidence: float) -> Iterator[FrameResult]:
+    def frames(
+        self, video_path: Path, model_name: str, confidence: float, imgsz: int = 640
+    ) -> Iterator[FrameResult]:
         with self._lock:
             self.calls.append(video_path.name)
             self.active += 1

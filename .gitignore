@@ -12,4 +12,7 @@ __pycache__/
 *.tmp
 .playwright-mcp/
 rapor*.csv
-reports/
+/reports/
+AGENTS.MD
+CLAUDE.MD
+output/

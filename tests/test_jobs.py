@@ -1,4 +1,6 @@
 import json
+import os
+import stat
 import threading
 import time
 import uuid
@@ -23,14 +25,83 @@ from visionflow.jobs import JobRunner, JobStatus, safe_stem
 def runners():
     created: list[JobRunner] = []
 
-    def make(root: Path, source) -> JobRunner:
-        runner = JobRunner(root, source)
+    def make(root: Path, source, *, source_root: Path | None = None) -> JobRunner:
+        runner = JobRunner(root, source, source_root=source_root)
         created.append(runner)
         return runner
 
     yield make
     for runner in created:
         runner.shutdown()
+
+
+def test_batch_persist_failure_rolls_back(tmp_path, runners, monkeypatch):
+    runner = runners(tmp_path / "out", FakeSource())
+    sources = [make_video(tmp_path / f"source{i}.avi") for i in range(2)]
+    real_write = jobs._write_json
+    written = 0
+
+    def fail_second_job(path, data):
+        nonlocal written
+        if path.name == "job.json":
+            written += 1
+            if written == 2:
+                raise PermissionError("simulated OneDrive lock")
+        real_write(path, data)
+
+    monkeypatch.setattr(jobs, "_write_json", fail_second_job)
+    with pytest.raises(PermissionError):
+        runner.submit_batch([(p, p.name, LINE, OPTIONS) for p in sources])
+    assert runner.list_jobs() == []
+    assert runner._queue.empty()
+    assert all(p.exists() for p in sources)
+
+
+def test_failed_submit_has_no_queued_ghost(tmp_path, runners, monkeypatch):
+    runner = runners(tmp_path / "out", FakeSource())
+    source = make_video(tmp_path / "source.avi")
+
+    def fail_job(path, data):
+        raise PermissionError("simulated OneDrive lock")
+
+    monkeypatch.setattr(jobs, "_write_json", fail_job)
+    with pytest.raises(PermissionError):
+        runner.submit(source, source.name, LINE, OPTIONS)
+    assert runner.list_jobs() == []
+    assert runner._queue.empty()
+    assert source.exists()
+
+
+def test_preparing_batch_is_not_loaded_and_is_cleaned_on_restart(tmp_path, runners):
+    root = tmp_path / "out"
+    root.mkdir()
+    source = make_video(tmp_path / "source.avi")
+    batch_id = uuid.uuid4().hex
+    job_id = uuid.uuid4().hex
+    batch = root / ".batches" / batch_id
+    batch.mkdir(parents=True)
+    (batch / "transaction.json").write_text(
+        json.dumps({"schema_version": 1, "state": "preparing", "job_ids": [job_id]}),
+        encoding="utf-8",
+    )
+    job_folder = root / job_id
+    job_folder.mkdir()
+    (job_folder / "job.json").write_text(
+        json.dumps({
+            "job_id": job_id,
+            "video_name": "source",
+            "line": [0.0, 0.5, 1.0, 0.5],
+            "status": "QUEUED",
+            "created": 1.0,
+            "source": str(source),
+            "batch_id": batch_id,
+        }),
+        encoding="utf-8",
+    )
+    runner = runners(root, FakeSource())
+    assert runner.list_jobs() == []
+    assert not job_folder.exists()
+    assert source.exists()
 
 
 def test_jobs_run_sequentially_in_submit_order(tmp_path, runners):
@@ -83,7 +154,7 @@ def test_bad_video_marks_error_and_next_job_still_completes(tmp_path, runners):
 
 
 def test_source_video_deleted_after_processing(tmp_path, runners):
-    runner = runners(tmp_path / "out", FakeSource())
+    runner = runners(tmp_path / "out", FakeSource(), source_root=tmp_path)
     good_path = make_video(tmp_path / "good.avi")
     bad_path = make_bad_video(tmp_path / "bad.mp4")
     ids = [
@@ -93,6 +164,51 @@ def test_source_video_deleted_after_processing(tmp_path, runners):
     wait_finished(runner, ids)
     assert not good_path.exists()
     assert not bad_path.exists()
+
+
+def test_final_status_write_failure_recovers_done(tmp_path, runners, monkeypatch):
+    root = tmp_path / "out"
+    first = runners(root, FakeSource())
+    real_write = jobs._write_json
+
+    def fail_done(path, data):
+        if path.name == "job.json" and data["status"] == "DONE":
+            raise PermissionError("simulated final status lock")
+        real_write(path, data)
+
+    monkeypatch.setattr(jobs, "_write_json", fail_done)
+    jid = first.submit(make_video(tmp_path / "in.avi"), "in.avi", LINE, OPTIONS)
+    assert wait_finished(first, [jid])[0].status == JobStatus.DONE
+    first.shutdown()
+    second = runners(root, FakeSource())
+    assert second.get(jid).status == JobStatus.DONE
+    assert second.result(jid)["total_count"] == 1
+
+
+def test_missing_job_json_recovers_from_completion(tmp_path, runners):
+    root = tmp_path / "out"
+    first = runners(root, FakeSource())
+    jid = first.submit(make_video(tmp_path / "in.avi"), "in.avi", LINE, OPTIONS)
+    assert wait_finished(first, [jid])[0].status == JobStatus.DONE
+    first.shutdown()
+    (root / jid / "job.json").unlink()
+    second = runners(root, FakeSource())
+    assert second.get(jid).status == JobStatus.DONE
+    assert second.result(jid)["total_count"] == 1
+
+
+def test_modified_completed_output_is_not_reloaded_as_done(tmp_path, runners):
+    root = tmp_path / "out"
+    first = runners(root, FakeSource())
+    jid = first.submit(make_video(tmp_path / "in.avi"), "in.avi", LINE, OPTIONS)
+    assert wait_finished(first, [jid])[0].status == JobStatus.DONE
+    first.shutdown()
+    target = root / jid / "crossings.csv"
+    target.write_bytes(target.read_bytes() + b"tampered")
+    second = runners(root, FakeSource())
+    assert second.get(jid).status == JobStatus.ERROR
+    with pytest.raises(ValueError):
+        second.result(jid)
 
 
 def test_result_survives_new_runner_instance(tmp_path, runners):
@@ -166,6 +282,20 @@ def test_safe_stem_handles_turkish_and_empty_names():
     assert len(safe_stem("a" * 300 + ".mp4")) == 80
 
 
+@pytest.mark.parametrize("name", ("CON", "nul.mp4", "Aux.avi", "COM1.mp4", "LPT9.mp4"))
+def test_windows_reserved_stems(name):
+    assert safe_stem(name).lower().startswith("video_")
+
+
+def test_source_outside_root_is_never_deleted(tmp_path, runners):
+    root = tmp_path / "out"
+    outside = make_video(tmp_path / "outside.avi")
+    first = runners(root, FakeSource())
+    jid = first.submit(outside, "outside.avi", LINE, OPTIONS)
+    assert wait_finished(first, [jid])[0].status == JobStatus.DONE
+    assert outside.exists()
+
+
 def test_worker_survives_persist_failure_and_runs_next_job(tmp_path, runners, monkeypatch):
     real_write = jobs._write_json
     failed: list[Path] = []
@@ -177,7 +307,7 @@ def test_worker_survives_persist_failure_and_runs_next_job(tmp_path, runners, mo
         real_write(path, data)
 
     monkeypatch.setattr(jobs, "_write_json", flaky_write)
-    runner = runners(tmp_path / "out", FakeSource())
+    runner = runners(tmp_path / "out", FakeSource(), source_root=tmp_path)
     first_path = make_video(tmp_path / "first.avi")
     first = runner.submit(first_path, "first.avi", LINE, OPTIONS)
     second = runner.submit(make_video(tmp_path / "second.avi"), "second.avi", LINE, OPTIONS)
@@ -199,6 +329,33 @@ def test_summary_csv_written_next_to_crossings(tmp_path, runners):
     assert text.splitlines()[0] == "metrik,deger"
     assert "toplam,1" in text.splitlines()
     assert f"model,{OPTIONS.model_name}" in text.splitlines()
+
+
+def test_job_result_contains_verified_run_metadata(tmp_path, runners):
+    import hashlib
+
+    from visionflow.model_registry import ModelSpec
+    from visionflow.models import VehicleClass
+
+    weights = tmp_path / "model.pt"
+    weights.write_bytes(b"fake weights")
+    source = FakeSource()
+    source.registry = {OPTIONS.model_name: ModelSpec(
+        OPTIONS.model_name, weights, hashlib.sha256(b"fake weights").hexdigest(),
+        {0: VehicleClass.car, 1: VehicleClass.bus, 2: VehicleClass.truck,
+         3: VehicleClass.motorcycle},
+        {0: "car", 1: "bus", 2: "truck", 3: "motorcycle"})}
+    runner = runners(tmp_path / "out", source)
+    video = make_video(tmp_path / "in.avi")
+    expected_hash = hashlib.sha256(video.read_bytes()).hexdigest()
+    job_id = runner.submit(video, "in.avi", LINE, OPTIONS)
+    assert wait_finished(runner, [job_id])[0].status == JobStatus.DONE
+    result = runner.result(job_id)
+    assert result["metadata"]["video_sha256"] == expected_hash
+    assert result["metadata"]["confidence"] == OPTIONS.confidence
+    assert result["timings"]["end_to_end_s"] >= result["timings"]["encoding_s"]
+    csv_text = (tmp_path / "out" / job_id / "summary.csv").read_text(encoding="utf-8-sig")
+    assert f"confidence,{OPTIONS.confidence}" in csv_text
 
 
 def _upload(tmp_path: Path, name: str = "in.avi") -> Path:
@@ -268,50 +425,135 @@ def test_sweep_temp_files_skips_running_jobs(tmp_path, runners):
     wait_finished(runner, [running])
 
 
-def test_delete_retries_then_keeps_job_when_file_stays_locked(tmp_path, runners, monkeypatch):
+def lock_file(monkeypatch, name: str, times: int | None = None) -> list[str]:
+    """Make deleting or renaming job file `name` (also its `*.deleting` copy) fail with
+    PermissionError, `times` times or forever. Returns the list of failed attempts."""
+    real_delete, real_rename = jobs._delete_path, jobs._rename
+    attempts: list[str] = []
+
+    def hit(path: Path) -> bool:
+        if path.name.removesuffix(".deleting") != name:
+            return False
+        if times is not None and len(attempts) >= times:
+            return False
+        attempts.append(path.name)
+        return True
+
+    def delete(path: Path) -> None:
+        if hit(path):
+            raise PermissionError(f"{name} is open in another program")
+        real_delete(path)
+
+    def rename(src: Path, dst: Path) -> None:
+        if hit(src):
+            raise PermissionError(f"{name} is open in another program")
+        real_rename(src, dst)
+
+    monkeypatch.setattr(jobs, "DELETE_DELAY_S", 0.0)
+    monkeypatch.setattr(jobs, "_delete_path", delete)
+    monkeypatch.setattr(jobs, "_rename", rename)
+    return attempts
+
+
+def _done_job(tmp_path, runners):
     runner = runners(tmp_path / "out", FakeSource())
     job_id = runner.submit(make_video(tmp_path / "in.avi"), "in.avi", LINE, OPTIONS)
     wait_finished(runner, [job_id])
-    folder = tmp_path / "out" / job_id
-    real_delete = jobs._delete_path
-    attempts: list[str] = []
+    return runner, job_id, tmp_path / "out" / job_id
 
-    def locked(path: Path) -> None:
-        if path.name == "annotated.mp4":
-            attempts.append(path.name)
-            raise PermissionError("in use by the browser")
-        real_delete(path)
 
-    monkeypatch.setattr(jobs, "DELETE_DELAY_S", 0.0)
-    monkeypatch.setattr(jobs, "_delete_path", locked)
+def test_delete_failure_is_pending_after_restart(tmp_path, runners, monkeypatch):
+    runner, jid, folder = _done_job(tmp_path, runners)
+    attempts = lock_file(monkeypatch, "crossings.csv")
+    with pytest.raises(OSError):
+        runner.delete(jid)
+    assert attempts
+    assert runner.get(jid).status == JobStatus.ERROR
+    assert runner.get(jid).error == "deletion_pending"
+    with pytest.raises(ValueError):
+        runner.result(jid)
+    journal = tmp_path / "out" / ".deleting" / f"{jid}.json"
+    assert journal.exists()
+    monkeypatch.undo()
+    runner.shutdown()
+    restarted = runners(tmp_path / "out", FakeSource())
+    assert jid not in {job.job_id for job in restarted.list_jobs()}
+    assert not folder.exists()
+    assert not journal.exists()
+
+
+@pytest.mark.parametrize("read_only", ["result.json", "annotated.mp4", "crossings.csv", "job.json"])
+def test_read_only_files_do_not_block_deleting_a_job(tmp_path, runners, read_only):
+    """Windows lets a read-only file be renamed but not deleted: the delete must still work."""
+    runner, job_id, folder = _done_job(tmp_path, runners)
+    os.chmod(folder / read_only, stat.S_IREAD)
+    runner.delete(job_id)
+    assert not folder.exists()
+    assert job_id not in {j.job_id for j in runner.list_jobs()}
+
+
+def test_failed_delete_restores_the_read_only_attribute(tmp_path, monkeypatch):
+    """If a read-only file still cannot be deleted (e.g. held open), it must stay read-only."""
+    target = tmp_path / "crossings.csv"
+    target.write_text("x")
+    os.chmod(target, stat.S_IREAD)
+    real_unlink = Path.unlink
+
+    def locked_unlink(self, *args, **kwargs):
+        if self == target:
+            raise PermissionError("held open by another program")
+        return real_unlink(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "unlink", locked_unlink)
+    with pytest.raises(PermissionError):
+        jobs._delete_path(target)
+    assert target.exists()
+    assert not target.stat().st_mode & stat.S_IWRITE  # still read-only
+    monkeypatch.undo()
+    os.chmod(target, stat.S_IWRITE)  # let pytest clean the temp dir
+
+
+ALL_FILES = {"annotated.mp4", "crossings.csv", "summary.csv", "result.json", "job.json"}
+
+
+@pytest.mark.parametrize(
+    ("locked", "left"),
+    [
+        # A locked CSV stops the delete before anything else; the job keeps all it needs.
+        ("crossings.csv", ALL_FILES),
+        ("summary.csv", ALL_FILES - {"crossings.csv"}),
+        # Locked essential file: the CSVs are gone, video/result/job.json are all restored.
+        ("annotated.mp4", ALL_FILES - {"crossings.csv", "summary.csv"}),
+        ("result.json", ALL_FILES - {"crossings.csv", "summary.csv"}),
+        ("job.json", ALL_FILES - {"crossings.csv", "summary.csv"}),
+    ],
+)
+def test_locked_file_never_leaves_a_half_deleted_job(tmp_path, runners, monkeypatch, locked, left):
+    runner, job_id, folder = _done_job(tmp_path, runners)
+    attempts = lock_file(monkeypatch, locked)
     with pytest.raises(OSError):
         runner.delete(job_id)
-    assert len(attempts) == jobs.DELETE_ATTEMPTS
-    assert runner.get(job_id).status == JobStatus.DONE  # still listed
-    assert (folder / "job.json").exists() and (folder / "annotated.mp4").exists()
+    assert len(attempts) == jobs.DELETE_ATTEMPTS  # retried, then gave up
+    assert {p.name for p in folder.iterdir()} == left  # no `*.deleting` leftovers
+    assert runner.get(job_id).status == JobStatus.ERROR
+    assert runner.get(job_id).error == "deletion_pending"
+    with pytest.raises(ValueError):
+        runner.result(job_id)
+    assert (folder / "annotated.mp4").stat().st_size > 0
 
-    monkeypatch.setattr(jobs, "_delete_path", real_delete)
+    monkeypatch.undo()
     runner.delete(job_id)  # deletable later
     assert not folder.exists()
     assert runner.list_jobs() == []
 
 
 def test_delete_succeeds_after_a_transient_lock(tmp_path, runners, monkeypatch):
-    runner = runners(tmp_path / "out", FakeSource())
-    job_id = runner.submit(make_video(tmp_path / "in.avi"), "in.avi", LINE, OPTIONS)
-    wait_finished(runner, [job_id])
-    real_delete = jobs._delete_path
-    failures = [PermissionError("locked"), PermissionError("locked")]
-
-    def flaky(path: Path) -> None:
-        if path.name == "annotated.mp4" and failures:
-            raise failures.pop()
-        real_delete(path)
-
-    monkeypatch.setattr(jobs, "DELETE_DELAY_S", 0.0)
-    monkeypatch.setattr(jobs, "_delete_path", flaky)
-    runner.delete(job_id)
-    assert not (tmp_path / "out" / job_id).exists()
+    for name in ("annotated.mp4", "summary.csv"):
+        runner, job_id, folder = _done_job(tmp_path / name, runners)
+        lock_file(monkeypatch, name, times=2)
+        runner.delete(job_id)
+        assert not folder.exists()
+        monkeypatch.undo()
 
 
 class PhaseProbeSource(FakeSource):
@@ -322,7 +564,7 @@ class PhaseProbeSource(FakeSource):
         self.runner: JobRunner | None = None
         self.seen: list[str | None] = []
 
-    def frames(self, video_path, model_name, confidence):
+    def frames(self, video_path, model_name, confidence, imgsz=640):
         (job,) = self.runner.list_jobs()
         self.seen.append(job.phase)  # before the first frame: model loading
         for i, frame in enumerate(super().frames(video_path, model_name, confidence)):

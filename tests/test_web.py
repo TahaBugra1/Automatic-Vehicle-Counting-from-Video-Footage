@@ -44,6 +44,10 @@ def test_i18n_tr_and_en_have_same_keys():
     assert set(data) == {"tr", "en"}
     assert set(data["tr"]) == set(data["en"])
     assert all(isinstance(v, str) and v for lang in data.values() for v in lang.values())
+    assert data["tr"]["result.experimental"] == "Deneysel gösterge; doğruluk garantisi değildir."
+    assert data["en"]["result.experimental"] == (
+        "Experimental indicator; not a guarantee of accuracy."
+    )
 
 
 def test_static_assets_served(client):

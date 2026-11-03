@@ -1,6 +1,6 @@
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from .config import load_reliability
@@ -9,13 +9,14 @@ from .geometry import Line
 from .models import CrossingEvent
 from .summary import VideoSummary, summarize
 from .suspicion import TrackRecorder
-from .tracking import FrameResult, TrackSource, probe_video
+from .tracking import DEFAULT_IMGSZ, FrameResult, TrackSource, probe_video
 
 
 @dataclass(frozen=True, slots=True)
 class ProcessOptions:
     model_name: str = "yolo11s.pt"
     confidence: float = 0.25
+    imgsz: int = DEFAULT_IMGSZ
 
 
 @dataclass(frozen=True, slots=True)
@@ -25,6 +26,10 @@ class VideoResult:
     fps: float
     duration_s: float
     processing_fps: float
+    reliability_calibrated: bool = False
+    model_load_s: float = 0.0
+    frame_processing_s: float = 0.0
+    pipeline_elapsed_s: float = 0.0
 
 
 def process_video(
@@ -47,10 +52,12 @@ def process_video(
     first_frame_at: float | None = None
     last_frame = -1
 
-    for frame in source.frames(video_path, options.model_name, options.confidence):
+    for frame in source.frames(
+        video_path, options.model_name, options.confidence, options.imgsz
+    ):
         last_frame = max(last_frame, frame.frame)
         if first_frame_at is None:
-            # Model loading (and any weight download) happens before the first frame.
+            # Local model loading happens before the first frame.
             first_frame_at = time.perf_counter()
         if counter is None or recorder is None:
             pixel_line = line.to_pixels(frame.width, frame.height)
@@ -72,6 +79,11 @@ def process_video(
     finished = time.perf_counter()
     processing_fps = _processing_fps(processed, started, first_frame_at, finished)
     flags = recorder.finish(events, last_frame=last_frame) if recorder is not None else []
+    if recorder is not None:
+        # The class of a crossing is the track's majority class, not the one detected in the
+        # single frame of the crossing (detectors flip car/truck from frame to frame).
+        classes = recorder.track_classes()
+        events = [replace(e, cls=classes.get(e.track_id, e.cls)) for e in events]
     summary = summarize(events, flags, info.duration_s, thresholds)
     if on_progress is not None:
         on_progress(1.0)
@@ -81,6 +93,10 @@ def process_video(
         fps=info.fps,
         duration_s=info.duration_s,
         processing_fps=processing_fps,
+        reliability_calibrated=not thresholds.placeholder,
+        model_load_s=(first_frame_at or finished) - started,
+        frame_processing_s=finished - (first_frame_at or finished),
+        pipeline_elapsed_s=finished - started,
     )
 
 

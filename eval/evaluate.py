@@ -3,7 +3,7 @@
 Usage:
     python -m eval.evaluate --images DIR --annotations DIR --lines eval/lines.json \
         --out report.csv [--models yolo11n.pt yolo11s.pt yolo11m.pt] [--sequences MVI_20011 ...] \
-        [--split train|test] [--repeats 3] [--confidence 0.25]
+        [--split train|test] [--repeats 3] [--confidence 0.25] [--imgsz 640]
 
 `--images` holds one folder of img*.jpg frames per sequence and `--annotations` the matching
 <SEQ>.xml files. UA-DETRAC ships train and test as separate folders, which keeps the official
@@ -48,12 +48,15 @@ from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 
 from visionflow.geometry import Line
+from visionflow.model_registry import default_registry, resolve_model
 from visionflow.models import CrossingEvent
 from visionflow.pipeline import ProcessOptions, process_video
 from visionflow.summary import suggests_too_many
 from visionflow.suspicion import Flag, FlagKind
-from visionflow.tracking import TrackSource, probe_video
+from visionflow.tracking import DEFAULT_IMGSZ, TrackSource, probe_video
 
+from .dataset import load_manifest, validate_manifest, validate_normalized_line
+from .experiments import assert_output_separate, run_experiment
 from .ground_truth import (
     GtCrossing,
     derive_ground_truth_crossings,
@@ -61,6 +64,8 @@ from .ground_truth import (
     load_ignored_regions,
     segment_hits_box,
 )
+from .matching import MatchProtocol
+from .metrics import acceptance_report
 
 MATCH_FRAMES = 15
 DEFAULT_MODELS = ["yolo11n.pt", "yolo11s.pt", "yolo11m.pt"]
@@ -238,8 +243,7 @@ def load_lines(path: Path, sequences: Sequence[str], split: str) -> dict[str, Li
         coords = stored[seq]
         if not (isinstance(coords, list) and len(coords) == 4):
             raise ValueError(f"{path.name}: line for {seq} must be [x1, y1, x2, y2]")
-        x1, y1, x2, y2 = (float(c) for c in coords)
-        lines[seq] = Line((x1, y1), (x2, y2))
+        lines[seq] = validate_normalized_line(coords)
     return lines
 
 
@@ -270,6 +274,7 @@ def run(
     repeats: int = 1,
     confidence: float = 0.25,
     source: TrackSource | None = None,
+    imgsz: int = DEFAULT_IMGSZ,
 ) -> int:
     """Evaluate every model on every sequence and write the CSV report row by row.
 
@@ -324,7 +329,7 @@ def run(
                 if prepare_error is not None:
                     row["error"] = _short_error(prepare_error)
                 else:
-                    options = ProcessOptions(model_name=model, confidence=confidence)
+                    options = ProcessOptions(model_name=model, confidence=confidence, imgsz=imgsz)
                     try:
                         metrics = evaluate_sequence(
                             video, xml_path, lines[seq], source, options, repeats
@@ -353,19 +358,97 @@ def run(
     return failures
 
 
+def run_manifest(
+    manifest_path: Path, protocol_path: Path, out_dir: Path,
+    models: Sequence[str], *, split: str = "val", repeats: int = 3,
+    confidence: float = 0.25, imgsz: int = DEFAULT_IMGSZ,
+) -> dict[str, object]:
+    """Evaluate the selected manifest split and record every sequence outcome."""
+    from visionflow.provenance import file_sha256
+
+    manifest = load_manifest(manifest_path)
+    errors = validate_manifest(manifest)
+    if errors:
+        raise ValueError("manifest invalid: " + "; ".join(errors))
+    protocol_data = json.loads(protocol_path.read_text(encoding="utf-8"))
+    if not isinstance(protocol_data.get("frozen"), bool):
+        raise ValueError("protocol frozen must be a boolean")
+    protocol = MatchProtocol(float(protocol_data["max_time_s"]),
+                             float(protocol_data["min_mean_iou"]),
+                             protocol_data["frozen"])
+    if not 0 < protocol.max_time_s <= 0.6 or not 0 < protocol.min_mean_iou <= 1:
+        raise ValueError("protocol time must be within 0.6 s and IoU within (0,1]")
+    if split == "test" and (not protocol.frozen or
+                            manifest.protocol_sha256 != file_sha256(protocol_path)):
+        raise ValueError("test requires a frozen protocol bound to the manifest")
+    selected = [item for item in manifest.sequences if item.split == split]
+    if not selected:
+        raise ValueError(f"no {split} sequences in manifest")
+    for sequence in selected:
+        assert_output_separate(sequence, out_dir)
+    registry = default_registry()
+    reports = {}
+    for model_id in models:
+        model = resolve_model(model_id, registry)
+        records = {}
+        scores = []
+        failed = []
+        for sequence in selected:
+            options = ProcessOptions(model_id, confidence, imgsz)
+            try:
+                result = run_experiment(sequence, options, model, protocol, out_dir,
+                                        repeats=repeats)
+                records[sequence.sequence_id] = result
+                if result["status"] != "COMPLETE":
+                    failed.append(sequence.sequence_id)
+                else:
+                    scores.append({**result["score"], "sequence_id": sequence.sequence_id,
+                                   "scope": sequence.scope})
+            except Exception as exc:
+                records[sequence.sequence_id] = {"status": "INCOMPLETE",
+                                                  "error": _short_error(exc)}
+                failed.append(sequence.sequence_id)
+        acceptance = acceptance_report(scores, manifest, failed_sequences=failed,
+                                       expected_sequences=[s.sequence_id for s in selected])
+        reports[model_id] = {**acceptance, "sequences": records}
+    outcome = reports[models[0]] if len(models) == 1 else {"models": reports}
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    (Path(out_dir) / "manifest-report.json").write_text(
+        json.dumps(outcome, indent=2, ensure_ascii=False), encoding="utf-8")
+    return outcome
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Evaluate vehicle counting on UA-DETRAC")
-    parser.add_argument("--images", type=Path, required=True)
-    parser.add_argument("--annotations", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--protocol", type=Path)
+    parser.add_argument("--out-dir", type=Path)
+    parser.add_argument("--images", type=Path)
+    parser.add_argument("--annotations", type=Path)
     parser.add_argument("--lines", type=Path, default=Path("eval/lines.json"))
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", type=Path)
     parser.add_argument("--models", nargs="+", default=DEFAULT_MODELS)
     parser.add_argument("--sequences", nargs="+")
-    parser.add_argument("--split", choices=["train", "test"], default="train")
+    parser.add_argument("--split", choices=["train", "val", "test"], default="train")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--confidence", type=float, default=0.25)
+    parser.add_argument("--imgsz", type=int, default=DEFAULT_IMGSZ)
     args = parser.parse_args(argv)
     try:
+        if args.manifest is not None:
+            if args.protocol is None or args.out_dir is None:
+                parser.error("--manifest needs --protocol and --out-dir")
+            report = run_manifest(args.manifest, args.protocol, args.out_dir, args.models,
+                                  split=args.split, repeats=args.repeats,
+                                  confidence=args.confidence, imgsz=args.imgsz)
+            print(f"report written to {args.out_dir / 'manifest-report.json'}")
+            if report.get("status") == "INCOMPLETE" or any(
+                row.get("status") == "INCOMPLETE" for row in report.get("models", {}).values()
+            ):
+                sys.exit(1)
+            return
+        if args.images is None or args.annotations is None or args.out is None:
+            parser.error("legacy evaluation needs --images, --annotations and --out")
         failures = run(
             args.images,
             args.annotations,
@@ -376,6 +459,7 @@ def main(argv: Sequence[str] | None = None) -> None:
             args.split,
             args.repeats,
             args.confidence,
+            imgsz=args.imgsz,
         )
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)

@@ -1,11 +1,42 @@
 import pytest
 
 from visionflow.config import ReliabilityThresholds, load_reliability
+from visionflow.geometry import Line
+from visionflow.jobs import JobStatus, VideoJob, build_result
 from visionflow.models import CrossingEvent, Direction, VehicleClass
+from visionflow.pipeline import ProcessOptions, VideoResult
 from visionflow.summary import Reliability, format_total, summarize
 from visionflow.suspicion import Flag, FlagKind
 
 TH = ReliabilityThresholds(high_below=0.05, medium_below=0.15)
+
+
+def test_placeholder_config_marks_result_experimental(tmp_path):
+    config = tmp_path / "reliability.json"
+    config.write_text('{"high_below": 0.05, "medium_below": 0.15, "placeholder": true}')
+    thresholds = load_reliability(config)
+    assert thresholds.placeholder is True
+    summary = summarize([ev(1)], [], 1.0, thresholds)
+    job = VideoJob("a" * 32, "sample", Line((0, 0.5), (1, 0.5)), JobStatus.DONE, 1, None)
+    result = VideoResult(summary, [ev(1)], 30.0, 1.0, 10.0)
+    assert build_result(job, ProcessOptions(), result)["reliability_calibrated"] is False
+
+
+def test_calibrated_flag_does_not_change_counts(tmp_path):
+    config = tmp_path / "reliability.json"
+    config.write_text('{"high_below": 0.05, "medium_below": 0.15, "placeholder": false}')
+    thresholds = load_reliability(config)
+    assert thresholds.placeholder is False
+    before = summarize([ev(1)], [fl(FlagKind.MISSED, 9, counted=False)], 1.0, TH)
+    after = summarize([ev(1)], [fl(FlagKind.MISSED, 9, counted=False)], 1.0, thresholds)
+    assert (before.total_count, before.too_many, before.too_few) == (
+        after.total_count, after.too_many, after.too_few
+    )
+    job = VideoJob("a" * 32, "sample", Line((0, 0.5), (1, 0.5)), JobStatus.DONE, 1, None)
+    result = VideoResult(after, [ev(1)], 30.0, 1.0, 10.0, reliability_calibrated=True)
+    data = build_result(job, ProcessOptions(), result)
+    assert data["reliability_calibrated"] is True
+    assert (data["total_count"], data["too_many"], data["too_few"]) == (1, 0, 1)
 
 
 def ev(track_id, time_s=1.0, cls=VehicleClass.car, direction=Direction.ONE):
