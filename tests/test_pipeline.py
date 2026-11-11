@@ -1,3 +1,5 @@
+import csv
+import json
 import time
 from collections.abc import Iterator
 from dataclasses import replace
@@ -6,8 +8,11 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pytest
+from fakes import wait_finished
 
+from visionflow.export import write_csv
 from visionflow.geometry import Line
+from visionflow.jobs import JobRunner, JobStatus
 from visionflow.models import Detection, Direction, VehicleClass
 from visionflow.pipeline import ProcessOptions, process_video
 from visionflow.summary import Reliability
@@ -190,3 +195,56 @@ def test_event_class_is_the_tracks_majority_class_not_the_crossing_frames(tmp_pa
     assert {e.cls for e in result.events} == {VehicleClass.car}
     assert result.summary.by_class[VehicleClass.car] == len(result.events)
     assert result.summary.by_class.get(VehicleClass.truck, 0) == 0
+
+
+def test_duplicate_crossing_is_consistent_in_callback_summary_and_csv(tmp_path):
+    seen = []
+    result = run(tmp_path, script={1: SCRIPT[1], 2: SCRIPT[1]},
+                 on_frame=lambda fr, events: seen.extend(events))
+    assert len(seen) == len(result.events) == result.summary.total_count == 1
+    assert result.duplicate_tracks == {2: 1}
+    assert result.summary.too_few == result.summary.too_many == 0
+    assert result.summary.flags == []
+    path = tmp_path / 'crossings.csv'
+    write_csv(result, 'duplicate.avi', path)
+    with path.open(encoding='utf-8-sig', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 1
+    assert rows[0]['takip_kimliği'] == '1'
+
+
+class CrowdedDuplicateSource(FakeSource):
+    def frames(self, *args):
+        for frame in super().frames(*args):
+            own = frame.detections[0]
+            x1, y1, x2, y2 = own.bbox
+            third = replace(own, track_id=3, bbox=(x1+20, y1, x2+20, y2))
+            yield replace(frame, detections=[*frame.detections, third])
+
+
+def test_duplicate_removal_keeps_crowding_evidence_for_third_car(tmp_path):
+    video = make_video(tmp_path / 'crowd.avi', 640, 360)
+    source = CrowdedDuplicateSource(640, 360, {1: SCRIPT[1], 2: SCRIPT[1]})
+    result = process_video(video, LINE, ProcessOptions(), source)
+    assert {e.track_id for e in result.events} == {1, 3}
+    assert result.duplicate_tracks == {2: 1}
+    crowded = {f.track_id for f in result.summary.flags if f.kind == FlagKind.CROWDED}
+    assert crowded == {1, 3}
+    assert all(f.track_id != 2 for f in result.summary.flags)
+
+
+def test_job_persists_duplicate_audit_and_single_csv_event(tmp_path):
+    source = FakeSource(640, 360, {1: SCRIPT[1], 2: SCRIPT[1]})
+    runner = JobRunner(tmp_path / 'out', source, source_root=tmp_path)
+    try:
+        video = make_video(tmp_path / 'job.avi', 640, 360)
+        job_id = runner.submit(video, video.name, LINE, ProcessOptions())
+        assert wait_finished(runner, [job_id])[0].status == JobStatus.DONE
+        path = tmp_path / 'out' / job_id
+        data = json.loads((path / 'result.json').read_text(encoding='utf-8'))
+        assert data['duplicate_tracks'] == {'2': 1}
+        assert data['total_count'] == 1
+        with (path / 'crossings.csv').open(encoding='utf-8-sig', newline='') as stream:
+            assert len(list(csv.DictReader(stream))) == 1
+    finally:
+        runner.shutdown()

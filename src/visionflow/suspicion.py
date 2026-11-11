@@ -77,6 +77,7 @@ class TrackRecorder:
         self._by_frame: dict[int, list[Detection]] = defaultdict(list)
         self._events: dict[int, CrossingEvent] = {}
         self._last_frame = -1
+        self._duplicate_tracks: dict[int, int] = {}
 
     def observe(self, det: Detection) -> None:
         self._tracks[det.track_id].append(det)
@@ -97,11 +98,15 @@ class TrackRecorder:
         """The class of each track over its whole life (majority vote), not a single frame's."""
         return {tid: self._class_counts(h)[0][0] for tid, h in self._tracks.items() if h}
 
-    def finish(self, events: list[CrossingEvent], last_frame: int | None = None) -> list[Flag]:
+    def finish(
+        self, events: list[CrossingEvent], last_frame: int | None = None, *,
+        duplicate_tracks: dict[int, int] | None = None,
+    ) -> list[Flag]:
         """Flags for all tracks. `last_frame` is the video's final frame index (default: the
         last frame with a detection); tracks still visible near it are not "missed"."""
         counted = {e.track_id: e for e in events}
         self._events = counted
+        self._duplicate_tracks = dict(duplicate_tracks or {})
         observed = max(self._by_frame, default=-1)
         self._last_frame = observed if last_frame is None else max(last_frame, observed)
         rules = (
@@ -116,6 +121,8 @@ class TrackRecorder:
         flags: list[Flag] = []
         for rule in rules:
             for track_id, history in self._tracks.items():
+                if track_id in self._duplicate_tracks:
+                    continue
                 flag = rule(track_id, history, counted.get(track_id))
                 if flag is not None:
                     flags.append(flag)
@@ -258,7 +265,8 @@ class TrackRecorder:
         if own is None:
             return None
         for other in self._by_frame[event.frame]:
-            if other.track_id == track_id:
+            if (other.track_id == track_id
+                    or self._duplicate_tracks.get(other.track_id) == track_id):
                 continue
             iou = _iou(own.bbox, other.bbox)
             if iou > self.config.crowd_iou:

@@ -93,6 +93,96 @@ def test_upload_returns_metadata_and_preview(client, video_bytes):
     assert preview.content[:2] == b"\xff\xd8"
 
 
+def test_validation_project_copies_uploaded_video_and_keeps_rounds_blind(client, video_bytes):
+    video_id = upload(client, video_bytes).json()[0]["video_id"]
+    created = client.post(
+        "/api/validation/projects",
+        json={"video_id": video_id, "primary_actor": "annotator", "reviewer_actor": "reviewer"},
+    )
+    assert created.status_code == 200, created.text
+    project_id = created.json()["project_id"]
+    assert client.get(f"/api/validation/projects/{project_id}/source").status_code == 200
+    frame = client.get(f"/api/validation/projects/{project_id}/frame?frame=0")
+    assert frame.content[:2] == b"\xff\xd8"
+    assert client.put(
+        f"/api/validation/projects/{project_id}/line", json={"line": [0, 0.5, 1, 0.5]}
+    ).status_code == 200
+    event = {
+        "event_id": "one", "frame": 1, "time_s": 0.1, "vehicle_class": "car",
+        "direction": 1, "status": "valid", "boxes": [{"frame": 1, "xyxy": [1, 1, 20, 20]}],
+    }
+    saved = client.put(
+        f"/api/validation/projects/{project_id}/rounds/primary/events/one",
+        json={"actor": "annotator", "event": event},
+    )
+    assert saved.status_code == 200, saved.text
+    blind = client.get(
+        f"/api/validation/projects/{project_id}/rounds/reviewer?actor=reviewer"
+    )
+    assert blind.status_code == 200
+    assert blind.json()["events"] == []
+    assert "one" not in blind.text
+
+
+def test_validation_adjudication_and_download_wait_for_both_submitted_rounds(client, video_bytes):
+    video_id = upload(client, video_bytes).json()[0]["video_id"]
+    project = client.post(
+        "/api/validation/projects",
+        json={"video_id": video_id, "primary_actor": "annotator", "reviewer_actor": "reviewer"},
+    ).json()
+    project_id = project["project_id"]
+    client.put(f"/api/validation/projects/{project_id}/line", json={"line": [0, 0.5, 1, 0.5]})
+    for role, actor, event_id in (("primary", "annotator", "one"), ("reviewer", "reviewer", "two")):
+        event = {
+            "event_id": event_id, "frame": 1, "time_s": 0.1, "vehicle_class": "car",
+            "direction": 1, "status": "valid", "boxes": [{"frame": 1, "xyxy": [1, 1, 20, 20]}],
+        }
+        assert client.put(
+            f"/api/validation/projects/{project_id}/rounds/{role}/events/{event_id}",
+            json={"actor": actor, "event": event},
+        ).status_code == 200
+        assert client.post(
+            f"/api/validation/projects/{project_id}/rounds/{role}/submit?actor={actor}"
+        ).status_code == 200
+    groups = client.get(
+        f"/api/validation/projects/{project_id}/comparison?actor=annotator"
+    )
+    assert groups.status_code == 200
+    group_id = groups.json()[0]["group_id"]
+    assert client.post(
+        f"/api/validation/projects/{project_id}/finalize?actor=annotator"
+    ).status_code == 400
+    assert client.post(
+        f"/api/validation/projects/{project_id}/resolutions/{group_id}",
+        json={"actor": "annotator", "decision": "primary", "note": "clear"},
+    ).status_code == 200
+    assert client.post(
+        f"/api/validation/projects/{project_id}/finalize?actor=annotator"
+    ).status_code == 200
+    downloaded = client.get(f"/api/validation/projects/{project_id}/reference")
+    assert downloaded.status_code == 200
+    assert downloaded.json()["events"][0]["event_id"].startswith("gt:")
+
+
+def test_validation_draft_event_can_be_deleted_before_round_submission(client, video_bytes):
+    video_id = upload(client, video_bytes).json()[0]["video_id"]
+    project_id = client.post(
+        "/api/validation/projects",
+        json={"video_id": video_id, "primary_actor": "annotator", "reviewer_actor": "reviewer"},
+    ).json()["project_id"]
+    client.put(f"/api/validation/projects/{project_id}/line", json={"line": [0, 0.5, 1, 0.5]})
+    event = {
+        "event_id": "one", "frame": 1, "time_s": 0.1, "vehicle_class": "car",
+        "direction": 1, "status": "valid", "boxes": [{"frame": 1, "xyxy": [1, 1, 20, 20]}],
+    }
+    url = f"/api/validation/projects/{project_id}/rounds/primary/events/one?actor=annotator"
+    assert client.put(url, json={"actor": "annotator", "event": event}).status_code == 200
+    assert client.delete(url).status_code == 200
+    assert client.get(
+        f"/api/validation/projects/{project_id}/rounds/primary?actor=annotator"
+    ).json()["events"] == []
+
+
 def test_upload_rejects_bad_extension(client, video_bytes, upload_dir):
     resp = upload(client, video_bytes, names=("notes.txt",))
     assert resp.status_code == 400

@@ -31,6 +31,7 @@ from .jobs import CSV_FILE, SUMMARY_FILE, VIDEO_FILE, JobRunner, JobStatus, safe
 from .model_registry import default_registry, resolve_model
 from .pipeline import ProcessOptions
 from .tracking import DEFAULT_IMGSZ, VideoReadError, probe_video
+from .validation import ValidationError, ValidationStore
 
 ALLOWED_EXTENSIONS = (".mp4", ".mov", ".avi", ".mkv")
 MAX_FILES = 5
@@ -156,6 +157,28 @@ class JobRequest(BaseModel):
     model_name: str = DEFAULT_MODEL
     confidence: float = 0.25
     imgsz: int = DEFAULT_IMGSZ
+
+
+class ValidationProjectRequest(BaseModel):
+    video_id: str
+    primary_actor: str
+    reviewer_actor: str
+
+
+class ValidationLineRequest(BaseModel):
+    line: list[float]
+
+
+class ValidationEventRequest(BaseModel):
+    actor: str
+    event: dict[str, object]
+
+
+class ValidationResolutionRequest(BaseModel):
+    actor: str
+    decision: str
+    note: str
+    combined: dict[str, object] | None = None
 
 
 def _default_runner() -> JobRunner:
@@ -303,6 +326,7 @@ def create_app(
     upload_dir: Path | None = None,
     max_upload_bytes: int = MAX_UPLOAD_BYTES,
     allowed_hosts: set[str] | None = None,
+    validation_root: Path | None = None,
 ) -> FastAPI:
     """Build the app. Defaults keep data outside the repository (see `paths.data_dir`)."""
     owns_runner = runner is None
@@ -320,6 +344,13 @@ def create_app(
         if registry is None:
             registry = default_registry()
         uploads = Path(upload_dir) if upload_dir is not None else paths.upload_dir()
+        if validation_root is not None:
+            validation = Path(validation_root)
+        elif upload_dir is not None:
+            validation = uploads.parent / "validation"
+        else:
+            validation = paths.validation_dir()
+        validation_store = ValidationStore(validation)
         # Start-up cleanup (NFR-7): stale/empty upload folders and temp files of crashed jobs.
         paths.sweep_uploads(uploads)
         job_runner.sweep_temp_files()
@@ -383,6 +414,15 @@ def create_app(
                 shutil.rmtree(folder, ignore_errors=True)
             raise ApiError(404, "video_not_found")
         return files[0]
+
+    def validation_error(exc: ValidationError) -> ApiError:
+        if str(exc) in {"role_forbidden", "owner_forbidden"}:
+            return ApiError(403, "invalid_request")
+        if str(exc) in {"line_locked", "round_submitted", "project_not_draft", "not_adjudicating"}:
+            return ApiError(409, "invalid_request")
+        if str(exc) in {"project_not_found", "source_not_found"}:
+            return ApiError(404, "video_not_found")
+        return ApiError(400, "invalid_request")
 
     def finished_job(job_id: str) -> Path:
         """Output folder of a DONE job; 404 unknown, 409 not DONE."""
@@ -476,6 +516,140 @@ def create_app(
             except OSError:
                 raise ApiError(409, "file_in_use") from None
         return Response(status_code=204)
+
+    @app.post("/api/validation/projects")
+    def create_validation_project(body: ValidationProjectRequest) -> dict[str, object]:
+        source = find_video(body.video_id)
+        try:
+            info = probe_video(source)
+            return validation_store.create_project(
+                source=source,
+                video_name=source.name,
+                width=info.width,
+                height=info.height,
+                fps=info.fps,
+                frame_count=info.frame_count,
+                primary_actor=body.primary_actor,
+                reviewer_actor=body.reviewer_actor,
+            )
+        except ValidationError as exc:
+            raise validation_error(exc) from None
+        except VideoReadError:
+            raise validation_error(ValidationError("invalid_video")) from None
+
+    @app.get("/api/validation/projects/{project_id}")
+    def validation_project(project_id: str) -> dict[str, object]:
+        try:
+            return validation_store.project(_check_id(project_id))
+        except ValidationError as exc:
+            raise validation_error(exc) from None
+
+    @app.get("/api/validation/projects/{project_id}/source")
+    def validation_source(project_id: str) -> FileResponse:
+        try:
+            path = validation_store.source_path(_check_id(project_id))
+        except ValidationError as exc:
+            raise validation_error(exc) from None
+        return FileResponse(path, media_type="video/*", filename=path.name)
+
+    @app.get("/api/validation/projects/{project_id}/frame")
+    def validation_frame(project_id: str, frame: int) -> Response:
+        if frame < 0:
+            raise ApiError(400, "invalid_request")
+        try:
+            project = validation_store.project(_check_id(project_id))
+            if frame >= project["video"]["frame_count"]:
+                raise ApiError(400, "invalid_request")
+            cap = cv2.VideoCapture(str(validation_store.source_path(project_id)))
+            try:
+                cap.set(cv2.CAP_PROP_POS_FRAMES, frame)
+                ok, image = cap.read()
+            finally:
+                cap.release()
+            if not ok or image is None:
+                raise ApiError(404, "video_not_found")
+            ok, encoded = cv2.imencode(".jpg", image)
+            if not ok:
+                raise ApiError(404, "video_not_found")
+            return Response(encoded.tobytes(), media_type="image/jpeg")
+        except ValidationError as exc:
+            raise validation_error(exc) from None
+
+    @app.put("/api/validation/projects/{project_id}/line")
+    def validation_line(project_id: str, body: ValidationLineRequest) -> dict[str, object]:
+        _parse_line(body.line)
+        try:
+            return validation_store.set_line(_check_id(project_id), body.line)
+        except ValidationError as exc:
+            raise validation_error(exc) from None
+
+    @app.get("/api/validation/projects/{project_id}/rounds/{role}")
+    def validation_round(project_id: str, role: str, actor: str) -> dict[str, object]:
+        try:
+            return validation_store.round(_check_id(project_id), role, actor)
+        except ValidationError as exc:
+            raise validation_error(exc) from None
+
+    @app.put("/api/validation/projects/{project_id}/rounds/{role}/events/{event_id}")
+    def validation_event(
+        project_id: str, role: str, event_id: str, body: ValidationEventRequest
+    ) -> dict[str, object]:
+        if body.event.get("event_id") != event_id:
+            raise ApiError(400, "invalid_request")
+        try:
+            return validation_store.put_event(_check_id(project_id), role, body.actor, body.event)
+        except ValidationError as exc:
+            raise validation_error(exc) from None
+
+    @app.delete("/api/validation/projects/{project_id}/rounds/{role}/events/{event_id}")
+    def validation_delete_event(
+        project_id: str, role: str, event_id: str, actor: str
+    ) -> dict[str, object]:
+        try:
+            return validation_store.delete_event(_check_id(project_id), role, actor, event_id)
+        except ValidationError as exc:
+            raise validation_error(exc) from None
+
+    @app.post("/api/validation/projects/{project_id}/rounds/{role}/submit")
+    def validation_submit(project_id: str, role: str, actor: str) -> dict[str, object]:
+        try:
+            return validation_store.submit_round(_check_id(project_id), role, actor)
+        except ValidationError as exc:
+            raise validation_error(exc) from None
+
+    @app.get("/api/validation/projects/{project_id}/comparison")
+    def validation_comparison(project_id: str, actor: str) -> list[dict[str, object]]:
+        try:
+            return validation_store.comparison(_check_id(project_id), actor)
+        except ValidationError as exc:
+            raise validation_error(exc) from None
+
+    @app.post("/api/validation/projects/{project_id}/resolutions/{group_id}")
+    def validation_resolution(
+        project_id: str, group_id: str, body: ValidationResolutionRequest
+    ) -> dict[str, object]:
+        try:
+            return validation_store.resolve(
+                _check_id(project_id), body.actor, group_id, body.decision, body.note, body.combined
+            )
+        except ValidationError as exc:
+            raise validation_error(exc) from None
+
+    @app.post("/api/validation/projects/{project_id}/finalize")
+    def validation_finalize(project_id: str, actor: str) -> dict[str, str]:
+        try:
+            path = validation_store.finalize(_check_id(project_id), actor)
+        except ValidationError as exc:
+            raise validation_error(exc) from None
+        return {"reference": path.name}
+
+    @app.get("/api/validation/projects/{project_id}/reference")
+    def validation_reference(project_id: str) -> FileResponse:
+        try:
+            path = validation_store.reference_path(_check_id(project_id))
+        except ValidationError as exc:
+            raise validation_error(exc) from None
+        return FileResponse(path, media_type="application/json", filename=path.name)
 
     @app.post("/api/jobs")
     def create_jobs(body: JobRequest) -> list[dict[str, str]]:

@@ -232,7 +232,9 @@ def test_track_classes_is_the_majority_class_with_confidence_tie_break():
 def test_crowded_flag_on_overlapping_boxes_at_crossing():
     ys = [40 + i * 10 for i in range(12)]
     a = straight_track(1, 100, 0, ys, width=40)
-    b = straight_track(2, 104, 0, [y - 2 for y in ys], width=40)
+    # Distinct bottom centers (25% of box width), still IoU > .5. The former
+    # 4px offset described a sustained duplicate under the identity rule.
+    b = straight_track(2, 110, 0, [y - 2 for y in ys], width=40)
     events, flags = run(a + b)
     assert len(events) == 2
     crowded = [f for f in flags if f.kind == FlagKind.CROWDED]

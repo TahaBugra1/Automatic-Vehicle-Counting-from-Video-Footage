@@ -35,3 +35,24 @@ def test_confidence_and_mapping_change_metadata(tmp_path):
     assert low.run_id != high.run_id != swapped.run_id
     assert low.video_sha256 == hashlib.sha256(b"video").hexdigest()
     assert low.class_map[1] == "bus"
+
+
+def test_duplicate_configuration_is_part_of_run_identity(tmp_path, monkeypatch):
+    from dataclasses import replace
+
+    from visionflow import provenance
+    from visionflow.crossing_identity import DuplicateConfig
+
+    video = tmp_path / 'video.avi'
+    video.write_bytes(b'video')
+    model = _model(tmp_path, {0: VehicleClass.car})
+    args = (video, Line((0, .5), (1, .5)), ProcessOptions('local'), model)
+    original = build_metadata(*args)
+    config = original.counter_config['duplicate_crossings']
+    assert config['algorithm'] == 'overlapping_tracks_v2'
+    assert config['min_common_frames'] == 5
+    monkeypatch.setattr(provenance, 'DuplicateConfig',
+                        lambda: replace(DuplicateConfig(), min_common_frames=8))
+    changed = build_metadata(*args)
+    assert changed.counter_config['duplicate_crossings']['min_common_frames'] == 8
+    assert original.run_id != changed.run_id

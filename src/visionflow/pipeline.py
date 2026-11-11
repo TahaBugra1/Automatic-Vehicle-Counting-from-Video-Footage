@@ -1,6 +1,6 @@
 import time
 from collections.abc import Callable
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from .config import load_reliability
@@ -30,6 +30,7 @@ class VideoResult:
     model_load_s: float = 0.0
     frame_processing_s: float = 0.0
     pipeline_elapsed_s: float = 0.0
+    duplicate_tracks: dict[int, int] = field(default_factory=dict)
 
 
 def process_video(
@@ -78,7 +79,9 @@ def process_video(
 
     finished = time.perf_counter()
     processing_fps = _processing_fps(processed, started, first_frame_at, finished)
-    flags = recorder.finish(events, last_frame=last_frame) if recorder is not None else []
+    duplicate_tracks = counter.duplicate_tracks if counter is not None else {}
+    flags = (recorder.finish(events, last_frame=last_frame, duplicate_tracks=duplicate_tracks)
+             if recorder is not None else [])
     if recorder is not None:
         # The class of a crossing is the track's majority class, not the one detected in the
         # single frame of the crossing (detectors flip car/truck from frame to frame).
@@ -97,6 +100,7 @@ def process_video(
         model_load_s=(first_frame_at or finished) - started,
         frame_processing_s=finished - (first_frame_at or finished),
         pipeline_elapsed_s=finished - started,
+        duplicate_tracks=duplicate_tracks,
     )
 
 

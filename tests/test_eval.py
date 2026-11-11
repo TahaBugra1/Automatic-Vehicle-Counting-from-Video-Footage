@@ -133,6 +133,31 @@ def test_ground_truth_counts_scripted_crossings(tmp_path):
     ]
 
 
+def test_distinct_annotated_ids_remain_two_reference_events_when_boxes_overlap(tmp_path):
+    """A prediction identity heuristic must not erase a trusted XML vehicle ID."""
+    from eval.dataset import SequenceSpec
+    from eval.events import load_reference_events
+
+    bottoms = [4, 8, 12, 16, 20, 24, 28, 32, 36]
+    xml = write_xml(tmp_path / "MVI_overlap.xml", {
+        1: track(0, bottoms, x=20.0),
+        2: track(0, bottoms, x=22.0),
+    })
+    crossings = derive_ground_truth_crossings(xml, LINE, W, H)
+    assert [(c.track_id, c.frame, c.direction) for c in crossings] == [
+        (1, 6, Direction.ONE), (2, 6, Direction.ONE),
+    ]
+    sequence = SequenceSpec(
+        "MVI_overlap", "camera", "source", "train", "ua_detrac_diagnostic",
+        tmp_path / "unused.avi", xml, "0" * 64, "0" * 64, 25.0,
+        W, H, LINE, (), "local",
+    )
+    references = load_reference_events(sequence)
+    assert [(e.track_id, e.frame, e.direction) for e in references] == [
+        ("1", 6, Direction.ONE), ("2", 6, Direction.ONE),
+    ]
+
+
 def test_ground_truth_respects_direction(tmp_path):
     xml = write_xml(tmp_path / "MVI_1.xml", {1: track(0, DOWN), 2: track(0, UP, x=40.0)})
     by_id = {c.track_id: c.direction for c in derive_ground_truth_crossings(xml, LINE, W, H)}

@@ -33,15 +33,18 @@ def load_reference_events(sequence: SequenceSpec) -> list[EvalEvent]:
     """Read independent manual events or class-unknown UA diagnostic crossings."""
     if sequence.scope == "ua_detrac_diagnostic":
         tracks: dict[int, list] = {}
-        counter = LineCounter(sequence.line.to_pixels(sequence.width, sequence.height))
+        pixel_line = sequence.line.to_pixels(sequence.width, sequence.height)
+        counters: dict[int, LineCounter] = {}
         events = []
         for item in load_raw_annotations(sequence.annotation_path):
             tracks.setdefault(item.track_id, []).append(item)
+            if item.track_id not in counters:
+                counters[item.track_id] = LineCounter(pixel_line)
             det = Detection(
                 item.frame, item.frame / sequence.fps, item.track_id,
                 VehicleClass.car, 1.0, item.bbox,
             )
-            crossing = counter.update(det)
+            crossing = counters[item.track_id].update(det)
             if crossing is not None:
                 samples = tuple(
                     BoxSample(a.frame, a.bbox) for a in tracks[item.track_id]

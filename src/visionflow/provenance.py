@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .config import load_reliability
 from .counter import DEADBAND_PX, PROJECTION_MARGIN
+from .crossing_identity import ALGORITHM, DuplicateConfig
 from .geometry import Line
 from .model_registry import ModelSpec, resolve_model
 from .pipeline import ProcessOptions
@@ -74,7 +75,9 @@ def build_metadata(
         "confidence": options.confidence, "imgsz": options.imgsz,
         "tracker_config": tracker_config(options.confidence, bytetrack_defaults()),
         "counter_config": {"deadband_px": DEADBAND_PX,
-                           "projection_margin": PROJECTION_MARGIN},
+                           "projection_margin": PROJECTION_MARGIN,
+                           "duplicate_crossings": {"algorithm": ALGORITHM,
+                                                   **asdict(DuplicateConfig())}},
         "flag_config": asdict(FlagConfig()),
         "reliability_config": asdict(load_reliability()),
         "versions": {"python": platform.python_version(), "visionflow": _version("visionflow"),

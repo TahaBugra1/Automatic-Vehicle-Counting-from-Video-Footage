@@ -251,6 +251,7 @@ def build_result(
         "timings": timings if timings is not None else {},
         "totals": {d.value: s.total.get(d, 0) for d in Direction},
         "total_count": s.total_count,
+        "duplicate_tracks": {str(tid): kept for tid, kept in result.duplicate_tracks.items()},
         "by_class": {cls.value: n for cls, n in s.by_class.items()},
         "timeline": [{"minute": b.minute, "one": b.one, "two": b.two} for b in s.timeline],
         "too_many": s.too_many,

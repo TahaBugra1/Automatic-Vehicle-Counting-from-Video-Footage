@@ -143,10 +143,14 @@ def load_annotations(xml_path: Path) -> list[Detection]:
 def derive_ground_truth_crossings(
     xml_path: Path, line: Line, width: int, height: int
 ) -> list[GtCrossing]:
-    """Crossings of the annotated tracks, using exactly the system's LineCounter rule."""
-    counter = LineCounter(line.to_pixels(width, height))
+    """Crossings per annotated ID; prediction aliasing cannot remove a reference vehicle."""
+    pixel_line = line.to_pixels(width, height)
+    counters: dict[int, LineCounter] = {}
     crossings: list[GtCrossing] = []
     for det in load_annotations(xml_path):
+        if det.track_id not in counters:
+            counters[det.track_id] = LineCounter(pixel_line)
+        counter = counters[det.track_id]
         event = counter.update(det)
         if event is not None:
             crossings.append(GtCrossing(event.frame, event.track_id, event.direction))

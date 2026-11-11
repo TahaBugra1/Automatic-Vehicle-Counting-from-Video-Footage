@@ -50,6 +50,11 @@ def output_dir() -> Path:
     return data_dir() / "outputs"
 
 
+def validation_dir() -> Path:
+    """Root for local human-validation projects, outside the repository."""
+    return data_dir() / "validation"
+
+
 def resolve_within(root: Path, candidate: Path) -> Path:
     """Resolve a source path and require it to stay strictly below root."""
     root = Path(root).resolve()

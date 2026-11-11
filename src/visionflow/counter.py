@@ -1,3 +1,4 @@
+from .crossing_identity import CrossingIdentity
 from .geometry import Line
 from .models import CrossingEvent, Detection, Direction
 
@@ -30,6 +31,7 @@ class LineCounter:
         self._last: dict[int, tuple[tuple[float, float], float]] = {}
         self._counted: set[int] = set()
         self._counts: dict[Direction, int] = {d: 0 for d in Direction}
+        self._identity = CrossingIdentity()
 
     @staticmethod
     def _intersection(
@@ -55,7 +57,13 @@ class LineCounter:
     def counts(self) -> dict[Direction, int]:
         return dict(self._counts)
 
+    @property
+    def duplicate_tracks(self) -> dict[int, int]:
+        """Suppressed crossing track IDs mapped to their retained event's track ID."""
+        return self._identity.duplicate_tracks
+
     def update(self, det: Detection) -> CrossingEvent | None:
+        self._identity.observe(det)
         point = det.bottom_center
         dist = self.line.signed_distance(point)
         if abs(dist) <= self.deadband:
@@ -72,8 +80,7 @@ class LineCounter:
             return None
         self._counted.add(det.track_id)
         direction = Direction.ONE if side > 0 else Direction.TWO
-        self._counts[direction] += 1
-        return CrossingEvent(
+        event = CrossingEvent(
             frame=det.frame,
             time_s=det.time_s,
             track_id=det.track_id,
@@ -81,3 +88,7 @@ class LineCounter:
             direction=direction,
             confidence=det.confidence,
         )
+        if not self._identity.accept(event):
+            return None
+        self._counts[direction] += 1
+        return event
