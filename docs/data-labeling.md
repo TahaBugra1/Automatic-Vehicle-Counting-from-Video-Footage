@@ -1,6 +1,6 @@
 # VisionFlow veri ve etiketleme sözleşmesi
 
-Amaç, çizgi geçişini ve otomobil/otobüs/kamyon/motosiklet sınıfını bağımsız insan referansıyla ölçmektir. UA-DETRAC'ın `car`, `bus`, `van`, `others` ham sınıfları korunur; `van` ve `others` otomatik olarak dört hedef sınıfa çevrilmez. UA tanı sayımı ürün kabulü değildir.
+Amaç, çizgi geçişini ve otomobil/otobüs/kamyon/motosiklet/bisiklet sınıflarını bağımsız insan referansıyla ölçmektir. UA-DETRAC'ın `car`, `bus`, `van`, `others` ham sınıfları korunur; `van` ve `others` otomatik olarak beş hedef sınıfa çevrilmez. UA tanı sayımı ürün kabulü değildir.
 
 ## Kaynak ve ayrım
 
@@ -8,12 +8,17 @@ Her sekans için kaynak/izin, kamera grubu, kaynak video kimliği, koşul, FPS, 
 
 ## Sınıflar ve belirsizlik
 
-- Otomobil: binek otomobil ve SUV.
-- Otobüs: yolcu taşımaya yönelik otobüs.
-- Kamyon: yük taşımaya yönelik kamyon ve çekici.
-- Motosiklet: motorlu iki tekerli; scooter dahil.
+2026-12-07 kullanıcı kararıyla bisiklet dahil güncel ürün sınıfları:
 
-Minibüs, van, pickup ve görüş nedeniyle anlaşılamayan tipler pilot örnekleriyle karara bağlanana kadar `ambiguous` olur; zorla dört sınıfa atanmaz. Ağır örtüşme, görüntü dışı kesilme ve yok sayılan bölgeler ayrı işaretlenir; dışlanan örneklerin sayısı raporlanır.
+- Otomobil: binek otomobil ve SUV.
+- Otobüs: yolcu taşımaya yönelik minibüs ve otobüs.
+- Kamyon: yük panelvanı, pickup, kamyonet, kamyon ve çekici.
+- Motosiklet: motorlu iki tekerli; motorlu scooter dahil.
+- Bisiklet: pedallı bisiklet; ayrı sınıf olarak tespit edilir, çizgiyi geçince toplam ve yön sayımına katılır.
+
+Panelvan/minibüs ayrımında kullanım amacı görüntüden anlaşılmıyorsa örnek `ambiguous` kalır. Gövde tipi veya UA-DETRAC `van/others` etiketi tek başına hedef sınıfı belirlemez. Daha önce belirsiz bırakılan örnekler bu kurala göre görüntüden yeniden incelenir; topluca otomatik dönüştürülmez.
+
+Ağır örtüşme, görüntü dışı kesilme ve yok sayılan bölgeler ayrıca işaretlenir; dışlanan örneklerin sayısı raporlanır. Eğitim karesinde belirsiz bir hedef araç varsa görüntü, tüm görünür hedefler doğru etiketlenene kadar eğitim/veri dışa aktarımına alınmaz. Belirsiz araçlar sessizce arka plan sayılmaz.
 
 ## Kutu ve geçiş referansı
 

@@ -1,3 +1,7 @@
+> **Guncel teslim plani:** [../PLAN.md](../PLAN.md) - 10 Aralik2026 09.15. Asagidaki yol haritasi tarihsel kayittir; guncel takvim ve oncelikler kok PLAN.md dosyasindadir.
+
+> Güncelleme 2026-12-07: bisiklet beşinci sayılan sınıftır. Eski kabul ifadeleri yerine güncel docs/evaluation-protocol.md ve 2026-12-07-five-class-design.md kullanılır.
+
 # PLAN
 
 Yol haritası: MVP'nin nasıl "bitmiş" sayılacağı ve sonrası. Güncelleme: 2026-10-29.
@@ -35,7 +39,6 @@ Kaynak: `docs/requirements.md` "Sonraki sürüme bırakılanlar".
 1. Arayüzde doğruluk karşılaştırma ekranı (FR-14 arayüze taşınır) — 1. aşama ölçümlerine bağlı.
 2. Motosiklet için küçük kendi-video doğrulaması (UA-DETRAC'ta etiket yok).
 3. Birden fazla sayım çizgisi.
-4. Bisiklet sayımı.
 5. Canlı kamera akışı (en büyük mimari değişiklik, en sona).
 6. Kullanıcı hesabı ve yetkilendirme (şu an gerekçe yok).
 

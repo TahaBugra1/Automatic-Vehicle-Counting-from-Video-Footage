@@ -10,7 +10,7 @@ Proje: Video Görüntülerinden Otomatik Araç Sayımı (Grup 31 - VisionFlow)
 | FR-2 | Sistem dosya türünü ve boyutunu (en çok 500 MB) denetlemeli, geçersiz dosyayı anlaşılır bir hata ile reddetmeli. | Zorunlu |
 | FR-3 | Her videonun önizleme karesi gösterilmeli; kullanıcı her video için ayrı sanal sayım çizgisini sürükleyerek belirleyebilmeli. Çizgi yönlüdür (ok gösterilir) ve kullanıcı yönü tersine çevirebilir. | Zorunlu |
 | FR-4 | Çizgi koordinatları çözünürlükten bağımsız (0–1 aralığında) saklanmalı. | Zorunlu |
-| FR-5 | Sistem her karede otomobil, otobüs, kamyon ve motosikleti tespit etmeli (YOLO11, COCO sınıfları). | Zorunlu |
+| FR-5 | Sistem her karede otomobil, otobüs, kamyon, motosiklet ve bisikleti tespit etmeli (YOLO11, COCO sınıfları). | Zorunlu |
 | FR-6 | Tespitler ByteTrack ile kareler boyunca takip kimliğine bağlanmalı. | Zorunlu |
 | FR-7 | Kutunun alt orta noktası çizgiyi geçtiğinde araç, takip kimliği başına yalnızca bir kez ve geçiş yönüne göre sayılmalı. | Zorunlu |
 | FR-8 | Çizgi çevresindeki titreşim ölü bant ile bastırılmalı. | Zorunlu |
@@ -18,7 +18,7 @@ Proje: Video Görüntülerinden Otomatik Araç Sayımı (Grup 31 - VisionFlow)
 | FR-10 | Birden fazla video aynı işlemde sırayla işlenmeli; bir videodaki hata diğerlerini etkilememeli. | Zorunlu |
 | FR-11 | Çıktı olarak tespit kutuları, çizgi ve sayaçlar çizilmiş, tarayıcıda oynatılabilir H.264 MP4 üretilmeli. | Zorunlu |
 | FR-12 | CSV çıktısında geçiş karesi, zaman, takip kimliği, araç sınıfı, yön ve özet metrikler yer almalı. | Zorunlu |
-| FR-13 | Her video için sonuç kartı gösterilmeli (iki yönlü sayaç, sınıf bazlı toplam, motosiklet dahil); video ve CSV indirilebilmeli. | Zorunlu |
+| FR-13 | Her video için sonuç kartı gösterilmeli (iki yönlü sayaç, sınıf bazlı toplam, motosiklet ve bisiklet dahil); video ve CSV indirilebilmeli. | Zorunlu |
 | FR-14 | Sistem sayımı UA-DETRAC gerçek etiketleriyle karşılaştırıp video bazlı hata, toplam sayım hatası ve FPS raporlayabilmeli. İşaretli geçişlerin kalitesi de ölçülmeli. | Önemli |
 | FR-15 | Sonuç kartında zamana göre dağılım (varsayılan dakikalık aralık) ve sınıfa göre dağılım gösterilmeli. | Zorunlu |
 | FR-16 | Sistem şüpheli geçişleri (olası kaçırılan araç, olası çift sayım, kararsız geçiş, zayıf tespit, sınıf belirsiz, kalabalık geçiş) işaretlemeli; her biri zaman ve nedenle listelenmeli, tıklayınca işaretli videoda o ana atlanmalı. | Zorunlu |
@@ -29,7 +29,7 @@ Proje: Video Görüntülerinden Otomatik Araç Sayımı (Grup 31 - VisionFlow)
 
 | No | Kategori | Gereksinim |
 |---|---|---|
-| NFR-1 | Doğruluk | UA-DETRAC videolarında toplam sayım hatası ≤ %10 (otomobil, otobüs, kamyon için). İlk ölçümden sonra gözden geçirilir. Motosiklet: desteklenir, benchmark ile ölçülmez; elle sayılmış 2–3 kısa videoyla küçük doğrulama yapılır. |
+| NFR-1 | Doğruluk | Beş sınıflı bağımsız testte birleşik sayım hatası ≤ %10; genel precision/recall ≥ %90; her sınıfta precision/recall ≥ %85; macro-F1 ≥ %90. Her sınıfta ≥50 gerçek geçiş, toplam ≥3 kamera grubu, sınıf başına ≥2 grup. Ayrıntı: docs/evaluation-protocol.md. |
 | NFR-2 | Performans | Minimum donanım: CPU üzerinde yolo11n. Önerilen donanım: ≥ 4 GB VRAM'li NVIDIA GPU. Geliştirme makinesi: RTX 4060 (8 GB). FPS hedefi, ekip makinelerinde yapılacak ilk ölçümden sonra kesinleştirilecek (taslak: yolo11n/GPU ≥ 30 FPS, yolo11n/CPU ≥ 5 FPS). |
 | NFR-3 | Tekrar üretilebilirlik | Aynı video, model ve ayarlarla aynı CSV sonucu üretilmeli. |
 | NFR-4 | Kullanılabilirlik | Çizgi ayarı ve indirme tarayıcıdan eğitim gerektirmeden yapılabilmeli. Arayüz Türkçe/İngilizce dil seçeneği sunmalı; hatalar anlaşılır mesajlarla verilmeli. |
@@ -57,7 +57,6 @@ Sonraki sürüme bırakılanlar:
 - Canlı kamera akışı
 - Arayüzde doğruluk karşılaştırma ekranı
 - Birden fazla sayım çizgisi
-- Bisiklet sayımı
 - Kullanıcı hesabı ve yetkilendirme
 - Motosiklet için benchmark doğrulaması (UA-DETRAC'ta motosiklet etiketi yok)
 
@@ -66,7 +65,6 @@ Sonraki sürüme bırakılanlar:
 - Canlı kamera akışı (ileride yapılacak işler listesinde)
 - Hareketli kamera
 - Plaka tanıma
-- Bisiklet sayımı
 - Kullanıcı hesabı ve oturum yönetimi
 
 ## Açık Noktalar

@@ -34,7 +34,8 @@ def test_detection_eval_uses_model_class_ids(tmp_path, monkeypatch):
     report = evaluate_detection(model, dataset, tmp_path / "out", imgsz=640)
     assert report["by_class"]["truck"]["ap50"] == .7
     assert report["by_class"]["motorcycle"]["ap50_95"] == .2
-    assert report["macro_map50"] == .75
+    assert report["macro_map50"] is None
+    assert report["by_class"]["bicycle"]["ap50"] is None
 
 
 def test_canonical_labels_are_rejected_for_coco_ids(tmp_path):

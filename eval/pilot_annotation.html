@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisionFlow — eğitim etiketi inceleme</title>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui,sans-serif;background:#101720;color:#e5edf5;margin:0;padding:20px}
+main{max-width:1220px;margin:auto}h1{font-size:24px}.panel{background:#1b2634;padding:16px;border-radius:10px;margin:12px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button,select,input{font:inherit;padding:9px;border:1px solid #67809a;border-radius:5px}
+button{background:#263c55;color:white;cursor:pointer}button:disabled{opacity:.4;cursor:default}.primary{background:#2563eb}
+input{background:#101720;color:white;max-width:100%}canvas{width:100%;height:auto;display:block;touch-action:none;box-shadow:0 0 0 1px #57718d}
+table{width:100%;border-collapse:collapse}td,th{padding:7px;text-align:left;border-bottom:1px solid #42546a}
+td input{width:100%}.table{overflow-x:auto}.note{color:#b7c9dc;font-size:14px}#message{color:#ffdb70;min-height:24px}
+label{display:inline-flex;gap:8px;align-items:center}.selected{background:#294466}
+</style></head><body><main>
+<h1>Beş sınıflı eğitim karelerini incele</h1>
+<p>Videodaki geçişleri değil, bu karede görünen <strong>bütün hedef araçları</strong> etiketle. Kutular ön etikettir; eksik motosiklet ve bisikletler olabilir. Önceki dört sınıflı kayıtların kutuları korunur; bisiklet kontrolü sonrası yeniden onay gerekir.</p>
+<div class="panel note">Sınıflar: binek/SUV → Otomobil; yolcu minibüsü/otobüs → Otobüs;
+yük panelvanı/pickup/kamyonet/kamyon/çekici → Kamyon; motorlu iki tekerli/scooter → Motosiklet.
+Pedallı bisiklet → Bisiklet. Bisikletleri de kutula ve sınıfını seç. Kullanım amacı anlaşılmayan araçlarda kareyi dışla.
+Mor kesikli alanlar kaynak veri setinde etiket dışı bırakılmıştır.
+Bu alanları da incele: görünür hedef araçları ekle; karar veremiyorsan kareyi dışla.</div>
+<div class="panel row"><label>İnceleyen <input id="reviewer" placeholder="Adın"></label>
+<button id="previous">← Önceki kare</button><select id="frameSelect" aria-label="Kare seç"></select><button id="next">Sonraki kare →</button>
+<button id="export" class="primary">Etiketleri JSON indir</button>
+<label>JSON yedeğini yükle <input id="import" type="file" accept=".json"></label></div>
+<div class="panel"><h2 id="title"></h2><p id="progress"></p><p class="note">Yeni araç için fareyle kutu çiz. Bir kutuyu veya tablodaki “Seç” düğmesini kullanıp sınıfını değiştir.
+Yanlış kutuyu silip yeniden çizebilirsin. Sarı sayım çizgisi kullanılmaz.</p>
+<canvas id="canvas" width="960" height="540" aria-label="Araç etiketleme karesi"></canvas>
+<p id="message" role="status"></p></div>
+<div class="panel table"><table><thead><tr><th>Seç</th><th>Sınıf</th><th>Araç kimliği</th><th>Kimlik doğrulandı</th><th>İşlem</th></tr></thead><tbody id="boxes"></tbody></table>
+<p class="note">Aynı aracı başka karede görürsen aynı kimliği kullan. Yeni çizdiğin kutunun kimliğini kontrol edip onayla.
+Kullanım amacı anlaşılamayan minibüs/panelvanı zorla sınıflandırma; kareyi dışlayabilirsin.</p></div>
+<div class="panel"><label><input id="ack" type="checkbox">Bu karedeki tüm hedef araçları kontrol ettim; eksik veya belirsiz araç bırakmadım. Mor alanları da kontrol edip tüm görünür hedefleri etiketledim.</label>
+<div class="row"><button id="complete" class="primary">Kareyi tamamlandı olarak kaydet</button>
+<button id="exclude">Kareyi dışla</button><button id="reopen">Kareyi tekrar incelemeye al</button></div>
+<p class="note">Kaydetmek dosya indirmez. Kayıtlar bu tarayıcıda tutulur; işi bitirince “Etiketleri JSON indir” ile yedekle.
+Tamamlanmamış kareler eğitim verisi sayılmaz. Yaya ve diğer hedef dışı nesneleri beş sınıfa atama. Bisikletler artık hedef sınıftır.</p></div>
+</main><script src="manifest.js"></script><script src="pilot_annotation.js"></script></body></html>

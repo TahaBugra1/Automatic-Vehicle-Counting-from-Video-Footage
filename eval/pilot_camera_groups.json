@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "purpose": "development pilot scene-level split, not final independent camera identity evidence",
+  "groups": [
+    {
+      "id": "urban_corridor_train",
+      "split": "train",
+      "reviewed": true,
+      "sequences": [
+        "MVI_20011",
+        "MVI_20012",
+        "MVI_20032",
+        "MVI_20033",
+        "MVI_20034",
+        "MVI_20035",
+        "MVI_20051",
+        "MVI_20052",
+        "MVI_20061",
+        "MVI_20062",
+        "MVI_20063",
+        "MVI_20064",
+        "MVI_20065",
+        "MVI_40131",
+        "MVI_40141",
+        "MVI_40152",
+        "MVI_40161",
+        "MVI_40162",
+        "MVI_40171",
+        "MVI_40172",
+        "MVI_40181",
+        "MVI_40191",
+        "MVI_40192",
+        "MVI_40201",
+        "MVI_40204",
+        "MVI_40211",
+        "MVI_40212",
+        "MVI_40213",
+        "MVI_40241",
+        "MVI_40243",
+        "MVI_40244",
+        "MVI_41073",
+        "MVI_63521",
+        "MVI_63525",
+        "MVI_63544",
+        "MVI_63552",
+        "MVI_63553",
+        "MVI_63554",
+        "MVI_63561",
+        "MVI_63562",
+        "MVI_63563"
+      ],
+      "basis": "Conservative broad grouping of bus-stop arterial and wall-corridor camera views. All assigned to train; no view from this broad group enters val.",
+      "reviewer": "assistant visual inspection of first/middle/last source frames",
+      "independent_human_review": false
+    },
+    {
+      "id": "city_397_399_val",
+      "split": "val",
+      "reviewed": true,
+      "sequences": [
+        "MVI_39761",
+        "MVI_39771",
+        "MVI_39781",
+        "MVI_39801",
+        "MVI_39811",
+        "MVI_39821",
+        "MVI_39851",
+        "MVI_39861",
+        "MVI_39931"
+      ],
+      "basis": "Related city/median/bus-stop scenes conservatively kept together in val, including distinct angles and night views.",
+      "reviewer": "assistant visual inspection of first/middle/last source frames",
+      "independent_human_review": false
+    },
+    {
+      "id": "civic_407_train",
+      "split": "train",
+      "reviewed": true,
+      "sequences": [
+        "MVI_40732",
+        "MVI_40751"
+      ],
+      "basis": "Same civic building, overhead boards and road barrier, inspected in multiple frames.",
+      "reviewer": "assistant visual inspection of first/middle/last source frames",
+      "independent_human_review": false
+    },
+    {
+      "id": "overpass_40752_val",
+      "split": "val",
+      "reviewed": true,
+      "sequences": [
+        "MVI_40752"
+      ],
+      "basis": "Distinct elevated-road/overpass perspective; retained as a whole val source.",
+      "reviewer": "assistant visual inspection of first/middle/last source frames",
+      "independent_human_review": false
+    },
+    {
+      "id": "evening_corridor_train",
+      "split": "train",
+      "reviewed": true,
+      "sequences": [
+        "MVI_40962",
+        "MVI_40963",
+        "MVI_40981"
+      ],
+      "basis": "Related fixed multi-lane corridor; night exposure grouped conservatively with dusk.",
+      "reviewer": "assistant visual inspection of first/middle/last source frames",
+      "independent_human_review": false
+    },
+    {
+      "id": "bridge_train",
+      "split": "train",
+      "reviewed": true,
+      "sequences": [
+        "MVI_40991",
+        "MVI_40992",
+        "MVI_41063"
+      ],
+      "basis": "Matching bridge pillar, planted area and curved highway barrier retained together.",
+      "reviewer": "assistant visual inspection of first/middle/last source frames",
+      "independent_human_review": false
+    },
+    {
+      "id": "unverified_quarantine",
+      "split": null,
+      "reviewed": false,
+      "sequences": [
+        "MVI_40871"
+      ],
+      "basis": "Location relationship not established; excluded from pilot.",
+      "independent_human_review": false
+    }
+  ],
+  "test_sources": "official test XML is not read by preparation",
+  "note": "Group counts and sample counts are not proof of class balance. Broad grouping may over-merge sites to reduce leakage risk."
+}

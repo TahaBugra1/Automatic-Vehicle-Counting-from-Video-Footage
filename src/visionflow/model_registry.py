@@ -9,9 +9,14 @@ from pathlib import Path
 from . import paths
 from .models import VehicleClass
 
-COCO_CLASS_MAP = {2: VehicleClass.car, 3: VehicleClass.motorcycle,
-                  5: VehicleClass.bus, 7: VehicleClass.truck}
-COCO_NAMES = {2: "car", 3: "motorcycle", 5: "bus", 7: "truck"}
+COCO_CLASS_MAP = {
+    1: VehicleClass.bicycle,
+    2: VehicleClass.car,
+    3: VehicleClass.motorcycle,
+    5: VehicleClass.bus,
+    7: VehicleClass.truck,
+}
+COCO_NAMES = {1: "bicycle", 2: "car", 3: "motorcycle", 5: "bus", 7: "truck"}
 BUILTIN_IDS = ("yolo11n.pt", "yolo11s.pt", "yolo11m.pt")
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
 _SHA = re.compile(r"[0-9a-f]{64}")
@@ -56,8 +61,13 @@ def load_registry(path: Path) -> dict[str, ModelSpec]:
             raise ValueError("invalid SHA-256")
         mapping = {int(k): VehicleClass(v) for k, v in item["class_map"].items()}
         names = {int(k): str(v) for k, v in item["names"].items()}
+        if set(mapping.values()) == set(VehicleClass) - {VehicleClass.bicycle} and set(
+            mapping
+        ) <= set(names):
+            # Historical four-class models remain on disk but cannot count the new scope.
+            continue
         if set(mapping.values()) != set(VehicleClass) or not set(mapping) <= set(names):
-            raise ValueError("model must map all four vehicle classes with names")
+            raise ValueError("model must map all five vehicle classes with names")
         registry[model_id] = ModelSpec(model_id, weights, sha, mapping, names)
     return registry
 
@@ -72,10 +82,13 @@ def default_registry() -> dict[str, ModelSpec]:
             legacy = Path(__file__).resolve().parents[2] / model_id
             if legacy.is_file():
                 weights = legacy
-        registry[model_id] = ModelSpec(model_id, weights,
-                                       _hash(weights) if weights.is_file() else "",
-                                       dict(COCO_CLASS_MAP),
-                                       dict(COCO_NAMES))
+        registry[model_id] = ModelSpec(
+            model_id,
+            weights,
+            _hash(weights) if weights.is_file() else "",
+            dict(COCO_CLASS_MAP),
+            dict(COCO_NAMES),
+        )
     registry.update(load_registry(folder / "registry.json"))
     return registry
 

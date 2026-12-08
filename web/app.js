@@ -6,7 +6,8 @@
   const POLL_MS = 1000;
   const MAX_POLL_FAILURES = 5;
   const HEX_ID = /^[0-9a-f]{32}$/;
-  const CLASSES = ["car", "bus", "truck", "motorcycle"];
+  const CLASSES = ["car", "bus", "truck", "motorcycle", "bicycle"];
+  const CLASS_COLORS = { car: "#2563eb", bus: "#d97706", truck: "#059669", motorcycle: "#9333ea", bicycle: "#dc2626" };
   const RELIABILITY = ["HIGH", "MEDIUM", "LOW", "UNKNOWN"];
   const FLAG_KINDS = [
     "olası kaçırılan araç", "olası çift sayım", "kararsız geçiş",
@@ -845,14 +846,24 @@
       ]),
     );
 
+    const tracksKnown = Number.isInteger(result.track_count) && result.track_count >= 0;
+    card.append(keyValueList([
+      [t("result.trackCount"), tracksKnown ? result.track_count : t("result.tracksUnavailable")],
+      [t("result.crossingCount"), Number(result.total_count) || 0],
+    ]), el("p", { class: "muted small", text: t("result.trackNote") }));
+
     const byClass = result.by_class && typeof result.by_class === "object" ? result.by_class : {};
     card.append(
       el("h4", { text: t("result.byClass") }),
-      keyValueList(CLASSES.map((c) => [t("class." + c), Number(byClass[c]) || 0])),
+      keyValueList(CLASSES.map((c) => [t("class." + c), c === "bicycle" && !(result.counted_classes || []).includes(c) && !(c in byClass)
+        ? t("result.tracksUnavailable") : Number(byClass[c]) || 0])),
     );
 
     card.append(el("h4", { text: t("result.timeline") }), buildChart(result.timeline, title));
     card.append(buildLegend());
+    card.append(el("h4", { text: t("result.classTimeline") }),
+      buildClassChart(result.class_timeline, title, CLASSES.filter((c) =>
+        c !== "bicycle" || (result.counted_classes || []).includes(c) || c in byClass)));
 
     const flags = Array.isArray(result.flags) ? result.flags : [];
     card.append(buildFlags(job, flags));
@@ -867,6 +878,10 @@
       el("a", { class: "button", href: "/api/jobs/" + job.id + "/summary", download: "",
         text: t("result.downloadSummary") }),
     );
+    actions.append(el("a", {
+      class: "button", href: "/api/jobs/" + job.id + "/report?lang=" + state.lang,
+      download: "", text: t("result.downloadReport"),
+    }));
     actions.append(deleteButton(job));
     card.append(actions);
   }
@@ -995,6 +1010,53 @@
       transform: "translate(12 " + (top + plotH / 2) + ") rotate(-90)",
     }, t("chart.count")));
     return svg;
+  }
+
+  function buildClassChart(timeline, title, classes = CLASSES) {
+    const bins = (Array.isArray(timeline) ? timeline : []).map((bin, i) => ({
+      minute: Number.isInteger(bin.minute) ? bin.minute : i,
+      ...Object.fromEntries(classes.map((cls) => [cls, Math.max(0, Number(bin[cls]) || 0)])),
+    }));
+    const svg = svgEl("svg", { class: "chart", viewBox: "0 0 600 230", role: "img" });
+    svg.append(svgEl("title", {}, t("chart.classTitle") + " - " + title));
+    svg.append(svgEl("desc", {}, classes.length === CLASSES.length ? t("chart.classDesc") :
+      t("chart.classTitle") + ": " + classes.map((c) => t("class." + c)).join(", ")));
+    if (!bins.length) {
+      svg.append(svgEl("text", { x: 300, y: 100, "text-anchor": "middle" }, t("chart.empty")));
+      return svg;
+    }
+    const max = Math.max(1, ...bins.map((bin) => classes.reduce((n, c) => n + bin[c], 0)));
+    const group = 538 / bins.length;
+    for (let i = 0; i <= 4; i++) {
+      const y = 174 - i * 39;
+      svg.append(svgEl("line", { class: "grid", x1: 52, x2: 590, y1: y, y2: y }));
+      svg.append(svgEl("text", { x: 46, y: y + 4, "text-anchor": "end" },
+        String(Math.round(max * i / 4 * 100) / 100)));
+    }
+    bins.forEach((bin, i) => {
+      let y = 174;
+      for (const cls of classes) {
+        const height = bin[cls] / max * 156;
+        y -= height;
+        const rect = svgEl("rect", {
+          x: 52 + group * (i + 0.15), y, width: group * 0.7, height, fill: CLASS_COLORS[cls],
+        });
+        rect.append(svgEl("title", {}, t("chart.classBar", {
+          minute: bin.minute + 1, category: t("class." + cls), count: bin[cls],
+        })));
+        svg.append(rect);
+      }
+      if (i % Math.max(1, Math.ceil(bins.length / 12)) === 0) {
+        svg.append(svgEl("text", {
+          x: 52 + group * (i + 0.5), y: 193, "text-anchor": "middle",
+        }, String(bin.minute + 1)));
+      }
+    });
+    svg.append(svgEl("text", { x: 320, y: 220, "text-anchor": "middle" }, t("chart.minute")));
+    const legend = el("ul", { class: "legend" }, classes.map((cls) =>
+      el("li", {}, [el("span", { class: "sw", style: "background:" + CLASS_COLORS[cls] }),
+        document.createTextNode(t("class." + cls))])));
+    return el("div", {}, [svg, legend]);
   }
 
   /* ---------- wiring ---------- */

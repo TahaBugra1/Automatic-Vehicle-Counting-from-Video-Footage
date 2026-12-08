@@ -56,7 +56,7 @@ def load_reference_events(sequence: SequenceSpec) -> list[EvalEvent]:
                     None, item.raw_class, samples,
                 ))
         return events
-    if sequence.scope != "four_class":
+    if sequence.scope not in {"four_class", "five_class"}:
         raise ValueError("unknown reference scope")
     data = json.loads(sequence.annotation_path.read_text(encoding="utf-8"))
     if data.get("schema_version") != 1 or not data.get("reviewer") or not data.get("reviewed_at"):

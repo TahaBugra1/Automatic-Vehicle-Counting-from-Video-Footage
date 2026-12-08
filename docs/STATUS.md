@@ -1,6 +1,50 @@
 # STATUS
 
-Güncelleme: 2026-11-11. Bir sonraki ajan için kısa, olgusal durum. Kurallar: `AGENTS.md`.
+Güncelleme: 2026-12-08. Bir sonraki ajan için kısa, olgusal durum. Kurallar: `AGENTS.md`.
+
+
+
+## Teslim planı — 2026-12-08
+- **Kesin teslim:10 Aralık2026 09.15 Türkiye saati.** Güncel plan: kök PLAN.md. Eski docs/PLAN.md tarihsel bağlamdır.
+- 9Aralık16.00 aday model/kod dondurma;21.00 teslim paketi hazır. 10Aralık08.15 son kontrol;09.15 teslim.
+- Önce mevcut n/s modellerini8 temsilî klipte (bütçe daralırsa6) karşılaştır; tespit/sınıf/takip/sayım hatalarını ayır. Geniş manuel etiketlemeyi sürdürmeden hedefli insan kontrolü yap. Önceki etiketler korunur.
+- Beş sınıflı kabul eşikleri ve veri desteği koşulları düşürülmedi. Veri eksikse INCOMPLETE; çalışan demo genel bağımsız doğruluk kanıtı değildir.
+- Fine-tuning/GPU kurulumu teslim önkoşulu değil. Eğitim ancak eksiksiz etiket/veri/ortam ve son kontrol süresi birlikte varsa düşünülür.
+- Bu görev plan/belge güncellemesidir; gerçek model koşusu/eğitim başlatılmadı. Yazılım testleri tekrar çalıştırılmadı;429test/%91,48 önceki7Aralık kaydıdır.
+- Sıradaki uygulama: PLAN.md Görev1 envanteri ve iki klipte gerçek model/süre ölçümü.
+
+## Beş sınıflı sayım — 2026-12-07
+- Kullanıcı bisikleti de SAYMAYI açıkça onayladı. Güncel sınıflar car,bus,truck,motorcycle,bicycle. Canonical YOLO eğitim0/1/2/3/4; COCO eşlemesi2/5/7/3/1. AGENTS.md, CLAUDE.md, gereksinimler, README, etiketleme ve protokol güncellendi. Eski dört sınıflı tasarımlar tarihsel.
+- Ürün: bisiklet takip/sayım, yönler, sonuç JSON, CSV/özet CSV, TR/EN sınıf tablosu/grafik/HTML rapor. counted_classes yeni sonuçlarda kapsamı gösterir; eski sonuçlarda bisiklet verisi yoksa sıfır diye sunulmaz. Eski4 sınıflı özel modeller seçime alınmaz; kayıtları uygulama açılışını engellemez.
+- Değerlendirme: scope=five_class, metrics schema_version3, macro-F1 beş sınıftan hesaplanır. Eski four_class okunur fakat beş sınıflı PASS vermez. Desteği olan ama hiç bulunamayan sınıf F1=0/FAIL; GT desteği eksikse INCOMPLETE. AP ortalaması beş sınıfın tamamı ölçülmediyse null.
+- Pilot/etiketleme: aynı %LOCALAPPDATA%/visionflow/experiments/four-class-pilot-20261205/annotation_batch_v1 yolu ve dataset_id korundu. Klasör adı tarihsel; içerik beş sınıflı. Dört kaynak dosyasının before-five-class-20261207 yedeği var.32kare/229ön kutu korundu; kaynak görüntüler/XML değişmedi.
+- JS geçişi: dört sınıflı tarayıcı/JSON kutu-sınıf-kimlik/dışlama kayıtları korunur; eski tamamlanma önceki inceleme alanına alınır ve bisiklet kontrolü için yeniden onay gerekir. JSON yükleme paketin kaynak/grup/split/ölçü/hash bilgilerini doğrular; bozuk kutuları reddeder. Depolama kotası/yükleme hatası eski çalışmanın üzerine ilk paketi yazamaz.
+- Diskteki orijinal manifest taslaktır, READY=False. Kullanıcının tarayıcıdaki manuel etiket ilerlemesi bağımsız olarak okunmadı; diskte0onay görmek kullanıcı çalışmasının silindiği anlamına gelmez. Beş sınıfın insan onaylı desteği hâlâ UNVERIFIED; pilot train20/val10 benzersiz nesne HER sınıf için gerekir.
+- Doğrulama:429passed,1skipped,1deselected; kapsam%91,48;34,11sn. Ruff/3JS/diff temiz. Fresh review five_class_review bulguları RED→GREEN regresyonlarla düzeltildi; düzeltme sonrası ikinci bağımsız inceleme yapılmadı. Gerçek YOLO koşusu/eğitim yok. Sentetik bisiklet uçtan uca sayım+CSV+TR/EN rapor testi geçti.
+- Görsel: Edge headless ile gerçek paket sayfası ve sentetik beş sınıflı rapor incelendi. Mevcut kalabalık kutu etiketlerinin üst üste binmesi küçük kullanılabilirlik sorunu olarak sürüyor.
+- Sonraki: JSON yedeğini indir, aynı etiketleme sayfasını yenile; eski tamamlanan karelerde bisikletleri ekleyip yeniden onayla. Ürün sayımı için sunucuyu yeniden başlat ve videoyu yeniden analiz et. Veri/CUDA hazır olmadan fine-tuning yok; paket/ortam değişmedi.
+
+## Fine-tuning hazırlığı — 2026-12-05
+
+- Kullanıcı dört sınıf kuralını ve pilotun uygulanmasını onayladı. Kural: docs/data-labeling.md; plan: docs/superpowers/plans/2026-12-05-four-class-pilot-data.md. İlk üç hazırlık görevi tamamlandı; koşullu eğitim görevi etiket ve CUDA bekliyor.
+- Envanter: 60 resmi train dizisi, 83.791 JPEG; ham car 5.192, van 611, bus 106, others 43 dizi içi nesne. XML'de motorcycle yok. 40 resmi test dizisi pilot veri üretimine alınmadı.
+- eval/pilot_camera_groups.json: ilk/orta/son sahne incelemesine dayalı muhafazakâr kamera grupları. MVI_40871 karantinada; önceki kontrol dizileri eğitimden hariç. Bu geliştirme ayrımı insan/GPS ile bağımsız kamera doğrulaması veya nihai kabul testi değildir.
+- İlk paket: %LOCALAPPDATA%/visionflow/experiments/four-class-pilot-20261205/annotation_batch_v1. 32 aday kare: 22 train, 10 val; 229 ham kutu (car168, bus27, van26, others8). Bunlar onaylı dört sınıflı etiket veya sınıf dengesi kanıtı değildir.
+- Offline araç annotate.html: bütün görünür hedefleri inceleme, sınıf/kimlik düzeltme, eksik kutu ekleme, mor ignored-region kontrolü, dışlama, tarayıcı kaydı ve ayrı JSON indirme. Sarı geçiş çizgisi yok; eğitim karesi etiketleniyor. İlk kullanıcı adımı: Taha adıyla yalnız ilk kareyi incelemek.
+- eval/finetune_data.py: eksiksiz inceleme/kimlik/kutu/hash, kaynak-dizi-grup-split tutarlılığı, sınıf başına benzersiz destek (train20/val10), nesne başına en fazla3 kare ve en az2 eğitim grubu zorunlu. Çakışan Windows adları reddedilir. Atomik YOLO çıktısında kopyalanmış baytların hash'i denetlenir; rapor girdileri ezemez.
+- Gerçek paket: reviewed=0, destek bütün sınıflarda0, READY=False. Dışa aktarım denendi ve reddedildi; yolo_export_v1 oluşturulmadı. 29 karede etiketsiz kaynak bölgeleri var, bunlar ayrıca incelenmeli. Motosiklet örneği yeterliliği UNVERIFIED; gerekirse ek veri gerekir.
+- Doğrulama: 418 passed, 1 skipped, 1 deselected, kapsam %91,47, 36,03sn; Ruff, üç JS sözdizimi kontrolü ve git diff --check temiz. Yeni hazırlık testleri37 adet. Bağımsız incelemedeki 8 Important bulgu ve küçük kayıt/yarım çıktı sorunları yeniden üretildi, regresyonlarla düzeltildi. Edge headless gerçek görüntü/kutular/mor alanları gösterdi; insan etiket doğruluğu henüz ölçülmedi.
+- RTX4060 Laptop8188MiB mevcut; .venv torch2.15.0+cpu/cuda=False. Paket/ortam değişmedi, eğitim başlamadı. Etiketler hazır olduğunda resmi GPU paket uyumu doğrulanacak; sessiz CPU eğitimi veya otomatik model dağıtımı yok.
+- Küçük kullanım sınırı: kalabalık karede kutu etiket yazıları üst üste gelebilir; alttaki seçim/sınıf tablosu kullanılabilir. Kaynak veri ve ürünün mevcut model/oylama akışı bu görevde değişmedi.
+
+## Raporlama entegrasyonu — 2026-12-04
+
+- Tamamlandı: yerel/TR-EN HTML rapor indirme, dakikalık sınıf grafiği, takip kimliği ve geçiş sayısı ayrımı. Sayım/takip/model/sınıf oylaması değişmedi; harici repo kodu kopyalanmadı.
+- `GET /api/jobs/{id}/report?lang=tr|en`: tamamlanmış iş JSON+CSV dosyalarından, kaçış uygulanmış HTML ve inline SVG; tamamlanma dosyası sözleşmesi korunur. Eski sonuçlarda eksik takip sayısı “Veri mevcut değil”; eski rapor grafikleri CSV kare/FPS bilgisinden türetilir.
+- Doğrulama: **381 passed, 1 skipped, 1 deselected; coverage %91,47 (36,49 sn)**. Ruff temiz; iki JS sözdizimi kontrolü ve git diff --check temiz. 60 saniye sınırı, dil/işaretler ve silme yarışı için RED→GREEN regresyonlar var.
+- Bağımsız inceleme: engelleyici bulgu kalmadı. TR/EN masaüstü arayüz ve rapor, eski/yeni örnekler Edge headless ile incelendi; 420px kontrolde mevcut yatay taşma görüldü, bu görevde genel duyarlı düzen değişmedi.
+- Küçük ertelenenler: rapor bilgi tablosunun “Video/Sayı” başlıkları daha açık olabilir; elle bozulup yeniden imzalanmış bazı yapısal veri tipleri genel 500 hatasına düşebilir. Mevcut dosya bozma/silme durumları yerelleştirilmiş hatalarla test edildi.
+- Devam noktası: `docs/reports/2026-12-04-classification-checkpoint.json`. 12 otobüs+12 kamyon/68 karelik geliştirme grubunda yolo11s temsil kareleri 12/12 otobüs, 7/12 kamyon. Fine-tuning pilotunun veri/bölme planına dön; dört sınıf kabulü henüz doğrulanmadı.
 
 ## Özet
 `visionflow`: yerel YOLO11 + ByteTrack araç sayımı; yönlü çizgi, şüphe işaretleri,
@@ -18,13 +62,12 @@ Ek kontrol: MVI_20011/960 ve model sonucundan önce çizgisi dondurulan MVI_2003
 2026-11-11: MVI_39931/960'da aynı beyaz motosikletin 623/818 ve 611/821 çift geçişi, gerçek iz fixture'ıyla RED→GREEN düzeltildi. `CrossingIdentity` v2, kesilen iz yeniden belirdiğinde eski son konum uyumu, devam eden diğer izin kesintisizliği/hareketi ve zaman hizalı kutu uyumu istiyor. Bağımsız incelemenin bulduğu ayrışan araç yanlış bastırması negatif RED→GREEN testle kapatıldı. Son gerçek video: MVI_39931 22→21, XML eşleşmesi 17→17, yalnız 611 çıktı; MVI_40243 ilk düzeltmede 147→147 ve 147 eşleşme değişmedi. Bu, genel yanlış birleştirme oranını kanıtlamaz. Kurtarma MVI_40243'teki iki otomobili 0/2 kurtardı; eval dışında kullanılmıyor.
 
 ## Git
-- Son commit: `4c1a594` (görev başında okunan HEAD). Kullanıcı commit eder, ajanlar etmez.
-- Commit edilmemiş: önceki API/paths/validation ve doğrulama belgeleri korunuyor;
-  bu görev counter/crossing_identity, pipeline, suspicion, jobs, provenance,
-  ilgili testler ve docs durum/plan/rapor dosyalarını değiştirdi.
+- Son commit: `232aa67 feat: improve vehicle counting and evaluation tools` (2026-11-12 okunan HEAD). Kullanıcı commit eder, ajanlar etmez.
+- Commit edilmemiş: kullanıcıya ait `Hafta5_Proje_Raporu.docx` ve yeni `Hafta6_Proje_Raporu.docx`; bu görev kod değiştirmedi.
 - Roller: Claude = ana geliştirici, Codex = bağımsız değerlendirici (`AGENTS.md`). Son Codex değerlendirmesi: `docs/reports/REVIEW.md`; son görev raporu: `docs/reports/LATEST.md`.
 
 ## Tamamlanan
+- 2026-11-12: `Hafta6_Proje_Raporu.docx`, Hafta 5 şablonuyla hazırlandı; dış kaynaklar doğrulandı ve ölçüm iddiaları Git commit `232aa67` içindeki proje kayıtlarına [5] bağlandı. FastAPI [4] ve UA-DETRAC sınıf sınırı [5] metinde açıkça atıflandı. Kullanıcının beyanıyla ekip içi çalışma sürecindeki altı kriterin tamamı √ olarak işaretlendi; ekip üyelerinin katkıları bağımsız doğrulanmadı. ONLYOFFICE'te 5 sayfa ve işaretlerin görünümü kontrol edildi. Son test: 348 passed, 1 skipped, 1 deselected; kapsam %91,32; Ruff temiz. Dört sınıflı bağımsız kabul UNVERIFIED.
 - 2026-11-07: çift geçiş filtresi; sınırlı geçmiş, güncel ve simetrik hareket kanıtı,
   `result.json/duplicate_tracks` audit, ayarları içeren deney kimliği. Bağımsız
   incelemenin eski kanıt ve örnek tahliye sırası bulguları regresyon testleriyle

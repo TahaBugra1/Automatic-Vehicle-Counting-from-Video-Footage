@@ -29,10 +29,11 @@ from typing import Any
 from .export import AnnotatedWriter, write_csv, write_summary_csv
 from .geometry import Line
 from .job_storage import mark_deleting, resume_deletions, valid_completion, write_completion
-from .models import CrossingEvent, Direction
+from .models import CrossingEvent, Direction, VehicleClass
 from .paths import remove_empty_upload_folder, resolve_within
 from .pipeline import ProcessOptions, VideoResult, process_video
 from .provenance import build_metadata
+from .reporting import class_timeline
 from .summary import format_total
 from .tracking import FrameResult, TrackSource, probe_video
 
@@ -251,8 +252,11 @@ def build_result(
         "timings": timings if timings is not None else {},
         "totals": {d.value: s.total.get(d, 0) for d in Direction},
         "total_count": s.total_count,
+        "track_count": result.track_count,
+        "class_timeline": class_timeline(result.events, result.duration_s),
         "duplicate_tracks": {str(tid): kept for tid, kept in result.duplicate_tracks.items()},
-        "by_class": {cls.value: n for cls, n in s.by_class.items()},
+        "counted_classes": [cls.value for cls in VehicleClass],
+        "by_class": {cls.value: s.by_class.get(cls, 0) for cls in VehicleClass},
         "timeline": [{"minute": b.minute, "one": b.one, "two": b.two} for b in s.timeline],
         "too_many": s.too_many,
         "too_few": s.too_few,

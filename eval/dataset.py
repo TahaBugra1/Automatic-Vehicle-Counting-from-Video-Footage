@@ -11,7 +11,7 @@ from visionflow.geometry import Line
 from .ground_truth import load_ignored_regions, segment_hits_box
 
 SPLITS = {"train", "val", "test"}
-SCOPES = {"four_class", "ua_detrac_diagnostic"}
+SCOPES = {"four_class", "five_class", "ua_detrac_diagnostic"}
 
 
 @dataclass(frozen=True, slots=True)
@@ -143,7 +143,7 @@ def validate_manifest(manifest: DatasetManifest) -> list[str]:
             validate_normalized_line([
                 *spec.line.start, *spec.line.end,
             ])
-            if spec.scope == "four_class":
+            if spec.scope in {"four_class", "five_class"}:
                 pixel_line = spec.line.to_pixels(spec.width, spec.height)
                 if any(segment_hits_box(pixel_line, box) for box in _ignored_regions(spec)):
                     errors.append(f"{label}: line intersects ignored region")

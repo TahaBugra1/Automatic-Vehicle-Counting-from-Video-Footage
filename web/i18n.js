@@ -106,7 +106,17 @@ window.I18N = {
     "err.previewFailed": "Önizleme yüklenemedi.",
     "err.resultFailed": "Sonuç alınamadı: {name}",
     "err.pollFailed": "İlerleme bilgisi alınamadı.",
-    "err.jobsLoadFailed": "Önceki sonuçlar yüklenemedi."
+    "err.jobsLoadFailed": "Önceki sonuçlar yüklenemedi.",
+    "result.downloadReport": "HTML raporu indir",
+    "result.trackCount": "Gözlenen takip kimlikleri",
+    "result.crossingCount": "Çizgiden geçen araçlar",
+    "result.trackNote": "Takip kimlikleri benzersiz fiziksel araçlar değildir; aynı araç birden fazla kimlik alabilir.",
+    "result.tracksUnavailable": "Veri mevcut değil",
+    "result.classTimeline": "Dakikalık sınıf dağılımı",
+    "chart.classTitle": "Dakikaya göre araç sınıfları",
+    "chart.classDesc": "Her dakika otomobil, otobüs, kamyon, motosiklet ve bisiklet geçişlerini gösterir.",
+    "chart.classBar": "{minute}. dakika, {category}: {count}",
+    "class.bicycle": "Bisiklet"
   },
   "en": {
     "app.title": "Vehicle Counting",
@@ -214,6 +224,16 @@ window.I18N = {
     "err.previewFailed": "Could not load the preview.",
     "err.resultFailed": "Could not fetch the result: {name}",
     "err.pollFailed": "Could not get progress information.",
-    "err.jobsLoadFailed": "Could not load earlier results."
+    "err.jobsLoadFailed": "Could not load earlier results.",
+    "result.downloadReport": "Download HTML report",
+    "result.trackCount": "Observed track IDs",
+    "result.crossingCount": "Vehicles crossing the line",
+    "result.trackNote": "Track IDs are not unique physical vehicles: one vehicle may receive multiple IDs.",
+    "result.tracksUnavailable": "Not available",
+    "result.classTimeline": "Classes per minute",
+    "chart.classTitle": "Vehicle classes per minute",
+    "chart.classDesc": "Stacked bars show car, bus, truck, motorcycle and bicycle crossings for each minute.",
+    "chart.classBar": "Minute {minute}, {category}: {count}",
+    "class.bicycle": "Bicycle"
   }
 };

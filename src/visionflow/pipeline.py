@@ -31,6 +31,7 @@ class VideoResult:
     frame_processing_s: float = 0.0
     pipeline_elapsed_s: float = 0.0
     duplicate_tracks: dict[int, int] = field(default_factory=dict)
+    track_count: int | None = None
 
 
 def process_video(
@@ -48,6 +49,7 @@ def process_video(
     recorder: TrackRecorder | None = None
     events: list[CrossingEvent] = []
     processed = 0
+    observed_ids: set[int] = set()
     started = time.perf_counter()
 
     first_frame_at: float | None = None
@@ -66,6 +68,7 @@ def process_video(
             recorder = TrackRecorder(pixel_line)
         new_events: list[CrossingEvent] = []
         for det in frame.detections:
+            observed_ids.add(det.track_id)
             recorder.observe(det)
             event = counter.update(det)
             if event is not None:
@@ -101,6 +104,7 @@ def process_video(
         frame_processing_s=finished - (first_frame_at or finished),
         pipeline_elapsed_s=finished - started,
         duplicate_tracks=duplicate_tracks,
+        track_count=len(observed_ids),
     )
 
 

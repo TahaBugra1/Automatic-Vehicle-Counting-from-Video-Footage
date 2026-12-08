@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-04",
+  "resume_task": "truck classification: prepare a controlled fine-tuning pilot after deciding training/validation data and retaining all four classes",
+  "current_application": "whole-track majority class selection; no class-selection experiments deployed",
+  "balanced_control": {
+    "path": "C:\\Users\\tahab\\AppData\\Local\\Temp\\visionflow-week8-pilot\\balanced_bus_truck\\control_set_v1",
+    "objects": 24,
+    "bus": 12,
+    "truck": 12,
+    "frames": 68,
+    "sequence_count": 23,
+    "labels": "assistant visual review; no independent human validation"
+  },
+  "latest_evaluation": {
+    "path": "C:\\Users\\tahab\\AppData\\Local\\Temp\\visionflow-week8-pilot\\balanced_bus_truck\\evaluation_v1\\summary.json",
+    "representative_n": {
+      "bus_correct": 11,
+      "truck_correct": 5,
+      "per_class_total": 12
+    },
+    "representative_s": {
+      "bus_correct": 12,
+      "truck_correct": 7,
+      "per_class_total": 12
+    },
+    "frame_n": {
+      "correct": 43,
+      "wrong": 17,
+      "unmatched": 8
+    },
+    "frame_s": {
+      "correct": 55,
+      "wrong": 6,
+      "unmatched": 7
+    },
+    "caution": "development sample, not final accuracy",
+    "saved_summary": {
+      "purpose": "development detector comparison; reference labels from assistant visual review, no independent human acceptance",
+      "not_a_counting_test": true,
+      "models": {
+        "yolo11n.pt": {
+          "summary": {
+            "model": "yolo11n.pt",
+            "objects": 24,
+            "frames": 68,
+            "frame_correct": 43,
+            "frame_wrong": 17,
+            "frame_missed": 8,
+            "balanced_object_score": 0.6319444444444444,
+            "by_class": {
+              "bus": {
+                "objects": 12,
+                "mean_object_correct_fraction": 0.8611111111111112,
+                "fully_correct_objects": 9,
+                "sample_confusion": {
+                  "truck": 4,
+                  "bus": 29
+                },
+                "samples": 33
+              },
+              "truck": {
+                "objects": 12,
+                "mean_object_correct_fraction": 0.40277777777777773,
+                "fully_correct_objects": 0,
+                "sample_confusion": {
+                  "bus": 10,
+                  "truck": 14,
+                  "car": 3,
+                  "missed": 8
+                },
+                "samples": 35
+              }
+            },
+            "elapsed_s": 10.923931599827483
+          },
+          "representative_frames": {
+            "bus": {
+              "total": 12,
+              "correct": 11,
+              "confusion": {
+                "truck": 1,
+                "bus": 11
+              }
+            },
+            "truck": {
+              "total": 12,
+              "correct": 5,
+              "confusion": {
+                "bus": 5,
+                "truck": 5,
+                "car": 1,
+                "missed": 1
+              }
+            }
+          }
+        },
+        "yolo11s.pt": {
+          "summary": {
+            "model": "yolo11s.pt",
+            "objects": 24,
+            "frames": 68,
+            "frame_correct": 55,
+            "frame_wrong": 6,
+            "frame_missed": 7,
+            "balanced_object_score": 0.8194444444444444,
+            "by_class": {
+              "bus": {
+                "objects": 12,
+                "mean_object_correct_fraction": 1.0,
+                "fully_correct_objects": 12,
+                "sample_confusion": {
+                  "bus": 33
+                },
+                "samples": 33
+              },
+              "truck": {
+                "objects": 12,
+                "mean_object_correct_fraction": 0.6388888888888888,
+                "fully_correct_objects": 4,
+                "sample_confusion": {
+                  "truck": 22,
+                  "missed": 7,
+                  "bus": 2,
+                  "car": 4
+                },
+                "samples": 35
+              }
+            },
+            "elapsed_s": 10.168897499796003
+          },
+          "representative_frames": {
+            "bus": {
+              "total": 12,
+              "correct": 12,
+              "confusion": {
+                "bus": 12
+              }
+            },
+            "truck": {
+              "total": 12,
+              "correct": 7,
+              "confusion": {
+                "truck": 7,
+                "bus": 2,
+                "missed": 1,
+                "car": 2
+              }
+            }
+          }
+        }
+      },
+      "limitations": [
+        "68 correlated frames belong to 24 XML object instances; not 68 independent vehicles.",
+        "Nearby sequences can share camera or vehicle identity.",
+        "Visible representative frames were selected; adjacent samples include edge clipping.",
+        "No inference-time source, tracking or class aggregation changes made."
+      ],
+      "s_unmatched_edge_clipped": 5,
+      "interpretation": "s improves this control set, especially buses; truck misclassification persists even in selected visible samples; no general accuracy or mandatory fine-tuning claim."
+    }
+  },
+  "rejected_experiments": {
+    "crossing_window": "C:\\Users\\tahab\\AppData\\Local\\Temp\\visionflow-week8-pilot\\class_window_experiment",
+    "box_quality": "C:\\Users\\tahab\\AppData\\Local\\Temp\\visionflow-week8-pilot\\class_quality_experiment",
+    "reason": "bus correction can cause tow-truck regression; cannot deploy safely based on these examples"
+  },
+  "open_issues": [
+    "truck detection/classification",
+    "van/minibus four-class mapping",
+    "motorcycle independent validation",
+    "occlusion/late detection",
+    "independent camera-group evaluation"
+  ],
+  "external_repo_review": "C:/Users/tahab/AppData/Local/Temp/visionflow-external-repo-review/review.json",
+  "pending_design": "C:\\Users\\tahab\\AppData\\Local\\Temp\\visionflow-week8-pilot\\reporting_integration_design\\tasarim.txt",
+  "implementation_started": false,
+  "reporting_integration": {
+    "status": "complete",
+    "test_passed": 381,
+    "coverage_percent": 91.47,
+    "class_voting_changed": false
+  }
+}

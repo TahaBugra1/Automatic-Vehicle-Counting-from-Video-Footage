@@ -118,3 +118,24 @@ def test_js_t_keys_exist_in_both_languages():
     for lang in ("tr", "en"):
         assert keys <= set(data[lang]), keys - set(data[lang])
     assert "result.retry" in keys
+
+def test_web_report_link_and_track_metrics():
+    js = (WEB / "app.js").read_text(encoding="utf-8")
+    data = load_i18n()
+    assert '"/report?lang="' in js
+    assert "result.track_count" in js
+    assert 't("result.tracksUnavailable")' in js
+    assert 't("result.trackNote")' in js
+    for lang in ("tr", "en"):
+        assert data[lang]["result.downloadReport"]
+        assert data[lang]["result.trackCount"]
+        assert data[lang]["result.classTimeline"]
+
+
+def test_web_class_chart_handles_missing_bins():
+    js = (WEB / "app.js").read_text(encoding="utf-8")
+    assert "function buildClassChart(" in js
+    assert "Array.isArray(timeline)" in js
+    assert "result.class_timeline" in js
+    assert 't("chart.classDesc")' in js
+    assert "innerHTML" not in js

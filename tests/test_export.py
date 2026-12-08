@@ -130,6 +130,7 @@ def test_summary_csv_has_all_metrics(tmp_path):
         "bus": "0",
         "truck": "1",
         "motorcycle": "0",
+        "bicycle": "0",
     }
 
 

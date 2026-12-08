@@ -1,0 +1,1229 @@
+{
+  "date": "2026-12-05",
+  "train_sequences": 60,
+  "train_images": 83791,
+  "raw_objects_by_sequence_id": {
+    "car": 5192,
+    "van": 611,
+    "others": 43,
+    "bus": 106
+  },
+  "raw_boxes": {
+    "car": 503853,
+    "van": 57051,
+    "others": 3726,
+    "bus": 33651
+  },
+  "test_sequences_reserved": 40,
+  "sequences": [
+    {
+      "sequence": "MVI_20011",
+      "xml_frame_count": 664,
+      "image_count": 664,
+      "raw_object_counts": {
+        "car": 49,
+        "van": 2,
+        "others": 1,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "car": 7053,
+        "van": 296,
+        "others": 211,
+        "bus": 95
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_20012",
+      "xml_frame_count": 936,
+      "image_count": 936,
+      "raw_object_counts": {
+        "car": 35,
+        "van": 4,
+        "bus": 2
+      },
+      "raw_box_counts": {
+        "car": 6481,
+        "van": 790,
+        "bus": 1337
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_20032",
+      "xml_frame_count": 437,
+      "image_count": 437,
+      "raw_object_counts": {
+        "car": 9
+      },
+      "raw_box_counts": {
+        "car": 1657
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_20033",
+      "xml_frame_count": 784,
+      "image_count": 784,
+      "raw_object_counts": {
+        "car": 21,
+        "van": 3,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "car": 4188,
+        "van": 759,
+        "bus": 327
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_20034",
+      "xml_frame_count": 800,
+      "image_count": 800,
+      "raw_object_counts": {
+        "car": 42,
+        "bus": 3,
+        "van": 2
+      },
+      "raw_box_counts": {
+        "car": 8073,
+        "bus": 1373,
+        "van": 488
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_20035",
+      "xml_frame_count": 800,
+      "image_count": 800,
+      "raw_object_counts": {
+        "car": 58,
+        "van": 7
+      },
+      "raw_box_counts": {
+        "car": 10396,
+        "van": 1459
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_20051",
+      "xml_frame_count": 906,
+      "image_count": 906,
+      "raw_object_counts": {
+        "van": 2,
+        "car": 48,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "van": 290,
+        "car": 7738,
+        "bus": 906
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_20052",
+      "xml_frame_count": 694,
+      "image_count": 694,
+      "raw_object_counts": {
+        "car": 38,
+        "bus": 1,
+        "van": 4
+      },
+      "raw_box_counts": {
+        "car": 6982,
+        "bus": 694,
+        "van": 683
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_20061",
+      "xml_frame_count": 800,
+      "image_count": 800,
+      "raw_object_counts": {
+        "car": 38,
+        "van": 7,
+        "bus": 3
+      },
+      "raw_box_counts": {
+        "car": 7348,
+        "van": 1035,
+        "bus": 873
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_20062",
+      "xml_frame_count": 800,
+      "image_count": 800,
+      "raw_object_counts": {
+        "car": 21,
+        "van": 4,
+        "others": 1,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "car": 3049,
+        "van": 725,
+        "others": 187,
+        "bus": 501
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_20063",
+      "xml_frame_count": 800,
+      "image_count": 800,
+      "raw_object_counts": {
+        "car": 25,
+        "bus": 1,
+        "van": 2,
+        "others": 1
+      },
+      "raw_box_counts": {
+        "car": 4789,
+        "bus": 771,
+        "van": 712,
+        "others": 120
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_20064",
+      "xml_frame_count": 800,
+      "image_count": 800,
+      "raw_object_counts": {
+        "car": 47,
+        "van": 2,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "car": 13478,
+        "van": 465,
+        "bus": 241
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_20065",
+      "xml_frame_count": 1200,
+      "image_count": 1200,
+      "raw_object_counts": {
+        "car": 68,
+        "bus": 3,
+        "van": 6
+      },
+      "raw_box_counts": {
+        "car": 14205,
+        "bus": 1252,
+        "van": 1699
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_39761",
+      "xml_frame_count": 1323,
+      "image_count": 1660,
+      "raw_object_counts": {
+        "car": 32,
+        "bus": 2
+      },
+      "raw_box_counts": {
+        "car": 3316,
+        "bus": 402
+      },
+      "camera_group": "city_397_399_val",
+      "group_reviewed": true,
+      "proposed_split": "val"
+    },
+    {
+      "sequence": "MVI_39771",
+      "xml_frame_count": 570,
+      "image_count": 570,
+      "raw_object_counts": {
+        "car": 25,
+        "bus": 1,
+        "van": 1
+      },
+      "raw_box_counts": {
+        "car": 2933,
+        "bus": 511,
+        "van": 161
+      },
+      "camera_group": "city_397_399_val",
+      "group_reviewed": true,
+      "proposed_split": "val"
+    },
+    {
+      "sequence": "MVI_39781",
+      "xml_frame_count": 1861,
+      "image_count": 1865,
+      "raw_object_counts": {
+        "car": 43,
+        "van": 1,
+        "bus": 5,
+        "others": 1
+      },
+      "raw_box_counts": {
+        "car": 4707,
+        "van": 91,
+        "bus": 2628,
+        "others": 221
+      },
+      "camera_group": "city_397_399_val",
+      "group_reviewed": true,
+      "proposed_split": "val"
+    },
+    {
+      "sequence": "MVI_39801",
+      "xml_frame_count": 885,
+      "image_count": 885,
+      "raw_object_counts": {
+        "car": 42,
+        "others": 1
+      },
+      "raw_box_counts": {
+        "car": 4828,
+        "others": 25
+      },
+      "camera_group": "city_397_399_val",
+      "group_reviewed": true,
+      "proposed_split": "val"
+    },
+    {
+      "sequence": "MVI_39811",
+      "xml_frame_count": 500,
+      "image_count": 1070,
+      "raw_object_counts": {
+        "car": 9
+      },
+      "raw_box_counts": {
+        "car": 599
+      },
+      "camera_group": "city_397_399_val",
+      "group_reviewed": true,
+      "proposed_split": "val"
+    },
+    {
+      "sequence": "MVI_39821",
+      "xml_frame_count": 880,
+      "image_count": 880,
+      "raw_object_counts": {
+        "car": 28,
+        "van": 5,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "car": 3405,
+        "van": 609,
+        "bus": 181
+      },
+      "camera_group": "city_397_399_val",
+      "group_reviewed": true,
+      "proposed_split": "val"
+    },
+    {
+      "sequence": "MVI_39851",
+      "xml_frame_count": 1286,
+      "image_count": 1420,
+      "raw_object_counts": {
+        "car": 33,
+        "bus": 2,
+        "van": 2
+      },
+      "raw_box_counts": {
+        "car": 4007,
+        "bus": 777,
+        "van": 342
+      },
+      "camera_group": "city_397_399_val",
+      "group_reviewed": true,
+      "proposed_split": "val"
+    },
+    {
+      "sequence": "MVI_39861",
+      "xml_frame_count": 745,
+      "image_count": 745,
+      "raw_object_counts": {
+        "car": 13,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "car": 2298,
+        "bus": 96
+      },
+      "camera_group": "city_397_399_val",
+      "group_reviewed": true,
+      "proposed_split": "val"
+    },
+    {
+      "sequence": "MVI_39931",
+      "xml_frame_count": 1082,
+      "image_count": 1270,
+      "raw_object_counts": {
+        "car": 26,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "car": 3495,
+        "bus": 436
+      },
+      "camera_group": "city_397_399_val",
+      "group_reviewed": true,
+      "proposed_split": "val"
+    },
+    {
+      "sequence": "MVI_40131",
+      "xml_frame_count": 1645,
+      "image_count": 1645,
+      "raw_object_counts": {
+        "car": 59,
+        "van": 5,
+        "bus": 3
+      },
+      "raw_box_counts": {
+        "car": 12117,
+        "van": 969,
+        "bus": 2238
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40141",
+      "xml_frame_count": 1600,
+      "image_count": 1600,
+      "raw_object_counts": {
+        "car": 26,
+        "van": 7
+      },
+      "raw_box_counts": {
+        "car": 4916,
+        "van": 1306
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40152",
+      "xml_frame_count": 1746,
+      "image_count": 1750,
+      "raw_object_counts": {
+        "car": 41,
+        "van": 6,
+        "others": 1,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "car": 4599,
+        "van": 631,
+        "others": 126,
+        "bus": 256
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40161",
+      "xml_frame_count": 1490,
+      "image_count": 1490,
+      "raw_object_counts": {
+        "bus": 3,
+        "car": 52,
+        "van": 10
+      },
+      "raw_box_counts": {
+        "bus": 847,
+        "car": 4803,
+        "van": 975
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40162",
+      "xml_frame_count": 1726,
+      "image_count": 1765,
+      "raw_object_counts": {
+        "car": 83,
+        "bus": 2,
+        "van": 4
+      },
+      "raw_box_counts": {
+        "car": 9380,
+        "bus": 1427,
+        "van": 454
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40171",
+      "xml_frame_count": 1150,
+      "image_count": 1150,
+      "raw_object_counts": {
+        "car": 39,
+        "bus": 3,
+        "van": 2
+      },
+      "raw_box_counts": {
+        "car": 7084,
+        "bus": 1697,
+        "van": 147
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40172",
+      "xml_frame_count": 2635,
+      "image_count": 2635,
+      "raw_object_counts": {
+        "bus": 5,
+        "van": 14,
+        "car": 82,
+        "others": 1
+      },
+      "raw_box_counts": {
+        "bus": 626,
+        "van": 644,
+        "car": 16671,
+        "others": 201
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40181",
+      "xml_frame_count": 1700,
+      "image_count": 1700,
+      "raw_object_counts": {
+        "car": 71,
+        "bus": 6,
+        "van": 8,
+        "others": 1
+      },
+      "raw_box_counts": {
+        "car": 4261,
+        "bus": 2350,
+        "van": 417,
+        "others": 96
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40191",
+      "xml_frame_count": 2495,
+      "image_count": 2495,
+      "raw_object_counts": {
+        "car": 298,
+        "van": 41,
+        "others": 1
+      },
+      "raw_box_counts": {
+        "car": 33647,
+        "van": 4633,
+        "others": 121
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40192",
+      "xml_frame_count": 2195,
+      "image_count": 2195,
+      "raw_object_counts": {
+        "car": 264,
+        "van": 44,
+        "others": 2,
+        "bus": 3
+      },
+      "raw_box_counts": {
+        "car": 23573,
+        "van": 4097,
+        "others": 167,
+        "bus": 346
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40201",
+      "xml_frame_count": 925,
+      "image_count": 925,
+      "raw_object_counts": {
+        "car": 118,
+        "van": 9
+      },
+      "raw_box_counts": {
+        "car": 10141,
+        "van": 784
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40204",
+      "xml_frame_count": 1225,
+      "image_count": 1225,
+      "raw_object_counts": {
+        "car": 156,
+        "van": 21,
+        "bus": 2
+      },
+      "raw_box_counts": {
+        "car": 19387,
+        "van": 2774,
+        "bus": 267
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40211",
+      "xml_frame_count": 1923,
+      "image_count": 1950,
+      "raw_object_counts": {
+        "car": 183,
+        "van": 29,
+        "others": 1,
+        "bus": 2
+      },
+      "raw_box_counts": {
+        "car": 5792,
+        "van": 977,
+        "others": 31,
+        "bus": 92
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40212",
+      "xml_frame_count": 1690,
+      "image_count": 1690,
+      "raw_object_counts": {
+        "car": 190,
+        "van": 20,
+        "bus": 3,
+        "others": 1
+      },
+      "raw_box_counts": {
+        "car": 6800,
+        "van": 870,
+        "bus": 188,
+        "others": 21
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40213",
+      "xml_frame_count": 1782,
+      "image_count": 1790,
+      "raw_object_counts": {
+        "car": 194,
+        "van": 31,
+        "others": 3,
+        "bus": 3
+      },
+      "raw_box_counts": {
+        "car": 6301,
+        "van": 1124,
+        "others": 144,
+        "bus": 133
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40241",
+      "xml_frame_count": 2320,
+      "image_count": 2320,
+      "raw_object_counts": {
+        "car": 294,
+        "van": 40,
+        "others": 3,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "car": 18502,
+        "van": 2596,
+        "others": 178,
+        "bus": 71
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40243",
+      "xml_frame_count": 1265,
+      "image_count": 1265,
+      "raw_object_counts": {
+        "car": 149,
+        "van": 21,
+        "bus": 2,
+        "others": 1
+      },
+      "raw_box_counts": {
+        "car": 9047,
+        "van": 1259,
+        "bus": 171,
+        "others": 71
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40244",
+      "xml_frame_count": 1345,
+      "image_count": 1345,
+      "raw_object_counts": {
+        "car": 146,
+        "van": 14,
+        "bus": 2
+      },
+      "raw_box_counts": {
+        "car": 7885,
+        "van": 804,
+        "bus": 122
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40732",
+      "xml_frame_count": 2120,
+      "image_count": 2120,
+      "raw_object_counts": {
+        "bus": 6,
+        "car": 63,
+        "others": 2,
+        "van": 1
+      },
+      "raw_box_counts": {
+        "bus": 730,
+        "car": 10154,
+        "others": 352,
+        "van": 276
+      },
+      "camera_group": "civic_407_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40751",
+      "xml_frame_count": 1145,
+      "image_count": 1145,
+      "raw_object_counts": {
+        "van": 1,
+        "car": 36,
+        "bus": 3,
+        "others": 1
+      },
+      "raw_box_counts": {
+        "van": 41,
+        "car": 5418,
+        "bus": 1836,
+        "others": 91
+      },
+      "camera_group": "civic_407_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40752",
+      "xml_frame_count": 2025,
+      "image_count": 2025,
+      "raw_object_counts": {
+        "car": 169,
+        "bus": 4,
+        "van": 18,
+        "others": 2
+      },
+      "raw_box_counts": {
+        "car": 14529,
+        "bus": 479,
+        "van": 1647,
+        "others": 197
+      },
+      "camera_group": "overpass_40752_val",
+      "group_reviewed": true,
+      "proposed_split": "val"
+    },
+    {
+      "sequence": "MVI_40871",
+      "xml_frame_count": 1720,
+      "image_count": 1720,
+      "raw_object_counts": {
+        "car": 32,
+        "van": 4,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "car": 29634,
+        "van": 5271,
+        "bus": 1720
+      },
+      "camera_group": "unverified_quarantine",
+      "group_reviewed": false,
+      "proposed_split": null
+    },
+    {
+      "sequence": "MVI_40962",
+      "xml_frame_count": 1875,
+      "image_count": 1875,
+      "raw_object_counts": {
+        "car": 84,
+        "bus": 1,
+        "van": 5
+      },
+      "raw_box_counts": {
+        "car": 7009,
+        "bus": 96,
+        "van": 475
+      },
+      "camera_group": "evening_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40963",
+      "xml_frame_count": 1820,
+      "image_count": 1820,
+      "raw_object_counts": {
+        "car": 126,
+        "van": 12,
+        "bus": 6
+      },
+      "raw_box_counts": {
+        "car": 9906,
+        "van": 1007,
+        "bus": 726
+      },
+      "camera_group": "evening_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40981",
+      "xml_frame_count": 1995,
+      "image_count": 1995,
+      "raw_object_counts": {
+        "car": 109,
+        "van": 11,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "car": 9248,
+        "van": 990,
+        "bus": 111
+      },
+      "camera_group": "evening_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40991",
+      "xml_frame_count": 1667,
+      "image_count": 1820,
+      "raw_object_counts": {
+        "car": 28
+      },
+      "raw_box_counts": {
+        "car": 4482
+      },
+      "camera_group": "bridge_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_40992",
+      "xml_frame_count": 2122,
+      "image_count": 2160,
+      "raw_object_counts": {
+        "car": 44,
+        "van": 1
+      },
+      "raw_box_counts": {
+        "car": 4926,
+        "van": 136
+      },
+      "camera_group": "bridge_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_41063",
+      "xml_frame_count": 1505,
+      "image_count": 1505,
+      "raw_object_counts": {
+        "car": 145,
+        "van": 19,
+        "bus": 1,
+        "others": 2
+      },
+      "raw_box_counts": {
+        "car": 8447,
+        "van": 1338,
+        "bus": 76,
+        "others": 187
+      },
+      "camera_group": "bridge_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_41073",
+      "xml_frame_count": 1825,
+      "image_count": 1825,
+      "raw_object_counts": {
+        "car": 157,
+        "van": 16,
+        "others": 2
+      },
+      "raw_box_counts": {
+        "car": 9143,
+        "van": 1041,
+        "others": 111
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_63521",
+      "xml_frame_count": 2055,
+      "image_count": 2055,
+      "raw_object_counts": {
+        "car": 78,
+        "bus": 4,
+        "van": 7,
+        "others": 1
+      },
+      "raw_box_counts": {
+        "car": 11806,
+        "bus": 2099,
+        "van": 962,
+        "others": 221
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_63525",
+      "xml_frame_count": 985,
+      "image_count": 985,
+      "raw_object_counts": {
+        "car": 27,
+        "bus": 2,
+        "van": 3
+      },
+      "raw_box_counts": {
+        "car": 2097,
+        "bus": 1161,
+        "van": 212
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_63544",
+      "xml_frame_count": 956,
+      "image_count": 1160,
+      "raw_object_counts": {
+        "van": 3,
+        "car": 13,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "van": 318,
+        "car": 1524,
+        "bus": 121
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_63552",
+      "xml_frame_count": 1150,
+      "image_count": 1150,
+      "raw_object_counts": {
+        "car": 123,
+        "van": 27,
+        "others": 2
+      },
+      "raw_box_counts": {
+        "car": 5482,
+        "van": 1540,
+        "others": 91
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_63553",
+      "xml_frame_count": 1405,
+      "image_count": 1405,
+      "raw_object_counts": {
+        "van": 23,
+        "car": 163,
+        "others": 2,
+        "bus": 2
+      },
+      "raw_box_counts": {
+        "van": 1338,
+        "car": 9208,
+        "others": 62,
+        "bus": 167
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_63554",
+      "xml_frame_count": 1445,
+      "image_count": 1445,
+      "raw_object_counts": {
+        "car": 160,
+        "van": 27,
+        "others": 1
+      },
+      "raw_box_counts": {
+        "car": 8359,
+        "van": 1457,
+        "others": 31
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_63561",
+      "xml_frame_count": 1285,
+      "image_count": 1285,
+      "raw_object_counts": {
+        "car": 168,
+        "others": 3,
+        "van": 17
+      },
+      "raw_box_counts": {
+        "car": 8578,
+        "others": 218,
+        "van": 1007
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_63562",
+      "xml_frame_count": 1185,
+      "image_count": 1185,
+      "raw_object_counts": {
+        "car": 118,
+        "van": 17,
+        "others": 2,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "car": 5650,
+        "van": 877,
+        "others": 87,
+        "bus": 66
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    },
+    {
+      "sequence": "MVI_63563",
+      "xml_frame_count": 1390,
+      "image_count": 1390,
+      "raw_object_counts": {
+        "van": 19,
+        "car": 154,
+        "others": 3,
+        "bus": 1
+      },
+      "raw_box_counts": {
+        "van": 1053,
+        "car": 8322,
+        "others": 158,
+        "bus": 31
+      },
+      "camera_group": "urban_corridor_train",
+      "group_reviewed": true,
+      "proposed_split": "train"
+    }
+  ],
+  "manual_event_sources": [
+    {
+      "name": "MVI_39931_Taha_etiketler.json",
+      "keys": [
+        "schema",
+        "sequence",
+        "clip_start_frame",
+        "clip_end_frame",
+        "fps",
+        "line",
+        "reviewer",
+        "events"
+      ],
+      "events": 3,
+      "event_fields": [
+        "frame",
+        "time_s",
+        "class",
+        "direction",
+        "bbox"
+      ],
+      "scope": "crossing-event annotations; not exhaustive frame labels"
+    },
+    {
+      "name": "MVI_40243_Taha_etiketler (1).json",
+      "keys": [
+        "schema",
+        "sequence",
+        "clip_start_frame",
+        "clip_end_frame",
+        "fps",
+        "line",
+        "reviewer",
+        "events"
+      ],
+      "events": 165,
+      "event_fields": [
+        "frame",
+        "time_s",
+        "class",
+        "direction",
+        "bbox"
+      ],
+      "scope": "crossing-event annotations; not exhaustive frame labels"
+    }
+  ],
+  "readiness": "NOT_READY_FOR_FOUR_CLASS_TRAINING",
+  "issues": [
+    "Four-class mapping for van/others requires visual reference, not automatic conversion.",
+    "No motorcycle raw class in local UA XML; source frames may contain unlabelled motorcycles.",
+    "Existing manual crossing boxes are not complete frame-level detection labels.",
+    "Previous evaluated controls are development material, not fresh acceptance tests.",
+    "Camera grouping is conservative assistant scene review, not independent human/GPS verification."
+  ],
+  "artifacts_modified": "Development-only eval helpers, tests and docs; raw dataset and product inference untouched.",
+  "environment": {
+    "gpu": "RTX 4060 Laptop",
+    "memory_mib": 8188,
+    "driver": "610.91",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false
+  },
+  "class_policy_approved": "2026-12-05",
+  "class_policy_file": "docs/data-labeling.md",
+  "camera_contact_sheets": [
+    "C:\\Users\\tahab\\AppData\\Local\\Temp\\visionflow-finetune-prep-20261205\\camera-contact-1.jpg",
+    "C:\\Users\\tahab\\AppData\\Local\\Temp\\visionflow-finetune-prep-20261205\\camera-contact-2.jpg",
+    "C:\\Users\\tahab\\AppData\\Local\\Temp\\visionflow-finetune-prep-20261205\\camera-contact-3.jpg"
+  ],
+  "pilot_preparation": {
+    "plan": "docs/superpowers/plans/2026-12-05-four-class-pilot-data.md",
+    "annotation_directory": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\four-class-pilot-20261205\\annotation_batch_v1",
+    "frames": 32,
+    "frames_by_split": {
+      "train": 22,
+      "val": 10
+    },
+    "raw_boxes": {
+      "bus": 27,
+      "car": 168,
+      "van": 26,
+      "others": 8
+    },
+    "confirmed_support": {
+      "train": {
+        "car": 0,
+        "bus": 0,
+        "truck": 0,
+        "motorcycle": 0
+      },
+      "val": {
+        "car": 0,
+        "bus": 0,
+        "truck": 0,
+        "motorcycle": 0
+      }
+    },
+    "ready": false,
+    "reviewed_frames": 0,
+    "ignored_region_frames": 29,
+    "export_attempt": "blocked as expected; no training export created",
+    "training_started": false,
+    "tests": {
+      "passed": 418,
+      "skipped": 1,
+      "deselected": 1,
+      "coverage_percent": 91.47
+    },
+    "grouping_basis": "Assistant visual first/middle/last scene inspection; development split, not final independent test",
+    "next": "Taha reviews first full frame in annotate.html; no counting line. Four-class support required before training."
+  },
+  "gpu_setup_references": [
+    "https://pytorch.org/get-started/locally/",
+    "https://docs.ultralytics.com/modes/train/"
+  ]
+}

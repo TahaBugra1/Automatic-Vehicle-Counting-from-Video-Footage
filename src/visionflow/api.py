@@ -27,9 +27,11 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from . import paths
 from .geometry import Line
+from .job_storage import valid_completion
 from .jobs import CSV_FILE, SUMMARY_FILE, VIDEO_FILE, JobRunner, JobStatus, safe_stem
 from .model_registry import default_registry, resolve_model
 from .pipeline import ProcessOptions
+from .reporting import read_crossing_rows, render_html_report
 from .tracking import DEFAULT_IMGSZ, VideoReadError, probe_video
 from .validation import ValidationError, ValidationStore
 
@@ -749,6 +751,35 @@ def create_app(
     @app.get("/api/jobs/{job_id}/summary")
     def job_summary(job_id: str) -> FileResponse:
         return download(job_id, SUMMARY_FILE, "text/csv", "_summary.csv")
+
+    @app.get("/api/jobs/{job_id}/report")
+    def job_report(job_id: str, request: Request) -> Response:
+        folder = finished_job(job_id)
+        if not (folder / CSV_FILE).is_file() or not (folder / "result.json").is_file():
+            raise ApiError(410, "result_missing")
+        if not valid_completion(folder, job_id):
+            finished_job(job_id)  # A concurrent deletion is not corrupt output.
+            raise ApiError(500, "result_corrupt")
+        try:
+            data = job_runner.result(job_id)
+        except KeyError:
+            raise ApiError(404, "job_not_found") from None
+        except OSError:
+            raise ApiError(410, "result_missing") from None
+        except ValueError:
+            raise ApiError(500, "result_corrupt") from None
+        try:
+            rows = read_crossing_rows(folder / CSV_FILE)
+            html = render_html_report(data, rows, _language(request))
+        except (KeyError, ValueError, TypeError, OverflowError):
+            raise ApiError(500, "result_corrupt") from None
+        except OSError:
+            raise ApiError(410, "result_missing") from None
+        name = safe_stem(data["video_name"]) + "_report.html"
+        return Response(html, media_type="text/html", headers={
+            "Content-Disposition": f'attachment; filename="{name}"',
+            "Cache-Control": "no-store",
+        })
 
     @app.delete("/api/jobs/{job_id}", status_code=204)
     def delete_job(job_id: str) -> Response:

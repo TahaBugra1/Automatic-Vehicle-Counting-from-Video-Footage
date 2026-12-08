@@ -199,7 +199,7 @@ def test_track_is_called_with_low_detector_conf_and_per_run_tracker(tmp_path, fa
     kw = model.kwargs
     assert kw["conf"] == pytest.approx(0.1)
     assert kw["stream"] is True and kw["persist"] is True
-    assert kw["classes"] == [2, 3, 5, 7]
+    assert kw["classes"] == [1, 2, 3, 5, 7]
     assert kw["agnostic_nms"] is True  # one box per object, not one per class
     assert kw["source"] == str(video)
     assert model.tracker_yaml["track_high_thresh"] == 0.4

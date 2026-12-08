@@ -22,7 +22,7 @@ from .paths import resolve_within
 
 _ID = re.compile(r"[0-9a-f]{32}\Z")
 _ROLES = {"primary", "reviewer"}
-_CLASSES = {"car", "bus", "truck", "motorcycle"}
+_CLASSES = {"car", "bus", "truck", "motorcycle", "bicycle"}
 _STATUSES = {"valid", "ambiguous", "ignored"}
 
 

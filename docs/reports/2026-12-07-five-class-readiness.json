@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-07",
+  "classes": [
+    "car",
+    "bus",
+    "truck",
+    "motorcycle",
+    "bicycle"
+  ],
+  "annotation_directory": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\four-class-pilot-20261205\\annotation_batch_v1",
+  "original_manifest_ready": false,
+  "human_browser_annotations": "not read; preserved by tested migration",
+  "review_support": {
+    "train": {
+      "car": 0,
+      "bus": 0,
+      "truck": 0,
+      "motorcycle": 0,
+      "bicycle": 0
+    },
+    "val": {
+      "car": 0,
+      "bus": 0,
+      "truck": 0,
+      "motorcycle": 0,
+      "bicycle": 0
+    }
+  },
+  "training_started": false,
+  "real_model_accuracy": "UNVERIFIED",
+  "legacy_evidence": "four_class cannot PASS five_class acceptance",
+  "verification": {
+    "passed": 429,
+    "skipped": 1,
+    "deselected": 1,
+    "coverage_percent": 91.48
+  }
+}

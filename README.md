@@ -1,7 +1,9 @@
+> Güncel kapsam (2026-12-07): otomobil, otobüs, kamyon, motosiklet ve bisiklet sayılır. Önceki sonuçlar bisikleti ölçmez; yeni sayım için video yeniden analiz edilir.
+
 # Automatic-Vehicle-Counting-from-Video-Footage
 Bilgisayar Mühendisliği Tasarım Dersi Projesi
 
-Video kayıtlarındaki araçları YOLO11 (tespit) ve ByteTrack (takip) ile otomatik sayan, yerel çalışan bir web uygulaması (Python paketi: `visionflow`). Her video için kullanıcı bir sayım çizgisi çizer; çizgiyi geçen araçlar yöne ve araç sınıfına (otomobil, otobüs, kamyon, motosiklet) göre sayılır. Çıktı: çizgili sonuç videosu, CSV ve şüpheli geçişlerin listesi.
+Video kayıtlarındaki araçları YOLO11 (tespit) ve ByteTrack (takip) ile otomatik sayan, yerel çalışan bir web uygulaması (Python paketi: `visionflow`). Her video için kullanıcı bir sayım çizgisi çizer; çizgiyi geçen araçlar yöne ve araç sınıfına (otomobil, otobüs, kamyon, motosiklet, bisiklet) göre sayılır. Çıktı: çizgili sonuç videosu, CSV ve şüpheli geçişlerin listesi.
 
 ## Gereksinimler
 
@@ -84,7 +86,7 @@ Arayüz Türkçe ve İngilizcedir (sağ üstteki dil seçici).
 
   Bu eşiklerin hepsi de **yer tutucudur** (`src/visionflow/suspicion.py` içindeki `FlagConfig`) ve ayarlanmamıştır. "Şüpheli" bir geçiş sayılmış olabilir; işaret yalnızca gözle kontrol içindir.
 - **CSV** (`crossings.csv`, UTF-8 **BOM'lu**, virgülle ayrılmış) sütunları: `tür`, `video`, `kare`, `zaman_s`, `takip_kimliği`, `sınıf`, `yön`, `işaretler`, `güven`. `tür` değeri sayılan geçişler için `geçiş`, olası kaçırılan araçlar için `olası_kaçırılan`'dır (bu satırlarda kare, sınıf ve güven boştur; `yön` aracın yaklaştığı yöndür; `zaman_s` takibin son görüldüğü andır). Önce geçişler zamana göre, sonra kaçırılanlar sıralanır. `=`, `+`, `-`, `@` ile başlayan video adları e-tablo formülü sayılmasın diye başına `'` konur.
-- **Özet CSV** (`summary.csv`, indirirken `<video>_summary.csv`; UTF-8 BOM'lu, `metrik,deger` satırları; FR-12): `video`, `Yön 1`, `Yön 2`, `toplam`, `fazla`, `eksik`, `guvenilirlik`, `sure_s`, `fps_isleme`, `model` ve sınıf başına sayılar (`car`, `bus`, `truck`, `motorcycle`).
+- **Özet CSV** (`summary.csv`, indirirken `<video>_summary.csv`; UTF-8 BOM'lu, `metrik,deger` satırları; FR-12): `video`, `Yön 1`, `Yön 2`, `toplam`, `fazla`, `eksik`, `guvenilirlik`, `sure_s`, `fps_isleme`, `model` ve sınıf başına sayılar (`car`, `bus`, `truck`, `motorcycle`, `bicycle`).
 - **Excel:** BOM sayesinde Türkçe karakterler doğru görünür. Türkçe bölge ayarlı Excel liste ayırıcısı olarak `;` beklediği için dosyaya çift tıklayınca tüm satır tek sütunda görünebilir; bu durumda **Veri > Metinden/CSV'den** ile içe aktarıp ayırıcı olarak virgülü seçin (veya Windows bölge ayarlarında liste ayırıcısını değiştirin).
 
 ## Gizlilik ve veri klasörü
@@ -93,7 +95,7 @@ Arayüz Türkçe ve İngilizcedir (sağ üstteki dil seçici).
 
 Hazır YOLO11 ağırlıklarını veri kökündeki `models/` klasörüne `yolo11n.pt`, `yolo11s.pt` veya `yolo11m.pt` adıyla elle koyun. Depoda önceden bulunan `yolo11n.pt` geçiş kolaylığı için hâlâ kullanılabilir. Ağırlığı olmayan modeller arayüzde seçilemez ve çıkarım sırasında hiçbir ağırlık indirilmez.
 
-Özel dört sınıflı model için aynı klasöre `registry.json` hazırlayın. Her kayıt `id`, klasör içi göreli `weights` yolu, dosyanın küçük harfli SHA-256 `sha256` değeri, gerçek YOLO sınıf kimliklerinden `car`/`bus`/`truck`/`motorcycle` değerlerine `class_map` ve modelin gerçek sınıf adlarını içeren `names` alanlarını taşır. Örnek: `{"models":[{"id":"traffic-v1","weights":"traffic-v1.pt","sha256":"<64 karakterlik hex>","class_map":{"0":"car","1":"bus","2":"truck","3":"motorcycle"},"names":{"0":"car","1":"bus","2":"truck","3":"motorcycle"}}]}`. Dört hedef sınıfın tamamı açıkça eşlenmelidir. API yalnızca kayıt kimliğini kabul eder; dosya yolunu ve SHA değerini arayüze açmaz.
+Özel beş sınıflı model için aynı klasöre `registry.json` hazırlayın. Her kayıt `id`, klasör içi göreli `weights` yolu, dosyanın küçük harfli SHA-256 `sha256` değeri, gerçek YOLO sınıf kimliklerinden `car`/`bus`/`truck`/`motorcycle`/`bicycle` değerlerine `class_map` ve modelin gerçek sınıf adlarını içeren `names` alanlarını taşır. Örnek: `{"models":[{"id":"traffic-v1","weights":"traffic-v1.pt","sha256":"<64 karakterlik hex>","class_map":{"0":"car","1":"bus","2":"truck","3":"motorcycle","4":"bicycle"},"names":{"0":"car","1":"bus","2":"truck","3":"motorcycle","4":"bicycle"}}]}`. Beş hedef sınıfın tamamı açıkça eşlenmelidir. API yalnızca kayıt kimliğini kabul eder; dosya yolunu ve SHA değerini arayüze açmaz.
 
 Video işleme yerel makinede yapılır; uygulama videoları veya sonuçları hiçbir sunucuya yüklemez. Ağ erişimi şunlardır:
 
@@ -117,13 +119,13 @@ Temizlik: kaynak video işlemden sonra (başarı veya hata) silinir; "Listeden �
 
 ## Dört sınıflı değerlendirme
 
-İnsan tarafından gözden geçirilmiş `car`, `bus`, `truck`, `motorcycle` referansı ve kaynak karmalarını taşıyan manifest ile çalıştırın. Protokol dosyasında `max_time_s`, `min_mean_iou`, `frozen` alanları gerekir. Video/etiket kaynak klasöründen ayrı bir çıktı klasörü seçin:
+İnsan tarafından gözden geçirilmiş `car`, `bus`, `truck`, `motorcycle`, `bicycle` referansı ve kaynak karmalarını taşıyan manifest ile çalıştırın. Protokol dosyasında `max_time_s`, `min_mean_iou`, `frozen` alanları gerekir. Video/etiket kaynak klasöründen ayrı bir çıktı klasörü seçin:
 
 ```powershell
 .venv\Scripts\python -m eval.evaluate --manifest C:\veri\manifest.json --protocol C:\veri\protocol.json --out-dir C:\deney\visionflow --models yolo11n.pt --split val --repeats 3
 ```
 
-Her tekrar ayrı süreçte çalışır ve kaynak/video/model/ayar karmalarını, geçiş kutu kanıtını, sınıf metriklerini, süreleri ve tepe RAM/VRAM bilgisini kaydeder. Test split yalnızca dondurulmuş protokolün SHA-256 karması manifestte eşleşiyorsa çalışır. Ölçüm ve etiketleme kuralları [değerlendirme protokolünde](docs/evaluation-protocol.md) bulunur. Gerçek dört sınıflı kabul sonucu henüz üretilmedi.
+Her tekrar ayrı süreçte çalışır ve kaynak/video/model/ayar karmalarını, geçiş kutu kanıtını, sınıf metriklerini, süreleri ve tepe RAM/VRAM bilgisini kaydeder. Test split yalnızca dondurulmuş protokolün SHA-256 karması manifestte eşleşiyorsa çalışır. Ölçüm ve etiketleme kuralları [değerlendirme protokolünde](docs/evaluation-protocol.md) bulunur. Gerçek beş sınıflı kabul sonucu henüz üretilmedi.
 
 ## Değerlendirme betiği (UA-DETRAC)
 
@@ -184,3 +186,13 @@ API uçları: `GET /api/health`, `GET /api/system` (`{"cuda", "default_model"}`)
 - **GPU varsayılan olarak kullanılmaz:** varsayılan kurulum CPU-only torch getirir; GPU için CUDA torch'u elle kurmanız gerekir (bkz. "GPU kullanımı"). GPU yoksa arayüz `yolo11n`'i önerir. CUDA kurulumu bu depoda doğrulanmadı.
 - **Windows dosya kilitleri:** Veri klasörü varsayılan olarak senkronize edilmeyen `%LOCALAPPDATA%` altındadır. `VISIONFLOW_DATA_DIR` ile senkronize bir klasör (OneDrive vb.) seçerseniz dosya kilitleri çıktı videosunun yazılmasını veya silinmesini engelleyebilir (kod birkaç kez yeniden dener; silme başarısız olursa iş listede kalır ve sonra yeniden silinebilir).
 - **ASCII olmayan yollar:** Yüklenen dosya adları ASCII'ye indirgenir. Değerlendirme betiği kareleri `imdecode` ile okur. Uygulamanın kendi video okuması (`cv2.VideoCapture`) için ASCII olmayan veri klasörleri (ör. Windows kullanıcı adında ASCII olmayan harf varsa `%LOCALAPPDATA%` yolu) uçtan uca DOĞRULANMADI (bir inceleyici Windows'ta ASCII olmayan bir klasörde VideoCapture yazma/açma/probe işlemini yalnızca bir kez örnek olarak denedi). Sorun olursa `VISIONFLOW_DATA_DIR` ile ASCII bir yol seçin.
+
+## HTML rapor ve sonuç göstergeleri
+
+Tamamlanan bir analizin kartındaki **HTML raporu indir** düğmesi, seçili arayüz dilinde (TR/EN) internet gerektirmeyen, yazdırılabilir bir rapor üretir. Video/model bilgisi, çizgi koordinatları, yön ve sınıf toplamları, dakika grafikleri, şüpheli olaylar ve geçiş tablosu birlikte sunulur. API: `GET /api/jobs/{id}/report?lang=tr` veya `?lang=en`.
+
+**Gözlenen takip kimlikleri**, bütün video boyunca görülen farklı takip ID sayısıdır; tek bir fiziksel araç takip kesilince birden fazla ID alabilir. **Çizgiden geçen araçlar** mevcut kesin geçiş sayacıdır. Bu iki değer birbirinin yerine kullanılmamalıdır.
+
+Yeni analizler ayrıca dakikalık sınıf dağılımını kaydeder. Eski sonuçlar açılır ve HTML raporu mevcut CSV üzerinden oluşturulur; kaydedilmemiş takip sayısı sıfır yerine **Veri mevcut değil** olarak görünür. Eski kartların sınıf grafiği bulunmayabilir.
+
+Rapor ve yeni ekran alanları sayım, takip, model veya sınıf seçme kararını değiştirmez. Şüpheli kaçırma kayıtları kesin geçiş toplamına eklenmez. Özellikleri görmek için çalışan sunucuyu yeniden başlatıp tarayıcıyı yenileyin; takip sayısını edinmek için yeni analiz çalıştırın.

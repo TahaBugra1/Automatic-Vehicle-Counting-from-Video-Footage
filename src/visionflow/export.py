@@ -117,6 +117,7 @@ _CLASS_COLORS = {
     VehicleClass.bus: (0, 165, 255),
     VehicleClass.truck: (255, 120, 255),
     VehicleClass.motorcycle: (255, 200, 0),
+    VehicleClass.bicycle: (0, 220, 220),
 }
 
 

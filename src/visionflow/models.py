@@ -7,6 +7,7 @@ class VehicleClass(StrEnum):
     bus = "bus"
     truck = "truck"
     motorcycle = "motorcycle"
+    bicycle = "bicycle"
 
 
 class Direction(StrEnum):
