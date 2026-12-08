@@ -1,11 +1,11 @@
-Hedeflediğimiz **otobüs örneğini düzelttim**. Görüntü kenarındaki kısmi kutuların yanlış oylarını, yeterli başka gözlem varsa oylamadan çıkaran bir koruma ekledim.
+Hedeflediğimiz **çift sayım örneğini düzelttim**. Aynı aracın kaybolup geri dönen iki kimliğini, ortak hareket kanıtıyla tek geçiş olarak sayıyor.
 
-- Gerçek YOLO ile yeniden çalıştırınca otobüsün son etiketi **otobüs** kaldı; toplam sayım değişmedi.
-- Önceki **199 olayın** sınıfları ve sorunlu çekicinin **kamyon** etiketi korundu.
-- **451 test geçti; kapsam %91,49.** Bağımsız incelemede bulunan koordinat hatası da regresyon testiyle düzeltildi.
+- Gerçek YOLO koşusunda ilgili klibin sonucu **29’dan 28’e** indi.
+- Diğer **15 koşudaki geçişler** ve üç eski videodaki **199 geçiş** korundu.
+- **474 test geçti; kapsam %91,51.** Bağımsız incelemede bulunan iki yanlış birleştirme riski de ek testlerle düzeltildi.
 
-**Sırada aynı aracın iki takip kimliğiyle sayılması sorununu incelemek var.** Diğer sınıflandırma hataları henüz açık.
+**Sırada kalan sınıflandırma hatalarını ve ayrı videolardaki sonuçları doğrulamak var.** Beş sınıflı genel başarı henüz kanıtlanmış değil.
 
-[Değişiklik ve kanıt raporu](C:/Users/tahab/OneDrive/Masaüstü/Projects/Automatic-Vehicle-Counting-from-Video-Footage/docs/reports/2026-12-08-class-voting.md)
+[Kanıt raporu](C:/Users/tahab/OneDrive/Masaüstü/Projects/Automatic-Vehicle-Counting-from-Video-Footage/docs/reports/2026-12-08-returning-alias.md)
 
-Önerilen commit: `fix: guard class voting against image-border detections`
+Önerilen commit: `fix: conservatively deduplicate returning track aliases`

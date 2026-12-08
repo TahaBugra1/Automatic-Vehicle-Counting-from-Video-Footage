@@ -49,7 +49,7 @@ def test_duplicate_configuration_is_part_of_run_identity(tmp_path, monkeypatch):
     args = (video, Line((0, .5), (1, .5)), ProcessOptions('local'), model)
     original = build_metadata(*args)
     config = original.counter_config['duplicate_crossings']
-    assert config['algorithm'] == 'overlapping_tracks_v2'
+    assert config['algorithm'] == 'overlapping_tracks_v3'
     assert config['min_common_frames'] == 5
     monkeypatch.setattr(provenance, 'DuplicateConfig',
                         lambda: replace(DuplicateConfig(), min_common_frames=8))

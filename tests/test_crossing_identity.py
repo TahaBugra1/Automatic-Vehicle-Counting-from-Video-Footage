@@ -261,3 +261,105 @@ def test_divergent_last_observation_before_gap_is_not_suppressed(reverse):
 
     assert [(event.track_id, event.frame) for event in events] == [(1, 10), (2, 13)]
     assert counter.duplicate_tracks == {}
+
+HANDOFF_TRACE = json.loads(
+    (Path(__file__).parent / "fixtures/mvi20011_returning_alias.json").read_text(encoding="utf-8")
+)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_recorded_returning_alias_does_not_count_the_continuing_twin_again(reverse):
+    trace = HANDOFF_TRACE
+    counter = LineCounter(Line((.05, .65), (.95, .65)).to_pixels(960, 540))
+    rows = sorted(trace["rows"], key=lambda row: (row[0], -row[1] if reverse else row[1]))
+    events = []
+    for frame, tid, cls, confidence, *bbox in rows:
+        event = counter.update(Detection(frame, frame / 25, tid, VehicleClass(cls),
+                                         confidence, tuple(bbox)))
+        if event is not None:
+            events.append((event.track_id, event.frame))
+    assert events == [(28, 45)]
+    assert counter.duplicate_tracks == {64: 28}
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("change", [None, "missing_anchor", "one_return",
+                                    "broken_bridge", "divergent_return", "divergent_now"])
+def test_returning_alias_requires_anchors_bridge_and_current_agreement(reverse, change):
+    rows = []
+    for frame in range(18):
+        pair = []
+        if frame <= 3 or frame in (14, 15):
+            if not (change == "one_return" and frame == 15):
+                pair.append(detection(frame, 1, y=61+3*frame))
+        if frame >= (4 if change == "missing_anchor" else 3):
+            if not (change == "broken_bridge" and 8 <= frame <= 12):
+                x = 130 if ((change == "divergent_return" and frame in (14, 15))
+                            or (change == "divergent_now" and frame >= 16)) else 100
+                pair.append(detection(frame, 2, x=x, y=55+3*frame))
+        rows.extend(reversed(pair) if reverse else pair)
+    counter, events = count(rows)
+    if change is None:
+        assert [(event.track_id, event.frame) for event in events] == [(1, 14)]
+        assert counter.duplicate_tracks == {2: 1}
+    else:
+        assert {event.track_id for event in events} == {1, 2}
+        assert counter.duplicate_tracks == {}
+
+
+def test_returning_alias_respects_stricter_configured_evidence_span():
+    from visionflow.crossing_identity import CrossingIdentity, DuplicateConfig
+    from visionflow.models import CrossingEvent, Direction
+
+    identity = CrossingIdentity(DuplicateConfig(min_common_span_s=1.0))
+    accepted = []
+    for frame, tid, cls, confidence, *bbox in sorted(HANDOFF_TRACE["rows"],
+                                                    key=lambda row: (row[0], row[1])):
+        det = Detection(frame, frame / 25, tid, VehicleClass(cls), confidence, tuple(bbox))
+        identity.observe(det)
+        if (frame, tid) in ((45, 28), (48, 64)):
+            accepted.append(identity.accept(CrossingEvent(frame, frame / 25, tid, det.cls,
+                                                         Direction.ONE, confidence)))
+    assert accepted == [True, True]
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("history_s", [1.2, .54])
+def test_returning_alias_does_not_forget_separated_track_origin(reverse, history_s):
+    from visionflow.crossing_identity import CrossingIdentity, DuplicateConfig
+
+    counter = LineCounter(LINE)
+    counter._identity = CrossingIdentity(DuplicateConfig(history_s=history_s))
+    rows = []
+    for frame in range(18):
+        pair = []
+        if frame <= 3 or frame in (14, 15):
+            pair.append(detection(frame, 1, y=61+3*frame))
+        x = 100+20*(3-frame) if frame < 3 else 100
+        pair.append(detection(frame, 2, x=x, y=55+3*frame))
+        rows.extend(reversed(pair) if reverse else pair)
+    events = [event for d in rows if (event := counter.update(d)) is not None]
+    assert [(e.track_id, e.frame) for e in events] == [(1, 14), (2, 16)]
+    assert counter.duplicate_tracks == {}
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("where", ["after_returns", "between_returns"])
+def test_unmatched_divergent_return_observation_cannot_be_hidden(reverse, where):
+    rows = []
+    for frame in range(20):
+        pair = []
+        visible_a = frame <= 3 or (14 <= frame <= (17 if where == "between_returns" else 16))
+        if visible_a:
+            diverges = frame == (15 if where == "between_returns" else 16)
+            pair.append(detection(frame, 1, x=160 if diverges else 100,
+                                  y=min(103, 61+3*frame)))
+        missing_b = frame == (15 if where == "between_returns" else 16)
+        if frame >= 3 and not missing_b:
+            y = (99+2*(frame-16) if where == "between_returns" and frame >= 16
+                 else 55+3*frame)
+            pair.append(detection(frame, 2, y=y))
+        rows.extend(reversed(pair) if reverse else pair)
+    counter, events = count(rows)
+    assert {e.track_id for e in events} == {1, 2}
+    assert counter.duplicate_tracks == {}

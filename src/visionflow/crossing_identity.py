@@ -6,7 +6,7 @@ from math import hypot
 
 from .models import CrossingEvent, Detection
 
-ALGORITHM = "overlapping_tracks_v2"
+ALGORITHM = "overlapping_tracks_v3"
 
 
 @dataclass(frozen=True, slots=True)
@@ -35,6 +35,7 @@ class CrossingIdentity:
     def __init__(self, config: DuplicateConfig = DuplicateConfig()):
         self.config = config
         self._history: dict[int, deque[Detection]] = {}
+        self._first_frame: dict[int, int] = {}
         self._recent: list[tuple[CrossingEvent, Detection]] = []
         self._duplicates: dict[int, int] = {}
         self._clock = float("-inf")
@@ -52,11 +53,13 @@ class CrossingIdentity:
                     history.popleft()
                 if not history:
                     del self._history[tid]
+                    self._first_frame.pop(tid, None)
             self._recent = [(e, d) for e, d in self._recent
                             if det.time_s - e.time_s <= self.config.crossing_window_s]
         # One extra slot holds the in-progress frame without evicting evidence
         # that another track processed earlier in this frame could still see.
         history = self._history.setdefault(det.track_id, deque(maxlen=self.config.max_samples + 1))
+        self._first_frame.setdefault(det.track_id, det.frame)
         # Repeated observations of a frame are one sample, never extra evidence.
         if history and history[-1].frame == det.frame:
             history[-1] = det
@@ -72,7 +75,8 @@ class CrossingIdentity:
                 continue
             if ((self._spatial_match(crossing, current)
                  and self._same_motion(crossing, current))
-                    or self._rejoined_alias(crossing, current)):
+                    or self._rejoined_alias(crossing, current)
+                    or self._returning_alias(crossing, current)):
                 self._duplicates[event.track_id] = previous.track_id
                 return False
         self._recent.append((event, current))
@@ -112,6 +116,72 @@ class CrossingIdentity:
         if travel <= self.config.max_y_fraction * min(width, height):
             return False
         return self._same_motion(crossing, current, allow_stale=True)
+
+
+    def _returning_alias(self, crossing: Detection, current: Detection) -> bool:
+        """Recognize an earlier-counted alias returning beside a continuing twin.
+
+        This requires a shared anchor before its gap, two matching return frames,
+        a densely observed bridge on the other track and agreement at the current
+        crossing. It does not relax the ordinary simultaneous-history rule.
+        """
+        if crossing.frame >= current.frame:
+            return False
+        cfg = self.config
+        interrupted = [d for d in self._history.get(crossing.track_id, ())
+                       if d.frame < current.frame][-cfg.max_samples:]
+        continued = {d.frame: d for d in self._history.get(current.track_id, ())
+                     if d.frame < current.frame}
+        for before, returned in reversed(list(zip(interrupted, interrupted[1:]))):
+            gap = returned.time_s - before.time_s
+            if not (cfg.max_evidence_age_s < gap <= cfg.crossing_window_s + 1e-9):
+                continue
+            if not (returned.frame <= crossing.frame
+                    and crossing.time_s - returned.time_s <= cfg.max_evidence_age_s + 1e-9):
+                continue
+            # A newly appearing twin at the shared anchor is a possible handoff.
+            # Do not forget an earlier, distinct origin when old boxes expire.
+            if self._first_frame.get(current.track_id) != before.frame:
+                continue
+            anchor = continued.get(before.frame)
+            returning = [d for d in interrupted if d.frame >= returned.frame]
+            # Every observed return must agree; intersection alone can hide a
+            # divergent observation during a frame missing on the other track.
+            if any(d.frame not in continued for d in returning):
+                continue
+            returns = [(d, continued[d.frame]) for d in returning]
+            if anchor is None or len(returns) < 2 or returns[0][0].frame != returned.frame:
+                continue
+            last_a, last_b = returns[-1]
+            if (returns[-1][0].frame - returns[-2][0].frame != 1
+                    or last_a.time_s - before.time_s + 1e-9 < cfg.min_common_span_s
+                    or current.time_s - last_a.time_s > cfg.max_evidence_age_s + 1e-9):
+                continue
+            if not self._spatial_match(before, anchor):
+                continue
+            if not all(self._spatial_match(a, b) for a, b in returns):
+                continue
+            bridge = [d for d in continued.values() if d.frame >= before.frame]
+            if len(bridge) < cfg.min_common_frames:
+                continue
+            if any(not 0 < b.time_s - a.time_s <= cfg.max_evidence_age_s + 1e-9
+                   for a, b in zip(bridge, bridge[1:])):
+                continue
+            if (current.time_s - bridge[-1].time_s > cfg.max_evidence_age_s + 1e-9
+                    or not self._spatial_match(last_a, current)
+                    or not self._matches_prediction(bridge, current)):
+                continue
+            ax, ay = (last_a.bottom_center[i] - before.bottom_center[i] for i in (0, 1))
+            bx, by = (last_b.bottom_center[i] - anchor.bottom_center[i] for i in (0, 1))
+            scale = min(last_a.bbox[2] - last_a.bbox[0],
+                        last_a.bbox[3] - last_a.bbox[1],
+                        last_b.bbox[2] - last_b.bbox[0],
+                        last_b.bbox[3] - last_b.bbox[1])
+            if (ax * bx + ay * by > 0
+                    and hypot(bx, by) > cfg.max_y_fraction * scale
+                    and hypot(ax - bx, ay - by) <= cfg.max_motion_fraction * scale):
+                return True
+        return False
 
     def _same_motion(self, crossing: Detection, current: Detection, *,
                      allow_stale: bool = False) -> bool:

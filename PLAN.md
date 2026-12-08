@@ -1,3 +1,5 @@
+> Çift sayım düzeltmesi tamamlandı: hedef small klip29→28; diğer15koşu ve199eski geçiş korundu. [Kanıt raporu](docs/reports/2026-12-08-returning-alias.md). Bağımsız son kontrol ve kalan sınıf hataları açık.
+
 > 8 Aralık uygulama kaydı: 8 klip × 2 model / 11.716 kare tamamlandı. Kanıt: [ilk ölçüm raporu](docs/reports/2026-12-08-deadline-baseline.md). Nihai holdout, insan onaylı hata ayrımı ve beş sınıflı kabul bekliyor. İlk hazırlık/çıkarım çakıştığı için kontrollü tek uçtan uca süre ölçümü ayrıca açık kaldı. Oylamanın ilk düzeltmesi ve regresyonu tamamlandı: [kanıt](docs/reports/2026-12-08-class-voting.md). Çift kimlik/sayım ve diğer sınıf hataları açık.
 
 # VisionFlow — 10 Aralık 2026 Teslim Planı
@@ -122,9 +124,9 @@ Bütün saatler Türkiye saatidir. Kullanıcının yaklaşık 1,5 günlük büt�
 
 **Dosyalar:** Hata kanıtına göre yalnız ilgili modül: tracking.py, counter.py/geometry.py, crossing_identity.py veya suspicion.py/pipeline.py. Etiketlenmeyen eğitim verisiyle müdahale yok.
 
-- [ ] Hata listesinde en etkili 1–2 sorunu seç. Önce hatayı tekrar eden regresyon testi, sonra en küçük düzeltme, ardından hedef test.
-- [ ] Model ağırlığını değiştirmeden çözülebilen eşik/çözünürlük/takip sorunlarını önce dene; aynı anda birden fazla etkiyi değiştirme.
-- [ ] Mevcut otobüs/kamyon ve motosiklet çift sayım örneklerini yeniden karşılaştır; birini düzeltip diğerini bozan değişikliği teslim adayına alma.
+- [x] Hata listesinde en etkili 1–2 sorunu seç. Önce hatayı tekrar eden regresyon testi, sonra en küçük düzeltme, ardından hedef test.
+- [x] Model ağırlığını değiştirmeden çözülebilen eşik/çözünürlük/takip sorunlarını önce dene; aynı anda birden fazla etkiyi değiştirme.
+- [x] Mevcut otobüs/kamyon ve motosiklet çift sayım örneklerini yeniden karşılaştır; birini düzeltip diğerini bozan değişikliği teslim adayına alma.
 - [ ] Yeni aday için aynı geliştirme kliplerinde kaçırma/fazla sayım/sınıf hatası ve süreyi karşılaştır; genel toplamın eşit olmasını yeterli görme.
 - [ ] 9 Aralık 16.00'da aday model/ayar kararı ver. Sonrasında yeni büyük özellik ve veri toplama başlatma.
 - [ ] Fine-tuning yalnız beş sınıfın eksiksiz tam-kare etiketleri, train20/val10 benzersiz destek, sahne ayrımı, çalışan ortam ve son doğrulamayı yapacak zaman birlikte mevcutsa gündeme gelir. Bugünkü bilinen durumda bu şartlar sağlanmış değil; teslim için varsayılan yol **fine-tuning yapmadan mevcut modeli doğrulamaktır**.

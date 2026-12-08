@@ -4,6 +4,14 @@ Güncelleme: 2026-12-08. Bir sonraki ajan için kısa, olgusal durum. Kurallar: 
 
 
 
+## Kesintiden dönen izde çift sayım — 2026-12-08
+- Hedef MVI20011 small28/f45 ve64/f48 tek fiziksel nesne görsel kontrolü; alt tür bağımsız insan onaysız. v3kimlik kuralı ikinci64geçişini bastırır,28'i korur. Eski5ortak kare/eşikler gevşetilmedi; yeni yol doğum-ortak konum, her dönüş gözlemi eşleşmesi, yoğun ara iz ve güncel hareket/süre uyumu ister. Etkin iz ilkkaresi budamadan etkilenmez;iz yaşlanınca metadata temizlenir.
+-19kayıt karşılaştırması:16koşu447→446,yalnız64/f48silindi;3eski video199→199. Korunan kimlik/kare/yönler aynı. Pipeline özet/alias/işaretleri tutarlı; önceki geceotobüsübus düzeltmesi korunur. Bu geliştirme kanıtı,bağımsız5sınıf doğruluğu değil.
+- Son gerçekYOLO11s:664kare/28geçiş;28/f45var,64geçişi yok. Kanıt %LOCALAPPDATA%/visionflow/experiments/deadline-20261208/duplicate-acda3db9/live-20011-small-final. Rapor docs/reports/2026-12-08-returning-alias.md/.json.
+-23yeni test;son474passed/1skipped/1deselected,42.77sn,kapsam%91.5147;Ruff/3JS/diff temiz. Tek bağımsız incelemede2Important yanlış birleştirme bulgusu8negatif RED→GREEN testiyle düzeltildi;son suite/replay/realYOLO geçti,ikinci inceleme yok.
+- Ürün kimlik/sayım davranışı değişti;model varsayılanı/ağırlık/oylama/eğitim değişmedi. Sunucu yeniden başlatılmadı;eski işler yeniden hesaplanmadı.
+- Sonraki: kalan sınıf hataları ve ayrı video/referans doğrulaması;iki nihai holdout ve beşsınıflı kabul/teslim kontrolü açık. Eskiotobüs344wrongtruck hâlâ açık. Fine-tuning için veri/ortam şartları sağlanmış değil.
+
 ## Sınıf oylaması düzeltmesi — 2026-12-08
 - Ürün değişti: TrackRecorder.track_classes(frame_size=...) görüntü sınırına2px yakın kutuları dışlar; en az5iç gözlem ve salt çoğunluk varsa iç oy, yoksa tüm-iz fallback. Boyutlar ilk FrameResult'tan gelir; alan/güven/zaman filtresi yok. Model varsayılanı/ağırlığı/sayaç/takip/eğitim değişmedi.
 - Hedef MVI40962 nano track13/kare99 artıkbus; ham bus→soncar hatası düzeldi.16koşu/447modelolayı replay'inde yalnız bu sınıf değişti;kimlik/kare/yön/sayılar korundu. Eski199karar değişmedi;çekici366truck kaldı. Bu kayıtlar geliştirme kanıtı,bağımsız doğruluk ölçümü değil.
