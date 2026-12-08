@@ -4,6 +4,15 @@ Güncelleme: 2026-12-08. Bir sonraki ajan için kısa, olgusal durum. Kurallar: 
 
 
 
+## Sınıf oylaması düzeltmesi — 2026-12-08
+- Ürün değişti: TrackRecorder.track_classes(frame_size=...) görüntü sınırına2px yakın kutuları dışlar; en az5iç gözlem ve salt çoğunluk varsa iç oy, yoksa tüm-iz fallback. Boyutlar ilk FrameResult'tan gelir; alan/güven/zaman filtresi yok. Model varsayılanı/ağırlığı/sayaç/takip/eğitim değişmedi.
+- Hedef MVI40962 nano track13/kare99 artıkbus; ham bus→soncar hatası düzeldi.16koşu/447modelolayı replay'inde yalnız bu sınıf değişti;kimlik/kare/yön/sayılar korundu. Eski199karar değişmedi;çekici366truck kaldı. Bu kayıtlar geliştirme kanıtı,bağımsız doğruluk ölçümü değil.
+- Son gerçek YOLO kontrolü:30sn hedefgeceklibi,750kare/28geçiş,track13kare99bus→bus. Önceki16koşu yeniden çıkarım yapılmadan kayıttan oynatıldı. Eskiotobüs344truckhatası hâlâ açık.
+- Kanıt docs/reports/2026-12-08-class-voting.md ve.json; %LOCALAPPDATA%/visionflow/experiments/deadline-20261208/class-vote-4f85c049.2hashli gerçek izfixture'ı korundu;13yeni regresyon.451passed/1skipped/1deselected,38.08sn,kapsam%91.48695;Ruff/3JS/diff temiz.
+- Tek bağımsız incelemede1Important koordinatbulgusu RED→GREEN düzeltildi;son tamtestgeçti,ikinciinceleme yok. Kural eşikleri geliştirme kararıdır,kalibre güven/kabul eşiği değil. Sınıfbelirsizliğiişaretleri korunur.
+- Sunucu yeniden başlatılmadı;mevcutişler yeniden hesaplanmadı. Yeni kodla analiz gerekir.
+- Sonraki: MVI20011 small28/64çoklu kutu/iki kimlik sayımı incelemesi. Diğer sınıfhataları,holdout ve bağımsız beşsınıf kabul/ürün teslim kontrolü açık.
+
 ## Teslim planı ve ilk gerçek ölçüm — 2026-12-08
 - Kesin teslim 10 Aralık 2026 09.15 TR. Kök PLAN.md geçerli; aday dondurma 9 Aralık16.00, paket21.00.
 - Başlangıç karşılaştırması tamam: 8 geliştirme klibi/5 sahne grubu,16 gerçek n/s koşusu,5.858 kaynak/11.716 model karesi.640,0.25; mevcut ByteTrack/sayaç/oylama.16/16 DIAGNOSTIC; beş sınıf kabul INCOMPLETE. Ürün kodu/model varsayılanı değişmedi; eğitim/GPU kurulumu yok.

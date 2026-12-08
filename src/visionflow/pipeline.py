@@ -47,6 +47,7 @@ def process_video(
     thresholds = load_reliability()
     counter: LineCounter | None = None
     recorder: TrackRecorder | None = None
+    frame_size: tuple[int, int] | None = None
     events: list[CrossingEvent] = []
     processed = 0
     observed_ids: set[int] = set()
@@ -63,6 +64,7 @@ def process_video(
             # Local model loading happens before the first frame.
             first_frame_at = time.perf_counter()
         if counter is None or recorder is None:
+            frame_size = (frame.width, frame.height)
             pixel_line = line.to_pixels(frame.width, frame.height)
             counter = LineCounter(pixel_line)
             recorder = TrackRecorder(pixel_line)
@@ -86,9 +88,9 @@ def process_video(
     flags = (recorder.finish(events, last_frame=last_frame, duplicate_tracks=duplicate_tracks)
              if recorder is not None else [])
     if recorder is not None:
-        # The class of a crossing is the track's majority class, not the one detected in the
-        # single frame of the crossing (detectors flip car/truck from frame to frame).
-        classes = recorder.track_classes()
+        # Aggregate the track, with guarded exclusion of partial boxes at the image edge.
+        # A single noisy crossing frame must not decide the vehicle class.
+        classes = recorder.track_classes(frame_size=frame_size)
         events = [replace(e, cls=classes.get(e.track_id, e.cls)) for e in events]
     summary = summarize(events, flags, info.duration_s, thresholds)
     if on_progress is not None:

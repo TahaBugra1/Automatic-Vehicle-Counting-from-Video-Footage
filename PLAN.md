@@ -1,4 +1,4 @@
-> 8 Aralık uygulama kaydı: 8 klip × 2 model / 11.716 kare tamamlandı. Kanıt: [ilk ölçüm raporu](docs/reports/2026-12-08-deadline-baseline.md). Nihai holdout, insan onaylı hata ayrımı ve beş sınıflı kabul bekliyor. İlk hazırlık/çıkarım çakıştığı için kontrollü tek uçtan uca süre ölçümü ayrıca açık kaldı.
+> 8 Aralık uygulama kaydı: 8 klip × 2 model / 11.716 kare tamamlandı. Kanıt: [ilk ölçüm raporu](docs/reports/2026-12-08-deadline-baseline.md). Nihai holdout, insan onaylı hata ayrımı ve beş sınıflı kabul bekliyor. İlk hazırlık/çıkarım çakıştığı için kontrollü tek uçtan uca süre ölçümü ayrıca açık kaldı. Oylamanın ilk düzeltmesi ve regresyonu tamamlandı: [kanıt](docs/reports/2026-12-08-class-voting.md). Çift kimlik/sayım ve diğer sınıf hataları açık.
 
 # VisionFlow — 10 Aralık 2026 Teslim Planı
 

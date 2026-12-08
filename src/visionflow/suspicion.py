@@ -94,9 +94,33 @@ class TrackRecorder:
         ranked = sorted(count, key=lambda c: (-count[c], -weight[c], c.value))
         return [(c, count[c]) for c in ranked]
 
-    def track_classes(self) -> dict[int, VehicleClass]:
-        """The class of each track over its whole life (majority vote), not a single frame's."""
-        return {tid: self._class_counts(h)[0][0] for tid, h in self._tracks.items() if h}
+    def track_classes(
+        self, *, frame_size: tuple[int, int] | None = None,
+    ) -> dict[int, VehicleClass]:
+        """Vote across the track, excluding border boxes when interior evidence is sufficient.
+
+        A box touching the image boundary can describe only part of an entering/leaving
+        vehicle. Prefer the interior vote only with at least five observations and a
+        strict majority; otherwise retain the whole-track vote. The 2px tolerance handles
+        rounded boundary coordinates, not object size, confidence or crossing time.
+        Without image dimensions the historical whole-track vote remains available.
+        """
+        classes = {}
+        for tid, history in self._tracks.items():
+            if not history:
+                continue
+            classes[tid] = self._class_counts(history)[0][0]
+            if frame_size is None:
+                continue
+            width, height = frame_size
+            interior = [d for d in history
+                        if d.bbox[0] > 2 and d.bbox[1] > 2
+                        and d.bbox[2] < width - 2 and d.bbox[3] < height - 2]
+            if len(interior) >= 5:
+                winner, count = self._class_counts(interior)[0]
+                if count > len(interior) / 2:
+                    classes[tid] = winner
+        return classes
 
     def finish(
         self, events: list[CrossingEvent], last_frame: int | None = None, *,

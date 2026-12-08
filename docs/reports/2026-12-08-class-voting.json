@@ -1,0 +1,4485 @@
+{
+  "date": "2026-12-08",
+  "scope": "development_regression_not_acceptance",
+  "experiment_root": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\class-vote-4f85c049",
+  "replay": {
+    "purpose": "cached detector/track replay of one predeclared border-vote candidate; not new YOLO inference or independent accuracy",
+    "protocol": {
+      "edge_tolerance_px": 2,
+      "min_interior_observations": 5,
+      "strict_majority": true,
+      "no_area_confidence_or_time_filter": true
+    },
+    "runs": [
+      {
+        "clip_id": "MVI_20011_0_663",
+        "model_id": "yolo11n",
+        "crossing_identities_equal": true,
+        "before_count": 25,
+        "after_count": 25,
+        "changes": [],
+        "tracks_sha256": "dbff5170d0c71b023814d54b129e9966d43a3ecf59335de3f64730da4381d440"
+      },
+      {
+        "clip_id": "MVI_20011_0_663",
+        "model_id": "yolo11s",
+        "crossing_identities_equal": true,
+        "before_count": 29,
+        "after_count": 29,
+        "changes": [],
+        "tracks_sha256": "e74b15c5d4618614967005e0bb3eb8500283dcc169d02362e9af2ca325fef672"
+      },
+      {
+        "clip_id": "MVI_39931_500_1249",
+        "model_id": "yolo11n",
+        "crossing_identities_equal": true,
+        "before_count": 11,
+        "after_count": 11,
+        "changes": [],
+        "tracks_sha256": "cc6ebd8f35581c27cf2c65334dad1ba949e0314e7c5f36ee8e1a54a9eb949e85"
+      },
+      {
+        "clip_id": "MVI_39931_500_1249",
+        "model_id": "yolo11s",
+        "crossing_identities_equal": true,
+        "before_count": 10,
+        "after_count": 10,
+        "changes": [],
+        "tracks_sha256": "06f7805d0204cab11c618a5234012ffc77807760925212dacf61f0f1f32440a9"
+      },
+      {
+        "clip_id": "MVI_20052_0_693",
+        "model_id": "yolo11n",
+        "crossing_identities_equal": true,
+        "before_count": 27,
+        "after_count": 27,
+        "changes": [],
+        "tracks_sha256": "45cc7b6266f225a8c140c69383ab638e641950cd5f0b2acb074e7923972ca83c"
+      },
+      {
+        "clip_id": "MVI_20052_0_693",
+        "model_id": "yolo11s",
+        "crossing_identities_equal": true,
+        "before_count": 27,
+        "after_count": 27,
+        "changes": [],
+        "tracks_sha256": "7e694d67934d88e4af677699edbfa4104ce937b1fbe984eb6d42000f34bb0801"
+      },
+      {
+        "clip_id": "MVI_40243_400_1149",
+        "model_id": "yolo11n",
+        "crossing_identities_equal": true,
+        "before_count": 76,
+        "after_count": 76,
+        "changes": [],
+        "tracks_sha256": "a792db834059f1669cef39d038cdf4d4d992f422aab530a3dae666db98ddd92f"
+      },
+      {
+        "clip_id": "MVI_40243_400_1149",
+        "model_id": "yolo11s",
+        "crossing_identities_equal": true,
+        "before_count": 77,
+        "after_count": 77,
+        "changes": [],
+        "tracks_sha256": "9d25a33255da45a41183caa2322a3ef074446ffbe498df3f9efc852fc933463c"
+      },
+      {
+        "clip_id": "MVI_39781_1100_1849",
+        "model_id": "yolo11n",
+        "crossing_identities_equal": true,
+        "before_count": 13,
+        "after_count": 13,
+        "changes": [],
+        "tracks_sha256": "9d8302bc492fe76ac26fd9301dc845774b1c6dbc62f35ca5e9aaae44a9ab041c"
+      },
+      {
+        "clip_id": "MVI_39781_1100_1849",
+        "model_id": "yolo11s",
+        "crossing_identities_equal": true,
+        "before_count": 13,
+        "after_count": 13,
+        "changes": [],
+        "tracks_sha256": "8807b9a56f04bfa147229c0cd96e1b16d63d9e8109ca9973f118a3b7ba88e83f"
+      },
+      {
+        "clip_id": "MVI_40732_500_1249",
+        "model_id": "yolo11n",
+        "crossing_identities_equal": true,
+        "before_count": 7,
+        "after_count": 7,
+        "changes": [],
+        "tracks_sha256": "7c0b66e8b2dcbe34ad1a0b920353dadc66a35c4b93cff1462e2a3100b4ac47a5"
+      },
+      {
+        "clip_id": "MVI_40732_500_1249",
+        "model_id": "yolo11s",
+        "crossing_identities_equal": true,
+        "before_count": 7,
+        "after_count": 7,
+        "changes": [],
+        "tracks_sha256": "adea7d1e88ffb61e2854037c1000af1b15c1603ba40ffea0429ebe15cf3ecd28"
+      },
+      {
+        "clip_id": "MVI_40752_500_1249",
+        "model_id": "yolo11n",
+        "crossing_identities_equal": true,
+        "before_count": 33,
+        "after_count": 33,
+        "changes": [],
+        "tracks_sha256": "93aa566aeb7cbceec65784e01647785857c36b136d77b8149d21358500d67dd1"
+      },
+      {
+        "clip_id": "MVI_40752_500_1249",
+        "model_id": "yolo11s",
+        "crossing_identities_equal": true,
+        "before_count": 36,
+        "after_count": 36,
+        "changes": [],
+        "tracks_sha256": "3d7ce2cbd8e85d8c59f9c78173ddc6814a3c7ee12221b3ad05cbc3943820bdf7"
+      },
+      {
+        "clip_id": "MVI_40962_500_1249",
+        "model_id": "yolo11n",
+        "crossing_identities_equal": true,
+        "before_count": 28,
+        "after_count": 28,
+        "changes": [
+          {
+            "track_id": 13,
+            "frame": 99,
+            "source_frame": 599,
+            "before": "car",
+            "after": "bus",
+            "crossing_class": "bus",
+            "whole_votes": {
+              "car": 50,
+              "bus": 22,
+              "truck": 1
+            },
+            "interior_votes": {
+              "car": 18,
+              "bus": 22,
+              "truck": 1
+            },
+            "total": 73,
+            "interior": 41
+          }
+        ],
+        "tracks_sha256": "6865b344c7ce4d42001a90266b5269dda88c335a356566a80a48af42e0ffd8b5"
+      },
+      {
+        "clip_id": "MVI_40962_500_1249",
+        "model_id": "yolo11s",
+        "crossing_identities_equal": true,
+        "before_count": 28,
+        "after_count": 28,
+        "changes": [],
+        "tracks_sha256": "ce68d87fad10e384d580d6cc4d557bff237ea3a98d0096f0b4b02853fc9f0b8f"
+      }
+    ],
+    "legacy": [
+      {
+        "index": 0,
+        "sequence": "20051",
+        "frame": 5,
+        "track_id": 11,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 38,
+            "bus": 5,
+            "truck": 2
+          },
+          "interior_votes": {
+            "car": 33
+          },
+          "total": 45,
+          "interior": 33
+        }
+      },
+      {
+        "index": 1,
+        "sequence": "20051",
+        "frame": 43,
+        "track_id": 4,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 75
+          },
+          "interior_votes": {
+            "car": 66
+          },
+          "total": 75,
+          "interior": 66
+        }
+      },
+      {
+        "index": 2,
+        "sequence": "20051",
+        "frame": 102,
+        "track_id": 3,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 140
+          },
+          "interior_votes": {
+            "car": 128
+          },
+          "total": 140,
+          "interior": 128
+        }
+      },
+      {
+        "index": 3,
+        "sequence": "20051",
+        "frame": 140,
+        "track_id": 9,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 178
+          },
+          "interior_votes": {
+            "car": 167
+          },
+          "total": 178,
+          "interior": 167
+        }
+      },
+      {
+        "index": 4,
+        "sequence": "20051",
+        "frame": 179,
+        "track_id": 12,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 210
+          },
+          "interior_votes": {
+            "car": 200
+          },
+          "total": 210,
+          "interior": 200
+        }
+      },
+      {
+        "index": 5,
+        "sequence": "20051",
+        "frame": 180,
+        "track_id": 2,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 230
+          },
+          "interior_votes": {
+            "car": 216
+          },
+          "total": 230,
+          "interior": 216
+        }
+      },
+      {
+        "index": 6,
+        "sequence": "20051",
+        "frame": 230,
+        "track_id": 15,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 284
+          },
+          "interior_votes": {
+            "car": 266
+          },
+          "total": 284,
+          "interior": 266
+        }
+      },
+      {
+        "index": 7,
+        "sequence": "20051",
+        "frame": 253,
+        "track_id": 52,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 278
+          },
+          "interior_votes": {
+            "car": 265
+          },
+          "total": 278,
+          "interior": 265
+        }
+      },
+      {
+        "index": 8,
+        "sequence": "20051",
+        "frame": 277,
+        "track_id": 8,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 308
+          },
+          "interior_votes": {
+            "car": 298
+          },
+          "total": 308,
+          "interior": 298
+        }
+      },
+      {
+        "index": 9,
+        "sequence": "20051",
+        "frame": 285,
+        "track_id": 14,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 336
+          },
+          "interior_votes": {
+            "car": 318
+          },
+          "total": 336,
+          "interior": 318
+        }
+      },
+      {
+        "index": 10,
+        "sequence": "20051",
+        "frame": 302,
+        "track_id": 146,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 233
+          },
+          "interior_votes": {
+            "car": 222
+          },
+          "total": 233,
+          "interior": 222
+        }
+      },
+      {
+        "index": 11,
+        "sequence": "20051",
+        "frame": 326,
+        "track_id": 177,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 254
+          },
+          "interior_votes": {
+            "car": 240
+          },
+          "total": 254,
+          "interior": 240
+        }
+      },
+      {
+        "index": 12,
+        "sequence": "20051",
+        "frame": 362,
+        "track_id": 231,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 241
+          },
+          "interior_votes": {
+            "car": 228
+          },
+          "total": 241,
+          "interior": 228
+        }
+      },
+      {
+        "index": 13,
+        "sequence": "20051",
+        "frame": 367,
+        "track_id": 46,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 377
+          },
+          "interior_votes": {
+            "car": 362
+          },
+          "total": 377,
+          "interior": 362
+        }
+      },
+      {
+        "index": 14,
+        "sequence": "20051",
+        "frame": 370,
+        "track_id": 470,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 140
+          },
+          "interior_votes": {
+            "car": 137
+          },
+          "total": 140,
+          "interior": 137
+        }
+      },
+      {
+        "index": 15,
+        "sequence": "20051",
+        "frame": 408,
+        "track_id": 288,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 247
+          },
+          "interior_votes": {
+            "car": 236
+          },
+          "total": 247,
+          "interior": 236
+        }
+      },
+      {
+        "index": 16,
+        "sequence": "20051",
+        "frame": 412,
+        "track_id": 335,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 226
+          },
+          "interior_votes": {
+            "car": 210
+          },
+          "total": 226,
+          "interior": 210
+        }
+      },
+      {
+        "index": 17,
+        "sequence": "20051",
+        "frame": 445,
+        "track_id": 381,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 194
+          },
+          "interior_votes": {
+            "car": 179
+          },
+          "total": 194,
+          "interior": 179
+        }
+      },
+      {
+        "index": 18,
+        "sequence": "20051",
+        "frame": 487,
+        "track_id": 360,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 268
+          },
+          "interior_votes": {
+            "car": 251
+          },
+          "total": 268,
+          "interior": 251
+        }
+      },
+      {
+        "index": 19,
+        "sequence": "20051",
+        "frame": 547,
+        "track_id": 453,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 228
+          },
+          "interior_votes": {
+            "car": 215
+          },
+          "total": 228,
+          "interior": 215
+        }
+      },
+      {
+        "index": 20,
+        "sequence": "20051",
+        "frame": 583,
+        "track_id": 336,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 385
+          },
+          "interior_votes": {
+            "car": 368
+          },
+          "total": 385,
+          "interior": 368
+        }
+      },
+      {
+        "index": 21,
+        "sequence": "20051",
+        "frame": 610,
+        "track_id": 618,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 174
+          },
+          "interior_votes": {
+            "car": 162
+          },
+          "total": 174,
+          "interior": 162
+        }
+      },
+      {
+        "index": 22,
+        "sequence": "20051",
+        "frame": 610,
+        "track_id": 578,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 208
+          },
+          "interior_votes": {
+            "car": 191
+          },
+          "total": 208,
+          "interior": 191
+        }
+      },
+      {
+        "index": 23,
+        "sequence": "20051",
+        "frame": 648,
+        "track_id": 623,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 210
+          },
+          "interior_votes": {
+            "car": 199
+          },
+          "total": 210,
+          "interior": 199
+        }
+      },
+      {
+        "index": 24,
+        "sequence": "20051",
+        "frame": 649,
+        "track_id": 635,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 213
+          },
+          "interior_votes": {
+            "car": 199
+          },
+          "total": 213,
+          "interior": 199
+        }
+      },
+      {
+        "index": 25,
+        "sequence": "20051",
+        "frame": 691,
+        "track_id": 488,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 356
+          },
+          "interior_votes": {
+            "car": 342
+          },
+          "total": 356,
+          "interior": 342
+        }
+      },
+      {
+        "index": 26,
+        "sequence": "20051",
+        "frame": 736,
+        "track_id": 709,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 205
+          },
+          "interior_votes": {
+            "car": 192
+          },
+          "total": 205,
+          "interior": 192
+        }
+      },
+      {
+        "index": 27,
+        "sequence": "20051",
+        "frame": 739,
+        "track_id": 876,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 166
+          },
+          "interior_votes": {
+            "car": 166
+          },
+          "total": 166,
+          "interior": 166
+        }
+      },
+      {
+        "index": 28,
+        "sequence": "20051",
+        "frame": 775,
+        "track_id": 696,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 253
+          },
+          "interior_votes": {
+            "car": 241
+          },
+          "total": 253,
+          "interior": 241
+        }
+      },
+      {
+        "index": 29,
+        "sequence": "20051",
+        "frame": 775,
+        "track_id": 904,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 147
+          },
+          "interior_votes": {
+            "car": 147
+          },
+          "total": 147,
+          "interior": 147
+        }
+      },
+      {
+        "index": 30,
+        "sequence": "20051",
+        "frame": 785,
+        "track_id": 743,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 229
+          },
+          "interior_votes": {
+            "car": 216
+          },
+          "total": 229,
+          "interior": 216
+        }
+      },
+      {
+        "index": 31,
+        "sequence": "20051",
+        "frame": 814,
+        "track_id": 815,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 183
+          },
+          "interior_votes": {
+            "car": 175
+          },
+          "total": 183,
+          "interior": 175
+        }
+      },
+      {
+        "index": 32,
+        "sequence": "20051",
+        "frame": 828,
+        "track_id": 775,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 222,
+            "truck": 1,
+            "bus": 10
+          },
+          "interior_votes": {
+            "car": 219,
+            "truck": 1
+          },
+          "total": 233,
+          "interior": 220
+        }
+      },
+      {
+        "index": 33,
+        "sequence": "20051",
+        "frame": 877,
+        "track_id": 857,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 197
+          },
+          "interior_votes": {
+            "car": 189
+          },
+          "total": 197,
+          "interior": 189
+        }
+      },
+      {
+        "index": 34,
+        "sequence": "40751",
+        "frame": 69,
+        "track_id": 8,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 152
+          },
+          "interior_votes": {
+            "car": 124
+          },
+          "total": 152,
+          "interior": 124
+        }
+      },
+      {
+        "index": 35,
+        "sequence": "40751",
+        "frame": 209,
+        "track_id": 26,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 206
+          },
+          "interior_votes": {
+            "car": 164
+          },
+          "total": 206,
+          "interior": 164
+        }
+      },
+      {
+        "index": 36,
+        "sequence": "40751",
+        "frame": 315,
+        "track_id": 54,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 98
+          },
+          "interior_votes": {
+            "car": 60
+          },
+          "total": 98,
+          "interior": 60
+        }
+      },
+      {
+        "index": 37,
+        "sequence": "40751",
+        "frame": 376,
+        "track_id": 79,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 69
+          },
+          "interior_votes": {
+            "car": 40
+          },
+          "total": 69,
+          "interior": 40
+        }
+      },
+      {
+        "index": 38,
+        "sequence": "40751",
+        "frame": 382,
+        "track_id": 57,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 169
+          },
+          "interior_votes": {
+            "car": 121
+          },
+          "total": 169,
+          "interior": 121
+        }
+      },
+      {
+        "index": 39,
+        "sequence": "40751",
+        "frame": 425,
+        "track_id": 84,
+        "before": "motorcycle",
+        "after": "motorcycle",
+        "raw_xml_class": "?",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "motorcycle": 65
+          },
+          "interior_votes": {
+            "motorcycle": 65
+          },
+          "total": 65,
+          "interior": 65
+        }
+      },
+      {
+        "index": 40,
+        "sequence": "40751",
+        "frame": 461,
+        "track_id": 63,
+        "before": "bus",
+        "after": "bus",
+        "raw_xml_class": "bus",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "bus": 831
+          },
+          "interior_votes": {
+            "bus": 390
+          },
+          "total": 831,
+          "interior": 390
+        }
+      },
+      {
+        "index": 41,
+        "sequence": "40751",
+        "frame": 590,
+        "track_id": 153,
+        "before": "motorcycle",
+        "after": "motorcycle",
+        "raw_xml_class": "?",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "motorcycle": 121
+          },
+          "interior_votes": {
+            "motorcycle": 121
+          },
+          "total": 121,
+          "interior": 121
+        }
+      },
+      {
+        "index": 42,
+        "sequence": "40751",
+        "frame": 829,
+        "track_id": 200,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 446
+          },
+          "interior_votes": {
+            "car": 286
+          },
+          "total": 446,
+          "interior": 286
+        }
+      },
+      {
+        "index": 43,
+        "sequence": "40751",
+        "frame": 883,
+        "track_id": 205,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 432
+          },
+          "interior_votes": {
+            "car": 427
+          },
+          "total": 432,
+          "interior": 427
+        }
+      },
+      {
+        "index": 44,
+        "sequence": "40751",
+        "frame": 959,
+        "track_id": 227,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 240
+          },
+          "interior_votes": {
+            "car": 174
+          },
+          "total": 240,
+          "interior": 174
+        }
+      },
+      {
+        "index": 45,
+        "sequence": "40751",
+        "frame": 979,
+        "track_id": 226,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 307
+          },
+          "interior_votes": {
+            "car": 304
+          },
+          "total": 307,
+          "interior": 304
+        }
+      },
+      {
+        "index": 46,
+        "sequence": "40751",
+        "frame": 1003,
+        "track_id": 246,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 218
+          },
+          "interior_votes": {
+            "car": 176
+          },
+          "total": 218,
+          "interior": 176
+        }
+      },
+      {
+        "index": 47,
+        "sequence": "40751",
+        "frame": 1028,
+        "track_id": 244,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 246
+          },
+          "interior_votes": {
+            "car": 242
+          },
+          "total": 246,
+          "interior": 242
+        }
+      },
+      {
+        "index": 48,
+        "sequence": "40751",
+        "frame": 1062,
+        "track_id": 259,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 185
+          },
+          "interior_votes": {
+            "car": 180
+          },
+          "total": 185,
+          "interior": 180
+        }
+      },
+      {
+        "index": 49,
+        "sequence": "40243",
+        "frame": 5,
+        "track_id": 3,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 175,
+            "truck": 2
+          },
+          "interior_votes": {
+            "car": 175,
+            "truck": 2
+          },
+          "total": 177,
+          "interior": 177
+        }
+      },
+      {
+        "index": 50,
+        "sequence": "40243",
+        "frame": 6,
+        "track_id": 2,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 17
+          },
+          "interior_votes": {
+            "car": 11
+          },
+          "total": 17,
+          "interior": 11
+        }
+      },
+      {
+        "index": 51,
+        "sequence": "40243",
+        "frame": 6,
+        "track_id": 5,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 12
+          },
+          "interior_votes": {
+            "car": 6
+          },
+          "total": 12,
+          "interior": 6
+        }
+      },
+      {
+        "index": 52,
+        "sequence": "40243",
+        "frame": 18,
+        "track_id": 15,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 174,
+            "truck": 14
+          },
+          "interior_votes": {
+            "car": 170,
+            "truck": 14
+          },
+          "total": 188,
+          "interior": 184
+        }
+      },
+      {
+        "index": 53,
+        "sequence": "40243",
+        "frame": 48,
+        "track_id": 60,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 196
+          },
+          "interior_votes": {
+            "car": 191
+          },
+          "total": 196,
+          "interior": 191
+        }
+      },
+      {
+        "index": 54,
+        "sequence": "40243",
+        "frame": 52,
+        "track_id": 73,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 169
+          },
+          "interior_votes": {
+            "car": 169
+          },
+          "total": 169,
+          "interior": 169
+        }
+      },
+      {
+        "index": 55,
+        "sequence": "40243",
+        "frame": 66,
+        "track_id": 8,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 77
+          },
+          "interior_votes": {
+            "car": 71
+          },
+          "total": 77,
+          "interior": 71
+        }
+      },
+      {
+        "index": 56,
+        "sequence": "40243",
+        "frame": 66,
+        "track_id": 22,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 81
+          },
+          "interior_votes": {
+            "car": 74
+          },
+          "total": 81,
+          "interior": 74
+        }
+      },
+      {
+        "index": 57,
+        "sequence": "40243",
+        "frame": 67,
+        "track_id": 9,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 70,
+            "truck": 1
+          },
+          "interior_votes": {
+            "car": 67,
+            "truck": 1
+          },
+          "total": 71,
+          "interior": 68
+        }
+      },
+      {
+        "index": 58,
+        "sequence": "40243",
+        "frame": 90,
+        "track_id": 10,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 100
+          },
+          "interior_votes": {
+            "car": 95
+          },
+          "total": 100,
+          "interior": 95
+        }
+      },
+      {
+        "index": 59,
+        "sequence": "40243",
+        "frame": 93,
+        "track_id": 107,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 133
+          },
+          "interior_votes": {
+            "car": 133
+          },
+          "total": 133,
+          "interior": 133
+        }
+      },
+      {
+        "index": 60,
+        "sequence": "40243",
+        "frame": 97,
+        "track_id": 24,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 111
+          },
+          "interior_votes": {
+            "car": 104
+          },
+          "total": 111,
+          "interior": 104
+        }
+      },
+      {
+        "index": 61,
+        "sequence": "40243",
+        "frame": 99,
+        "track_id": 14,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 101
+          },
+          "interior_votes": {
+            "car": 96
+          },
+          "total": 101,
+          "interior": 96
+        }
+      },
+      {
+        "index": 62,
+        "sequence": "40243",
+        "frame": 111,
+        "track_id": 44,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 111
+          },
+          "interior_votes": {
+            "car": 105
+          },
+          "total": 111,
+          "interior": 105
+        }
+      },
+      {
+        "index": 63,
+        "sequence": "40243",
+        "frame": 114,
+        "track_id": 132,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 134,
+            "truck": 2
+          },
+          "interior_votes": {
+            "car": 134,
+            "truck": 2
+          },
+          "total": 136,
+          "interior": 136
+        }
+      },
+      {
+        "index": 64,
+        "sequence": "40243",
+        "frame": 119,
+        "track_id": 129,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 181,
+            "truck": 1
+          },
+          "interior_votes": {
+            "car": 168,
+            "truck": 1
+          },
+          "total": 182,
+          "interior": 169
+        }
+      },
+      {
+        "index": 65,
+        "sequence": "40243",
+        "frame": 125,
+        "track_id": 13,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 141
+          },
+          "interior_votes": {
+            "car": 135
+          },
+          "total": 141,
+          "interior": 135
+        }
+      },
+      {
+        "index": 66,
+        "sequence": "40243",
+        "frame": 146,
+        "track_id": 41,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 145
+          },
+          "interior_votes": {
+            "car": 139
+          },
+          "total": 145,
+          "interior": 139
+        }
+      },
+      {
+        "index": 67,
+        "sequence": "40243",
+        "frame": 146,
+        "track_id": 152,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 181
+          },
+          "interior_votes": {
+            "car": 176
+          },
+          "total": 181,
+          "interior": 176
+        }
+      },
+      {
+        "index": 68,
+        "sequence": "40243",
+        "frame": 156,
+        "track_id": 76,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 120
+          },
+          "interior_votes": {
+            "car": 114
+          },
+          "total": 120,
+          "interior": 114
+        }
+      },
+      {
+        "index": 69,
+        "sequence": "40243",
+        "frame": 157,
+        "track_id": 166,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 145,
+            "truck": 1
+          },
+          "interior_votes": {
+            "car": 142,
+            "truck": 1
+          },
+          "total": 146,
+          "interior": 143
+        }
+      },
+      {
+        "index": 70,
+        "sequence": "40243",
+        "frame": 175,
+        "track_id": 146,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 74
+          },
+          "interior_votes": {
+            "car": 68
+          },
+          "total": 74,
+          "interior": 68
+        }
+      },
+      {
+        "index": 71,
+        "sequence": "40243",
+        "frame": 175,
+        "track_id": 185,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 211
+          },
+          "interior_votes": {
+            "car": 206
+          },
+          "total": 211,
+          "interior": 206
+        }
+      },
+      {
+        "index": 72,
+        "sequence": "40243",
+        "frame": 187,
+        "track_id": 48,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 181
+          },
+          "interior_votes": {
+            "car": 175
+          },
+          "total": 181,
+          "interior": 175
+        }
+      },
+      {
+        "index": 73,
+        "sequence": "40243",
+        "frame": 190,
+        "track_id": 40,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 195
+          },
+          "interior_votes": {
+            "car": 188
+          },
+          "total": 195,
+          "interior": 188
+        }
+      },
+      {
+        "index": 74,
+        "sequence": "40243",
+        "frame": 199,
+        "track_id": 209,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 177
+          },
+          "interior_votes": {
+            "car": 173
+          },
+          "total": 177,
+          "interior": 173
+        }
+      },
+      {
+        "index": 75,
+        "sequence": "40243",
+        "frame": 202,
+        "track_id": 220,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 225
+          },
+          "interior_votes": {
+            "car": 225
+          },
+          "total": 225,
+          "interior": 225
+        }
+      },
+      {
+        "index": 76,
+        "sequence": "40243",
+        "frame": 212,
+        "track_id": 128,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 127
+          },
+          "interior_votes": {
+            "car": 120
+          },
+          "total": 127,
+          "interior": 120
+        }
+      },
+      {
+        "index": 77,
+        "sequence": "40243",
+        "frame": 221,
+        "track_id": 239,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 183
+          },
+          "interior_votes": {
+            "car": 179
+          },
+          "total": 183,
+          "interior": 179
+        }
+      },
+      {
+        "index": 78,
+        "sequence": "40243",
+        "frame": 235,
+        "track_id": 97,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 176
+          },
+          "interior_votes": {
+            "car": 169
+          },
+          "total": 176,
+          "interior": 169
+        }
+      },
+      {
+        "index": 79,
+        "sequence": "40243",
+        "frame": 236,
+        "track_id": 99,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 182
+          },
+          "interior_votes": {
+            "car": 175
+          },
+          "total": 182,
+          "interior": 175
+        }
+      },
+      {
+        "index": 80,
+        "sequence": "40243",
+        "frame": 249,
+        "track_id": 292,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 169,
+            "truck": 20
+          },
+          "interior_votes": {
+            "car": 168,
+            "truck": 20
+          },
+          "total": 189,
+          "interior": 188
+        }
+      },
+      {
+        "index": 81,
+        "sequence": "40243",
+        "frame": 250,
+        "track_id": 291,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 134,
+            "truck": 1
+          },
+          "interior_votes": {
+            "car": 134,
+            "truck": 1
+          },
+          "total": 135,
+          "interior": 135
+        }
+      },
+      {
+        "index": 82,
+        "sequence": "40243",
+        "frame": 260,
+        "track_id": 110,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 185
+          },
+          "interior_votes": {
+            "car": 178
+          },
+          "total": 185,
+          "interior": 178
+        }
+      },
+      {
+        "index": 83,
+        "sequence": "40243",
+        "frame": 271,
+        "track_id": 306,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 187
+          },
+          "interior_votes": {
+            "car": 180
+          },
+          "total": 187,
+          "interior": 180
+        }
+      },
+      {
+        "index": 84,
+        "sequence": "40243",
+        "frame": 299,
+        "track_id": 153,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 152,
+            "truck": 20,
+            "bus": 2
+          },
+          "interior_votes": {
+            "car": 151,
+            "truck": 17,
+            "bus": 1
+          },
+          "total": 174,
+          "interior": 169
+        }
+      },
+      {
+        "index": 85,
+        "sequence": "40243",
+        "frame": 311,
+        "track_id": 172,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 183
+          },
+          "interior_votes": {
+            "car": 177
+          },
+          "total": 183,
+          "interior": 177
+        }
+      },
+      {
+        "index": 86,
+        "sequence": "40243",
+        "frame": 335,
+        "track_id": 355,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 31
+          },
+          "interior_votes": {
+            "car": 26
+          },
+          "total": 31,
+          "interior": 26
+        }
+      },
+      {
+        "index": 87,
+        "sequence": "40243",
+        "frame": 340,
+        "track_id": 252,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 138
+          },
+          "interior_votes": {
+            "car": 133
+          },
+          "total": 138,
+          "interior": 133
+        }
+      },
+      {
+        "index": 88,
+        "sequence": "40243",
+        "frame": 340,
+        "track_id": 371,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 202,
+            "truck": 1
+          },
+          "interior_votes": {
+            "car": 202,
+            "truck": 1
+          },
+          "total": 203,
+          "interior": 203
+        }
+      },
+      {
+        "index": 89,
+        "sequence": "40243",
+        "frame": 341,
+        "track_id": 344,
+        "before": "truck",
+        "after": "truck",
+        "raw_xml_class": "bus",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "bus": 66,
+            "truck": 208
+          },
+          "interior_votes": {
+            "bus": 62,
+            "truck": 208
+          },
+          "total": 274,
+          "interior": 270
+        }
+      },
+      {
+        "index": 90,
+        "sequence": "40243",
+        "frame": 344,
+        "track_id": 274,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 132
+          },
+          "interior_votes": {
+            "car": 126
+          },
+          "total": 132,
+          "interior": 126
+        }
+      },
+      {
+        "index": 91,
+        "sequence": "40243",
+        "frame": 352,
+        "track_id": 366,
+        "before": "truck",
+        "after": "truck",
+        "raw_xml_class": "others",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "bus": 27,
+            "truck": 163
+          },
+          "interior_votes": {
+            "bus": 21,
+            "truck": 163
+          },
+          "total": 190,
+          "interior": 184
+        }
+      },
+      {
+        "index": 92,
+        "sequence": "40243",
+        "frame": 374,
+        "track_id": 231,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 186
+          },
+          "interior_votes": {
+            "car": 178
+          },
+          "total": 186,
+          "interior": 178
+        }
+      },
+      {
+        "index": 93,
+        "sequence": "40243",
+        "frame": 379,
+        "track_id": 321,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 131,
+            "truck": 4
+          },
+          "interior_votes": {
+            "car": 125,
+            "truck": 4
+          },
+          "total": 135,
+          "interior": 129
+        }
+      },
+      {
+        "index": 94,
+        "sequence": "40243",
+        "frame": 387,
+        "track_id": 404,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 185
+          },
+          "interior_votes": {
+            "car": 179
+          },
+          "total": 185,
+          "interior": 179
+        }
+      },
+      {
+        "index": 95,
+        "sequence": "40243",
+        "frame": 387,
+        "track_id": 409,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 160
+          },
+          "interior_votes": {
+            "car": 137
+          },
+          "total": 160,
+          "interior": 137
+        }
+      },
+      {
+        "index": 96,
+        "sequence": "40243",
+        "frame": 388,
+        "track_id": 407,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 175
+          },
+          "interior_votes": {
+            "car": 171
+          },
+          "total": 175,
+          "interior": 171
+        }
+      },
+      {
+        "index": 97,
+        "sequence": "40243",
+        "frame": 389,
+        "track_id": 408,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 165
+          },
+          "interior_votes": {
+            "car": 161
+          },
+          "total": 165,
+          "interior": 161
+        }
+      },
+      {
+        "index": 98,
+        "sequence": "40243",
+        "frame": 396,
+        "track_id": 379,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 75
+          },
+          "interior_votes": {
+            "car": 70
+          },
+          "total": 75,
+          "interior": 70
+        }
+      },
+      {
+        "index": 99,
+        "sequence": "40243",
+        "frame": 410,
+        "track_id": 420,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "truck": 31,
+            "car": 159
+          },
+          "interior_votes": {
+            "truck": 31,
+            "car": 159
+          },
+          "total": 190,
+          "interior": 190
+        }
+      },
+      {
+        "index": 100,
+        "sequence": "40243",
+        "frame": 423,
+        "track_id": 319,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 175
+          },
+          "interior_votes": {
+            "car": 169
+          },
+          "total": 175,
+          "interior": 169
+        }
+      },
+      {
+        "index": 101,
+        "sequence": "40243",
+        "frame": 426,
+        "track_id": 428,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 238,
+            "truck": 2
+          },
+          "interior_votes": {
+            "car": 234,
+            "truck": 2
+          },
+          "total": 240,
+          "interior": 236
+        }
+      },
+      {
+        "index": 102,
+        "sequence": "40243",
+        "frame": 434,
+        "track_id": 434,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 222
+          },
+          "interior_votes": {
+            "car": 216
+          },
+          "total": 222,
+          "interior": 216
+        }
+      },
+      {
+        "index": 103,
+        "sequence": "40243",
+        "frame": 442,
+        "track_id": 437,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 281
+          },
+          "interior_votes": {
+            "car": 276
+          },
+          "total": 281,
+          "interior": 276
+        }
+      },
+      {
+        "index": 104,
+        "sequence": "40243",
+        "frame": 454,
+        "track_id": 310,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 203,
+            "truck": 1
+          },
+          "interior_votes": {
+            "car": 196,
+            "truck": 1
+          },
+          "total": 204,
+          "interior": 197
+        }
+      },
+      {
+        "index": 105,
+        "sequence": "40243",
+        "frame": 457,
+        "track_id": 444,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 201,
+            "truck": 1
+          },
+          "interior_votes": {
+            "car": 197,
+            "truck": 1
+          },
+          "total": 202,
+          "interior": 198
+        }
+      },
+      {
+        "index": 106,
+        "sequence": "40243",
+        "frame": 467,
+        "track_id": 394,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 125
+          },
+          "interior_votes": {
+            "car": 123
+          },
+          "total": 125,
+          "interior": 123
+        }
+      },
+      {
+        "index": 107,
+        "sequence": "40243",
+        "frame": 473,
+        "track_id": 445,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 248
+          },
+          "interior_votes": {
+            "car": 241
+          },
+          "total": 248,
+          "interior": 241
+        }
+      },
+      {
+        "index": 108,
+        "sequence": "40243",
+        "frame": 474,
+        "track_id": 338,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 171
+          },
+          "interior_votes": {
+            "car": 165
+          },
+          "total": 171,
+          "interior": 165
+        }
+      },
+      {
+        "index": 109,
+        "sequence": "40243",
+        "frame": 494,
+        "track_id": 453,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 236
+          },
+          "interior_votes": {
+            "car": 229
+          },
+          "total": 236,
+          "interior": 229
+        }
+      },
+      {
+        "index": 110,
+        "sequence": "40243",
+        "frame": 515,
+        "track_id": 432,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 124
+          },
+          "interior_votes": {
+            "car": 118
+          },
+          "total": 124,
+          "interior": 118
+        }
+      },
+      {
+        "index": 111,
+        "sequence": "40243",
+        "frame": 519,
+        "track_id": 494,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 190,
+            "truck": 2
+          },
+          "interior_votes": {
+            "car": 190,
+            "truck": 2
+          },
+          "total": 192,
+          "interior": 192
+        }
+      },
+      {
+        "index": 112,
+        "sequence": "40243",
+        "frame": 535,
+        "track_id": 506,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 231
+          },
+          "interior_votes": {
+            "car": 229
+          },
+          "total": 231,
+          "interior": 229
+        }
+      },
+      {
+        "index": 113,
+        "sequence": "40243",
+        "frame": 538,
+        "track_id": 443,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 113
+          },
+          "interior_votes": {
+            "car": 108
+          },
+          "total": 113,
+          "interior": 108
+        }
+      },
+      {
+        "index": 114,
+        "sequence": "40243",
+        "frame": 544,
+        "track_id": 478,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 72
+          },
+          "interior_votes": {
+            "car": 65
+          },
+          "total": 72,
+          "interior": 65
+        }
+      },
+      {
+        "index": 115,
+        "sequence": "40243",
+        "frame": 544,
+        "track_id": 503,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 234
+          },
+          "interior_votes": {
+            "car": 229
+          },
+          "total": 234,
+          "interior": 229
+        }
+      },
+      {
+        "index": 116,
+        "sequence": "40243",
+        "frame": 561,
+        "track_id": 456,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 79,
+            "truck": 11,
+            "bus": 9
+          },
+          "interior_votes": {
+            "car": 75,
+            "truck": 11,
+            "bus": 8
+          },
+          "total": 99,
+          "interior": 94
+        }
+      },
+      {
+        "index": 117,
+        "sequence": "40243",
+        "frame": 565,
+        "track_id": 497,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 75
+          },
+          "interior_votes": {
+            "car": 69
+          },
+          "total": 75,
+          "interior": 69
+        }
+      },
+      {
+        "index": 118,
+        "sequence": "40243",
+        "frame": 579,
+        "track_id": 465,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 108
+          },
+          "interior_votes": {
+            "car": 103
+          },
+          "total": 108,
+          "interior": 103
+        }
+      },
+      {
+        "index": 119,
+        "sequence": "40243",
+        "frame": 587,
+        "track_id": 559,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 186
+          },
+          "interior_votes": {
+            "car": 180
+          },
+          "total": 186,
+          "interior": 180
+        }
+      },
+      {
+        "index": 120,
+        "sequence": "40243",
+        "frame": 604,
+        "track_id": 466,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 138
+          },
+          "interior_votes": {
+            "car": 132
+          },
+          "total": 138,
+          "interior": 132
+        }
+      },
+      {
+        "index": 121,
+        "sequence": "40243",
+        "frame": 617,
+        "track_id": 587,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 241
+          },
+          "interior_votes": {
+            "car": 234
+          },
+          "total": 241,
+          "interior": 234
+        }
+      },
+      {
+        "index": 122,
+        "sequence": "40243",
+        "frame": 621,
+        "track_id": 597,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 201
+          },
+          "interior_votes": {
+            "car": 201
+          },
+          "total": 201,
+          "interior": 201
+        }
+      },
+      {
+        "index": 123,
+        "sequence": "40243",
+        "frame": 625,
+        "track_id": 529,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 93
+          },
+          "interior_votes": {
+            "car": 87
+          },
+          "total": 93,
+          "interior": 87
+        }
+      },
+      {
+        "index": 124,
+        "sequence": "40243",
+        "frame": 643,
+        "track_id": 538,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 103
+          },
+          "interior_votes": {
+            "car": 97
+          },
+          "total": 103,
+          "interior": 97
+        }
+      },
+      {
+        "index": 125,
+        "sequence": "40243",
+        "frame": 656,
+        "track_id": 607,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 135
+          },
+          "interior_votes": {
+            "car": 129
+          },
+          "total": 135,
+          "interior": 129
+        }
+      },
+      {
+        "index": 126,
+        "sequence": "40243",
+        "frame": 658,
+        "track_id": 500,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 160
+          },
+          "interior_votes": {
+            "car": 152
+          },
+          "total": 160,
+          "interior": 152
+        }
+      },
+      {
+        "index": 127,
+        "sequence": "40243",
+        "frame": 662,
+        "track_id": 612,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 208
+          },
+          "interior_votes": {
+            "car": 202
+          },
+          "total": 208,
+          "interior": 202
+        }
+      },
+      {
+        "index": 128,
+        "sequence": "40243",
+        "frame": 682,
+        "track_id": 536,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 142
+          },
+          "interior_votes": {
+            "car": 137
+          },
+          "total": 142,
+          "interior": 137
+        }
+      },
+      {
+        "index": 129,
+        "sequence": "40243",
+        "frame": 683,
+        "track_id": 498,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 160
+          },
+          "interior_votes": {
+            "car": 156
+          },
+          "total": 160,
+          "interior": 156
+        }
+      },
+      {
+        "index": 130,
+        "sequence": "40243",
+        "frame": 688,
+        "track_id": 628,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 102,
+            "truck": 1
+          },
+          "interior_votes": {
+            "car": 96,
+            "truck": 1
+          },
+          "total": 103,
+          "interior": 97
+        }
+      },
+      {
+        "index": 131,
+        "sequence": "40243",
+        "frame": 702,
+        "track_id": 646,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 215,
+            "truck": 8
+          },
+          "interior_votes": {
+            "truck": 6,
+            "car": 214
+          },
+          "total": 223,
+          "interior": 220
+        }
+      },
+      {
+        "index": 132,
+        "sequence": "40243",
+        "frame": 705,
+        "track_id": 528,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 167
+          },
+          "interior_votes": {
+            "car": 160
+          },
+          "total": 167,
+          "interior": 160
+        }
+      },
+      {
+        "index": 133,
+        "sequence": "40243",
+        "frame": 710,
+        "track_id": 655,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 244,
+            "truck": 1
+          },
+          "interior_votes": {
+            "car": 221,
+            "truck": 1
+          },
+          "total": 245,
+          "interior": 222
+        }
+      },
+      {
+        "index": 134,
+        "sequence": "40243",
+        "frame": 730,
+        "track_id": 534,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 190
+          },
+          "interior_votes": {
+            "car": 184
+          },
+          "total": 190,
+          "interior": 184
+        }
+      },
+      {
+        "index": 135,
+        "sequence": "40243",
+        "frame": 731,
+        "track_id": 665,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 221
+          },
+          "interior_votes": {
+            "car": 214
+          },
+          "total": 221,
+          "interior": 214
+        }
+      },
+      {
+        "index": 136,
+        "sequence": "40243",
+        "frame": 739,
+        "track_id": 672,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 219
+          },
+          "interior_votes": {
+            "car": 214
+          },
+          "total": 219,
+          "interior": 214
+        }
+      },
+      {
+        "index": 137,
+        "sequence": "40243",
+        "frame": 740,
+        "track_id": 626,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 97
+          },
+          "interior_votes": {
+            "car": 91
+          },
+          "total": 97,
+          "interior": 91
+        }
+      },
+      {
+        "index": 138,
+        "sequence": "40243",
+        "frame": 764,
+        "track_id": 596,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 168
+          },
+          "interior_votes": {
+            "car": 163
+          },
+          "total": 168,
+          "interior": 163
+        }
+      },
+      {
+        "index": 139,
+        "sequence": "40243",
+        "frame": 771,
+        "track_id": 581,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 190
+          },
+          "interior_votes": {
+            "car": 185
+          },
+          "total": 190,
+          "interior": 185
+        }
+      },
+      {
+        "index": 140,
+        "sequence": "40243",
+        "frame": 775,
+        "track_id": 723,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 178
+          },
+          "interior_votes": {
+            "car": 175
+          },
+          "total": 178,
+          "interior": 175
+        }
+      },
+      {
+        "index": 141,
+        "sequence": "40243",
+        "frame": 783,
+        "track_id": 724,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 188
+          },
+          "interior_votes": {
+            "car": 183
+          },
+          "total": 188,
+          "interior": 183
+        }
+      },
+      {
+        "index": 142,
+        "sequence": "40243",
+        "frame": 799,
+        "track_id": 758,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 138,
+            "truck": 29
+          },
+          "interior_votes": {
+            "car": 138,
+            "truck": 29
+          },
+          "total": 167,
+          "interior": 167
+        }
+      },
+      {
+        "index": 143,
+        "sequence": "40243",
+        "frame": 813,
+        "track_id": 653,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 90,
+            "truck": 13,
+            "bus": 5
+          },
+          "interior_votes": {
+            "car": 87,
+            "truck": 13,
+            "bus": 3
+          },
+          "total": 108,
+          "interior": 103
+        }
+      },
+      {
+        "index": 144,
+        "sequence": "40243",
+        "frame": 815,
+        "track_id": 752,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 37
+          },
+          "interior_votes": {
+            "car": 33
+          },
+          "total": 37,
+          "interior": 33
+        }
+      },
+      {
+        "index": 145,
+        "sequence": "40243",
+        "frame": 825,
+        "track_id": 769,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 182
+          },
+          "interior_votes": {
+            "car": 178
+          },
+          "total": 182,
+          "interior": 178
+        }
+      },
+      {
+        "index": 146,
+        "sequence": "40243",
+        "frame": 827,
+        "track_id": 698,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 100
+          },
+          "interior_votes": {
+            "car": 95
+          },
+          "total": 100,
+          "interior": 95
+        }
+      },
+      {
+        "index": 147,
+        "sequence": "40243",
+        "frame": 837,
+        "track_id": 784,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 158
+          },
+          "interior_votes": {
+            "car": 153
+          },
+          "total": 158,
+          "interior": 153
+        }
+      },
+      {
+        "index": 148,
+        "sequence": "40243",
+        "frame": 839,
+        "track_id": 785,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 139
+          },
+          "interior_votes": {
+            "car": 135
+          },
+          "total": 139,
+          "interior": 135
+        }
+      },
+      {
+        "index": 149,
+        "sequence": "40243",
+        "frame": 849,
+        "track_id": 726,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 89
+          },
+          "interior_votes": {
+            "car": 83
+          },
+          "total": 89,
+          "interior": 83
+        }
+      },
+      {
+        "index": 150,
+        "sequence": "40243",
+        "frame": 858,
+        "track_id": 804,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 180
+          },
+          "interior_votes": {
+            "car": 173
+          },
+          "total": 180,
+          "interior": 173
+        }
+      },
+      {
+        "index": 151,
+        "sequence": "40243",
+        "frame": 860,
+        "track_id": 685,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 143
+          },
+          "interior_votes": {
+            "car": 136
+          },
+          "total": 143,
+          "interior": 136
+        }
+      },
+      {
+        "index": 152,
+        "sequence": "40243",
+        "frame": 864,
+        "track_id": 638,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 194
+          },
+          "interior_votes": {
+            "car": 192
+          },
+          "total": 194,
+          "interior": 192
+        }
+      },
+      {
+        "index": 153,
+        "sequence": "40243",
+        "frame": 868,
+        "track_id": 824,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 184
+          },
+          "interior_votes": {
+            "car": 178
+          },
+          "total": 184,
+          "interior": 178
+        }
+      },
+      {
+        "index": 154,
+        "sequence": "40243",
+        "frame": 880,
+        "track_id": 829,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 146
+          },
+          "interior_votes": {
+            "car": 141
+          },
+          "total": 146,
+          "interior": 141
+        }
+      },
+      {
+        "index": 155,
+        "sequence": "40243",
+        "frame": 890,
+        "track_id": 681,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 175
+          },
+          "interior_votes": {
+            "car": 169
+          },
+          "total": 175,
+          "interior": 169
+        }
+      },
+      {
+        "index": 156,
+        "sequence": "40243",
+        "frame": 890,
+        "track_id": 833,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 219
+          },
+          "interior_votes": {
+            "car": 213
+          },
+          "total": 219,
+          "interior": 213
+        }
+      },
+      {
+        "index": 157,
+        "sequence": "40243",
+        "frame": 895,
+        "track_id": 780,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 100
+          },
+          "interior_votes": {
+            "car": 96
+          },
+          "total": 100,
+          "interior": 96
+        }
+      },
+      {
+        "index": 158,
+        "sequence": "40243",
+        "frame": 902,
+        "track_id": 841,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 200
+          },
+          "interior_votes": {
+            "car": 194
+          },
+          "total": 200,
+          "interior": 194
+        }
+      },
+      {
+        "index": 159,
+        "sequence": "40243",
+        "frame": 915,
+        "track_id": 849,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "bus": 4,
+            "car": 164,
+            "truck": 6
+          },
+          "interior_votes": {
+            "car": 164,
+            "truck": 6
+          },
+          "total": 174,
+          "interior": 170
+        }
+      },
+      {
+        "index": 160,
+        "sequence": "40243",
+        "frame": 921,
+        "track_id": 858,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 208
+          },
+          "interior_votes": {
+            "car": 197
+          },
+          "total": 208,
+          "interior": 197
+        }
+      },
+      {
+        "index": 161,
+        "sequence": "40243",
+        "frame": 922,
+        "track_id": 859,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 164
+          },
+          "interior_votes": {
+            "car": 158
+          },
+          "total": 164,
+          "interior": 158
+        }
+      },
+      {
+        "index": 162,
+        "sequence": "40243",
+        "frame": 943,
+        "track_id": 734,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 180
+          },
+          "interior_votes": {
+            "car": 176
+          },
+          "total": 180,
+          "interior": 176
+        }
+      },
+      {
+        "index": 163,
+        "sequence": "40243",
+        "frame": 948,
+        "track_id": 826,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 108
+          },
+          "interior_votes": {
+            "car": 104
+          },
+          "total": 108,
+          "interior": 104
+        }
+      },
+      {
+        "index": 164,
+        "sequence": "40243",
+        "frame": 954,
+        "track_id": 874,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 187
+          },
+          "interior_votes": {
+            "car": 187
+          },
+          "total": 187,
+          "interior": 187
+        }
+      },
+      {
+        "index": 165,
+        "sequence": "40243",
+        "frame": 966,
+        "track_id": 875,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 200
+          },
+          "interior_votes": {
+            "car": 193
+          },
+          "total": 200,
+          "interior": 193
+        }
+      },
+      {
+        "index": 166,
+        "sequence": "40243",
+        "frame": 967,
+        "track_id": 815,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 140
+          },
+          "interior_votes": {
+            "car": 136
+          },
+          "total": 140,
+          "interior": 136
+        }
+      },
+      {
+        "index": 167,
+        "sequence": "40243",
+        "frame": 972,
+        "track_id": 883,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 234,
+            "truck": 1
+          },
+          "interior_votes": {
+            "car": 228,
+            "truck": 1
+          },
+          "total": 235,
+          "interior": 229
+        }
+      },
+      {
+        "index": 168,
+        "sequence": "40243",
+        "frame": 1002,
+        "track_id": 823,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 169,
+            "truck": 2
+          },
+          "interior_votes": {
+            "car": 166,
+            "truck": 2
+          },
+          "total": 171,
+          "interior": 168
+        }
+      },
+      {
+        "index": 169,
+        "sequence": "40243",
+        "frame": 1009,
+        "track_id": 905,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 217
+          },
+          "interior_votes": {
+            "car": 212
+          },
+          "total": 217,
+          "interior": 212
+        }
+      },
+      {
+        "index": 170,
+        "sequence": "40243",
+        "frame": 1011,
+        "track_id": 908,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 211
+          },
+          "interior_votes": {
+            "car": 201
+          },
+          "total": 211,
+          "interior": 201
+        }
+      },
+      {
+        "index": 171,
+        "sequence": "40243",
+        "frame": 1023,
+        "track_id": 914,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 189
+          },
+          "interior_votes": {
+            "car": 185
+          },
+          "total": 189,
+          "interior": 185
+        }
+      },
+      {
+        "index": 172,
+        "sequence": "40243",
+        "frame": 1057,
+        "track_id": 939,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 215
+          },
+          "interior_votes": {
+            "car": 211
+          },
+          "total": 215,
+          "interior": 211
+        }
+      },
+      {
+        "index": 173,
+        "sequence": "40243",
+        "frame": 1073,
+        "track_id": 943,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 135
+          },
+          "interior_votes": {
+            "car": 128
+          },
+          "total": 135,
+          "interior": 128
+        }
+      },
+      {
+        "index": 174,
+        "sequence": "40243",
+        "frame": 1078,
+        "track_id": 855,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 186
+          },
+          "interior_votes": {
+            "car": 181
+          },
+          "total": 186,
+          "interior": 181
+        }
+      },
+      {
+        "index": 175,
+        "sequence": "40243",
+        "frame": 1080,
+        "track_id": 847,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 202
+          },
+          "interior_votes": {
+            "car": 196
+          },
+          "total": 202,
+          "interior": 196
+        }
+      },
+      {
+        "index": 176,
+        "sequence": "40243",
+        "frame": 1084,
+        "track_id": 950,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 186
+          },
+          "interior_votes": {
+            "car": 182
+          },
+          "total": 186,
+          "interior": 182
+        }
+      },
+      {
+        "index": 177,
+        "sequence": "40243",
+        "frame": 1089,
+        "track_id": 969,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 180,
+            "truck": 5
+          },
+          "interior_votes": {
+            "car": 180,
+            "truck": 5
+          },
+          "total": 185,
+          "interior": 185
+        }
+      },
+      {
+        "index": 178,
+        "sequence": "40243",
+        "frame": 1096,
+        "track_id": 911,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 115
+          },
+          "interior_votes": {
+            "car": 108
+          },
+          "total": 115,
+          "interior": 108
+        }
+      },
+      {
+        "index": 179,
+        "sequence": "40243",
+        "frame": 1100,
+        "track_id": 989,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 167,
+            "truck": 10
+          },
+          "interior_votes": {
+            "car": 165,
+            "truck": 10
+          },
+          "total": 177,
+          "interior": 175
+        }
+      },
+      {
+        "index": 180,
+        "sequence": "40243",
+        "frame": 1108,
+        "track_id": 865,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "van",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 206
+          },
+          "interior_votes": {
+            "car": 202
+          },
+          "total": 206,
+          "interior": 202
+        }
+      },
+      {
+        "index": 181,
+        "sequence": "40243",
+        "frame": 1112,
+        "track_id": 994,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 172
+          },
+          "interior_votes": {
+            "car": 166
+          },
+          "total": 172,
+          "interior": 166
+        }
+      },
+      {
+        "index": 182,
+        "sequence": "40243",
+        "frame": 1114,
+        "track_id": 988,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 177
+          },
+          "interior_votes": {
+            "car": 170
+          },
+          "total": 177,
+          "interior": 170
+        }
+      },
+      {
+        "index": 183,
+        "sequence": "40243",
+        "frame": 1123,
+        "track_id": 902,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 150
+          },
+          "interior_votes": {
+            "car": 146
+          },
+          "total": 150,
+          "interior": 146
+        }
+      },
+      {
+        "index": 184,
+        "sequence": "40243",
+        "frame": 1133,
+        "track_id": 999,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 154,
+            "truck": 1
+          },
+          "interior_votes": {
+            "car": 147,
+            "truck": 1
+          },
+          "total": 155,
+          "interior": 148
+        }
+      },
+      {
+        "index": 185,
+        "sequence": "40243",
+        "frame": 1137,
+        "track_id": 986,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 64,
+            "bus": 1
+          },
+          "interior_votes": {
+            "car": 60
+          },
+          "total": 65,
+          "interior": 60
+        }
+      },
+      {
+        "index": 186,
+        "sequence": "40243",
+        "frame": 1172,
+        "track_id": 912,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 181
+          },
+          "interior_votes": {
+            "car": 175
+          },
+          "total": 181,
+          "interior": 175
+        }
+      },
+      {
+        "index": 187,
+        "sequence": "40243",
+        "frame": 1173,
+        "track_id": 987,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 101
+          },
+          "interior_votes": {
+            "car": 96
+          },
+          "total": 101,
+          "interior": 96
+        }
+      },
+      {
+        "index": 188,
+        "sequence": "40243",
+        "frame": 1177,
+        "track_id": 1025,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 110
+          },
+          "interior_votes": {
+            "car": 105
+          },
+          "total": 110,
+          "interior": 105
+        }
+      },
+      {
+        "index": 189,
+        "sequence": "40243",
+        "frame": 1197,
+        "track_id": 952,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 146
+          },
+          "interior_votes": {
+            "car": 138
+          },
+          "total": 146,
+          "interior": 138
+        }
+      },
+      {
+        "index": 190,
+        "sequence": "40243",
+        "frame": 1203,
+        "track_id": 1058,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 84
+          },
+          "interior_votes": {
+            "car": 78
+          },
+          "total": 84,
+          "interior": 78
+        }
+      },
+      {
+        "index": 191,
+        "sequence": "40243",
+        "frame": 1204,
+        "track_id": 937,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 182
+          },
+          "interior_votes": {
+            "car": 176
+          },
+          "total": 182,
+          "interior": 176
+        }
+      },
+      {
+        "index": 192,
+        "sequence": "40243",
+        "frame": 1207,
+        "track_id": 1060,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 82
+          },
+          "interior_votes": {
+            "car": 71
+          },
+          "total": 82,
+          "interior": 71
+        }
+      },
+      {
+        "index": 193,
+        "sequence": "40243",
+        "frame": 1210,
+        "track_id": 953,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 150
+          },
+          "interior_votes": {
+            "car": 142
+          },
+          "total": 150,
+          "interior": 142
+        }
+      },
+      {
+        "index": 194,
+        "sequence": "40243",
+        "frame": 1231,
+        "track_id": 1115,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 31
+          },
+          "interior_votes": {
+            "car": 26
+          },
+          "total": 31,
+          "interior": 26
+        }
+      },
+      {
+        "index": 195,
+        "sequence": "40243",
+        "frame": 1235,
+        "track_id": 1124,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 52
+          },
+          "interior_votes": {
+            "car": 47
+          },
+          "total": 52,
+          "interior": 47
+        }
+      },
+      {
+        "index": 196,
+        "sequence": "40243",
+        "frame": 1235,
+        "track_id": 1128,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "car",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 50
+          },
+          "interior_votes": {
+            "car": 45
+          },
+          "total": 50,
+          "interior": 45
+        }
+      },
+      {
+        "index": 197,
+        "sequence": "40243",
+        "frame": 1240,
+        "track_id": 938,
+        "before": "bus",
+        "after": "bus",
+        "raw_xml_class": "bus",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "truck": 37,
+            "bus": 190
+          },
+          "interior_votes": {
+            "truck": 37,
+            "bus": 170
+          },
+          "total": 227,
+          "interior": 207
+        }
+      },
+      {
+        "index": 198,
+        "sequence": "40243",
+        "frame": 1242,
+        "track_id": 1122,
+        "before": "car",
+        "after": "car",
+        "raw_xml_class": "?",
+        "changed": false,
+        "history": {
+          "whole_votes": {
+            "car": 31
+          },
+          "interior_votes": {
+            "car": 28
+          },
+          "total": 31,
+          "interior": 28
+        }
+      }
+    ]
+  },
+  "live_worker": {
+    "path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\class-vote-4f85c049\\live-night-nano",
+    "frames": 750,
+    "crossings": 28,
+    "target": {
+      "event_id": "pred:MVI_40962_500_1249:13",
+      "track_id": "13",
+      "frame": 99,
+      "time_s": 3.96,
+      "direction": "Yön 1",
+      "cls": "bus",
+      "raw_class": "bus",
+      "samples": [
+        {
+          "frame": 84,
+          "bbox": [
+            373.3509521484375,
+            11.482512474060059,
+            518.6087036132812,
+            198.92454528808594
+          ]
+        },
+        {
+          "frame": 85,
+          "bbox": [
+            370.1567077636719,
+            13.95386028289795,
+            518.1262817382812,
+            206.77427673339844
+          ]
+        },
+        {
+          "frame": 86,
+          "bbox": [
+            367.9228515625,
+            16.79891014099121,
+            517.0591430664062,
+            212.61448669433594
+          ]
+        },
+        {
+          "frame": 87,
+          "bbox": [
+            362.3026428222656,
+            19.291336059570312,
+            516.0549926757812,
+            222.7126922607422
+          ]
+        },
+        {
+          "frame": 88,
+          "bbox": [
+            357.3788757324219,
+            21.798187255859375,
+            515.2518920898438,
+            231.7584991455078
+          ]
+        },
+        {
+          "frame": 89,
+          "bbox": [
+            354.0842590332031,
+            24.379487991333008,
+            514.3734741210938,
+            238.75950622558594
+          ]
+        },
+        {
+          "frame": 90,
+          "bbox": [
+            348.22430419921875,
+            27.08891487121582,
+            512.5393676757812,
+            247.87034606933594
+          ]
+        },
+        {
+          "frame": 91,
+          "bbox": [
+            344.9457092285156,
+            29.95997428894043,
+            512.0396118164062,
+            256.21240234375
+          ]
+        },
+        {
+          "frame": 92,
+          "bbox": [
+            336.9004211425781,
+            33.74258804321289,
+            509.1809997558594,
+            268.0784912109375
+          ]
+        },
+        {
+          "frame": 93,
+          "bbox": [
+            331.31402587890625,
+            37.38024139404297,
+            508.2779846191406,
+            279.4145812988281
+          ]
+        },
+        {
+          "frame": 94,
+          "bbox": [
+            324.8024597167969,
+            42.125450134277344,
+            506.23187255859375,
+            291.12371826171875
+          ]
+        },
+        {
+          "frame": 95,
+          "bbox": [
+            316.8264465332031,
+            46.4086799621582,
+            503.71563720703125,
+            303.5743408203125
+          ]
+        },
+        {
+          "frame": 96,
+          "bbox": [
+            309.3395690917969,
+            50.05656433105469,
+            502.6593322753906,
+            317.2518005371094
+          ]
+        },
+        {
+          "frame": 97,
+          "bbox": [
+            298.66131591796875,
+            54.38408660888672,
+            499.9187316894531,
+            333.5373229980469
+          ]
+        },
+        {
+          "frame": 98,
+          "bbox": [
+            292.4562683105469,
+            58.181888580322266,
+            500.95294189453125,
+            349.4187316894531
+          ]
+        },
+        {
+          "frame": 99,
+          "bbox": [
+            283.0931396484375,
+            62.138126373291016,
+            500.1717834472656,
+            367.26129150390625
+          ]
+        },
+        {
+          "frame": 100,
+          "bbox": [
+            272.7691345214844,
+            64.39959716796875,
+            500.1570739746094,
+            386.53045654296875
+          ]
+        },
+        {
+          "frame": 101,
+          "bbox": [
+            259.64605712890625,
+            68.82270812988281,
+            494.9237060546875,
+            402.767333984375
+          ]
+        },
+        {
+          "frame": 102,
+          "bbox": [
+            253.70608520507812,
+            75.47480010986328,
+            495.6437072753906,
+            421.3817443847656
+          ]
+        },
+        {
+          "frame": 103,
+          "bbox": [
+            244.4873046875,
+            82.79782104492188,
+            495.63671875,
+            444.46063232421875
+          ]
+        },
+        {
+          "frame": 104,
+          "bbox": [
+            224.02337646484375,
+            89.23533630371094,
+            487.2483825683594,
+            467.2225646972656
+          ]
+        },
+        {
+          "frame": 105,
+          "bbox": [
+            205.68934631347656,
+            95.38556671142578,
+            483.1554260253906,
+            493.74853515625
+          ]
+        },
+        {
+          "frame": 106,
+          "bbox": [
+            187.15916442871094,
+            102.10848236083984,
+            479.8928527832031,
+            522.3171997070312
+          ]
+        }
+      ]
+    }
+  },
+  "tests": {
+    "passed": 451,
+    "skipped": 1,
+    "deselected": 1,
+    "seconds": 38.08,
+    "coverage_percent": 91.48694665153235
+  },
+  "review": {
+    "important": 1,
+    "fixed": "vote uses first FrameResult dimensions; mismatch regression RED-GREEN",
+    "rereview": false
+  },
+  "source_hashes": {
+    "src\\visionflow\\pipeline.py": "4c99fd2488f3041835631a36809dfb8ce3696748e806762751c31adb0875723f",
+    "src\\visionflow\\suspicion.py": "329cf45dc8dca88f811941467252856c06c70efb1645c71937d0fbceac840b75",
+    "tests\\test_class_voting.py": "af40a64f9b2623d0e61904c27480d94132f4006f0307f06840d1afdbb4c050c0",
+    "tests\\fixtures\\class_vote_regressions.json": "1be0960c545538b58bcd7099e5341885bea00a12bd07f0c1e0560237e7662b40"
+  },
+  "remaining": [
+    "duplicate physical identity and overlapping detections",
+    "old bus344 and other class mistakes",
+    "independent five-class acceptance",
+    "restart application and new analysis"
+  ]
+}
