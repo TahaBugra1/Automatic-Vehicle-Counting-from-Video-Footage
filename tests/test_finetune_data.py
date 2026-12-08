@@ -13,7 +13,9 @@ def valid_manifest(tmp_path):
     frames = []
     for i, split in enumerate(["train", "train", "val"]):
         name = f"image{i}.jpg"
-        cv2.imwrite(str(tmp_path / name), np.full((100, 100, 3), i * 50, np.uint8))
+        ok, image = cv2.imencode(".jpg", np.full((100, 100, 3), i * 50, np.uint8))
+        assert ok
+        (tmp_path / name).write_bytes(image.tobytes())
         anns = []
         for cls_index, cls in enumerate(["car", "bus", "truck", "motorcycle", "bicycle"]):
             for j in range(10):
@@ -148,14 +150,14 @@ def test_ready_export_uses_exact_class_ids_and_normalized_boxes(tmp_path):
     target = tmp_path.parent / (tmp_path.name + "-export")
     exported = export_yolo(data, tmp_path, target)
     assert exported == target / "data.yaml"
-    rows = (target / "labels/train/frame0.txt").read_text().splitlines()
+    rows = (target / "labels/train/frame0.txt").read_text(encoding="utf-8").splitlines()
     assert rows[0] == "0 0.02500000 0.02500000 0.05000000 0.05000000"
     assert rows[10].startswith("1 ")
     assert rows[20].startswith("2 ")
     assert rows[30].startswith("3 ")
     assert rows[40].startswith("4 ")
-    assert "motorcycle" in exported.read_text()
-    assert json.loads((target / "export.json").read_text())["ready"]
+    assert "motorcycle" in exported.read_text(encoding="utf-8")
+    assert json.loads((target / "export.json").read_text(encoding="utf-8"))["ready"]
 
 
 def test_export_cannot_overwrite_source_or_existing_output(tmp_path):

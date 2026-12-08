@@ -1,3 +1,5 @@
+> 8 Aralık uygulama kaydı: 8 klip × 2 model / 11.716 kare tamamlandı. Kanıt: [ilk ölçüm raporu](docs/reports/2026-12-08-deadline-baseline.md). Nihai holdout, insan onaylı hata ayrımı ve beş sınıflı kabul bekliyor. İlk hazırlık/çıkarım çakıştığı için kontrollü tek uçtan uca süre ölçümü ayrıca açık kaldı.
+
 # VisionFlow — 10 Aralık 2026 Teslim Planı
 
 > Uygulama yöntemi: `superpowers:executing-plans`; işler aşağıdaki sırayla, mevcut çalışma dizininde yürütülür. Ajan commit/branch/push yapmaz. Bu dosya yeni teslim planıdır; [eski yol haritası](docs/PLAN.md) tarihsel bağlamdır.
@@ -62,15 +64,15 @@ Bütün saatler Türkiye saatidir. Kullanıcının yaklaşık 1,5 günlük büt�
 **Dosyalar:** Mevcut eval/dataset.py, eval/experiments.py, eval/evaluate.py, eval/pilot_camera_groups.json ve model_registry.py okunur. Deney dosyaları repo dışında oluşturulur.
 **Üretilen sözleşme:** `selection.json`: klip ID, kaynak dizi, frame_start/frame_end, kaynak FPS, kamera grubu, dev/holdout rolü, raw kaynak SHA256, çıktı klip SHA256, model SHA256, çizgi ve seçim gerekçesi.
 
-- [ ] Mevcut kullanıcı JSON'larını değiştirmeden deney klasörüne kopyala; tarayıcıdaki ilerlemeyi kayıp/bitmiş varsayma. Eski JSON yedeği yoksa kullanıcıdan yalnız o yedeği iste.
-- [ ] Yerel yolo11n/yolo11s ağırlıklarını SHA256 ile doğrula. Küçük ağırlığın sadece repo kökünde bulunması nedeniyle otomatik kayıt yolu eksikse yerel deney kayıt dosyasına açık eşleme yap; indirme tetikleme.
-- [ ] Başlangıç ayarlarını dondur: imgsz=640, confidence=0.25, aynı ByteTrack/sayım mantığı; ilk taramada her kombinasyon bir kez.
-- [ ] Kaynak görüntüden, model sonucu görülmeden 8 geliştirme klibi seç: her biri 20–40 saniye, en az 3 sahne grubu; yoğun/seyrek trafik, örtüşme, uzak nesneler, kamyon/otobüs ve iki tekerli örnekleri kapsasın. Aynı kameranın klipleri bağımsız örnek gibi sayılmasın.
+- [x] Mevcut kullanıcı JSON'larını değiştirmeden deney klasörüne kopyala; tarayıcıdaki ilerlemeyi kayıp/bitmiş varsayma. Eski JSON yedeği yoksa kullanıcıdan yalnız o yedeği iste.
+- [x] Yerel yolo11n/yolo11s ağırlıklarını SHA256 ile doğrula. Küçük ağırlığın sadece repo kökünde bulunması nedeniyle otomatik kayıt yolu eksikse yerel deney kayıt dosyasına açık eşleme yap; indirme tetikleme.
+- [x] Başlangıç ayarlarını dondur: imgsz=640, confidence=0.25, aynı ByteTrack/sayım mantığı; ilk taramada her kombinasyon bir kez.
+- [x] Kaynak görüntüden, model sonucu görülmeden 8 geliştirme klibi seç: her biri 20–40 saniye, en az 3 sahne grubu; yoğun/seyrek trafik, örtüşme, uzak nesneler, kamyon/otobüs ve iki tekerli örnekleri kapsasın. Aynı kameranın klipleri bağımsız örnek gibi sayılmasın.
 - [ ] Önceki sorunlu MVI_39931/MVI_40243 ve otobüs/kamyon kontrolünü ayrıca regresyon grubu olarak işaretle; yeni kabul kanıtı diye sunma.
 - [ ] Model seçimine sokulmayacak en az 2 ayrı sahneden kısa son kontrol klibi ayır. Grup bağımsızlığı doğrulanamıyorsa bunu yaz; iki klip tek başına resmî üç kamera kabul koşulunu karşılamaz.
-- [ ] Klip başlangıç/kaynak kare dönüşümünü açık tut: source_frame = frame_start + clip_frame. JSON zamanları clip_frame/FPS; karışık başlangıç ofsetleri kabul edilmez.
+- [x] Klip başlangıç/kaynak kare dönüşümünü açık tut: source_frame = frame_start + clip_frame. JSON zamanları clip_frame/FPS; karışık başlangıç ofsetleri kabul edilmez.
 - [ ] Çizgileri temiz görüntüde seç; mümkünse XML ignored-region'larını kesmesin. Kesiyorsa beş sınıflı sayısal doğruluk iddiası kurmadan bu alanı elle doğrula.
-- [ ] Çıktılar için `%LOCALAPPDATA%/visionflow/experiments/deadline-20261208/` kullan. Kaynak ve deney klasörleri çakışmasın.
+- [x] Çıktılar için `%LOCALAPPDATA%/visionflow/experiments/deadline-20261208/` kullan. Kaynak ve deney klasörleri çakışmasın.
 
 **Bitti sayılması:** Seçim tablosu, ayrılmış roller, geçerli kaynaklar ve iki gerçek modelin yerel yükleme kontrolü var.
 
@@ -81,13 +83,13 @@ Bütün saatler Türkiye saatidir. Kullanıcının yaklaşık 1,5 günlük büt�
 **Kanıt:** Her model/klip için metadata.json, tracks.jsonl, events.jsonl, raw inceleme kareleri, elapsed_s ve summary.json.
 
 - [ ] Önce iki klipte yükleme + video hazırlama + çıkarım + çıktı dahil toplam süreyi ölç.
-- [ ] Bu ölçümden toplam çalışma süresini tahmin et. İşlem FPS'i ile kaynak videonun FPS'ini ayrı yaz.
-- [ ] CPU bütçesi uygunsa 8 klip × 2 model koşusunu tamamla. Değilse önce 6 klip × 2 model, sonra bilgi kazandıran 2 klip; eksik koşular raporda görünür.
+- [x] Bu ölçümden toplam çalışma süresini tahmin et. İşlem FPS'i ile kaynak videonun FPS'ini ayrı yaz.
+- [x] CPU bütçesi uygunsa 8 klip × 2 model koşusunu tamamla. Değilse önce 6 klip × 2 model, sonra bilgi kazandıran 2 klip; eksik koşular raporda görünür.
 - [ ] GPU denemesi ancak ayrı ortamda, mevcut .venv'yi bozmadan ve en fazla 45–60 dakikalık bütçeyle düşünülebilir. Uyumluluk resmî paket kaynaklarından doğrulanır; süre aşılırsa CPU planıyla devam edilir. GPU teslim önkoşulu değildir.
-- [ ] Büyük model/1280 çözünürlük/tam 60 dizi taramasını ilk koşuya ekleme. İki aday çok yakınsa yalnız zor örneklerde 960 çözünürlük dene.
-- [ ] Aynı iz/geçiş dosyalarından inceleme çıktıları üret; sadece grafik değişti diye modeli tekrar çalıştırma.
-- [ ] Ham YOLO predict kutuları ile takipli kutuları ayır: TrackSource kimliksiz kutuları filtreler. Takip çıktısındaki eksiklik tek başına dedektör hatası sayılamaz; şüpheli anlarda temiz karede predict kontrolü yap.
-- [ ] Otomatik raporda insan referansı olmayan sınıfa doğruluk yüzdesi yazma. İki tekerliler için aday sayısı, kararsızlık ve inceleme ihtiyacı raporlanabilir.
+- [x] Büyük model/1280 çözünürlük/tam 60 dizi taramasını ilk koşuya ekleme. İki aday çok yakınsa yalnız zor örneklerde 960 çözünürlük dene.
+- [x] Aynı iz/geçiş dosyalarından inceleme çıktıları üret; sadece grafik değişti diye modeli tekrar çalıştırma.
+- [x] Ham YOLO predict kutuları ile takipli kutuları ayır: TrackSource kimliksiz kutuları filtreler. Takip çıktısındaki eksiklik tek başına dedektör hatası sayılamaz; şüpheli anlarda temiz karede predict kontrolü yap.
+- [x] Otomatik raporda insan referansı olmayan sınıfa doğruluk yüzdesi yazma. İki tekerliler için aday sayısı, kararsızlık ve inceleme ihtiyacı raporlanabilir.
 
 **Yardımcı kod yazılırsa RED→GREEN testleri:** Kaynak ofseti 100 olan klibin 10. karesi source_frame110 olmalı; iki model aynı seçim/çizgiyi tüketmeli; bozuk ikinci klip hata satırı üretirken birinci kaybolmamalı; aynı kaynak/model/ayar karmasıyla inceleme tekrarında çıkarım tekrarlanmamalı.
 

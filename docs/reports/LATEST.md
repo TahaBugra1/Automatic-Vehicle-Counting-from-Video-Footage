@@ -1,12 +1,14 @@
-# Task report: Teslim planı (Codex, 2026-12-08)
-Goal: Kullanıcının yaklaşık1,5günlük süresini somut takvim ve önceliklere çevirmek.
-Deadline: Kullanıcı doğruladı:10Aralık2026 09.15 Türkiye saati.
-Changed: Kök PLAN.md; docs/PLAN.md yönlendirmesi; STATUS.md.
-Schedule:9Aralık16.00 aday dondurma,21.00 paket hazır;10Aralık08.15 son kontrol.
-Approach:Önce mevcut n/s başlangıç ölçümü, sonra hata ayrıştırma ve en çok1–2 etkili düzeltme. Fine-tuning/GPU/geniş etiketleme zorunlu değil.
-Acceptance:Beş sınıf ve mevcut eşikler korunur. Eksik veri INCOMPLETE; bağımsız doğruluk garantisi verilmedi.
-Checks:UTF-8 yeniden okuma, yerel Markdown bağlantıları, takvim/checkbox/kod blokları ve git diff --check.
-Tests:Kod değişmediğinden yeniden çalıştırılmadı; önceki429test sonucu bu görevin yeni testi değildir.
-Not done:Plan uygulaması, gerçek model koşusu, arayüz değişikliği veya eğitim yapılmadı.
-Next suggested task:PLAN.md Görev1 envanteri ve iki kliplik gerçek model/süre ölçümü.
-Proposed commit message: docs: plan five-class validation and December10 delivery
+İlk ölçümü tamamladım: **8 video, 2 model, 16 koşu ve 11.716 karelik işlem**.
+
+İki önemli bulgu var:
+
+- Nano model bir otobüsü geçiş anında doğru tanıyor, fakat son sınıf oylaması onu otomobile çeviriyor.
+- Small modelde aynı araç için iki ayrı kimlikle sayım şüphesi var; ham YOLO da o bölgede birden fazla kutu üretiyor.
+
+Deney yardımcısı ve Windows test düzeltmeleri hazır. **438 test geçti; kapsam %91,48.** Fine-tuning yapılmadı; beş sınıflı genel doğruluk henüz kanıtlanmadı.
+
+**Sıradaki adım:** Bu iki sorunu hedefli inceleyip regresyon testleriyle düzeltmek; mevcut modeli şimdilik korumak.
+
+[Ölçüm raporu](C:/Users/tahab/OneDrive/Masaüstü/Projects/Automatic-Vehicle-Counting-from-Video-Footage/docs/reports/2026-12-08-deadline-baseline.md)
+
+Önerilen commit: `feat(eval): add reproducible deadline baseline comparison`

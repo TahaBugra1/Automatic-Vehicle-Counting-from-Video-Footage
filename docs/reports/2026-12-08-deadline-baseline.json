@@ -1,0 +1,5121 @@
+{
+  "date": "2026-12-08",
+  "scope": "development_diagnostic",
+  "acceptance": "INCOMPLETE",
+  "experiment_root": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e",
+  "summary": {
+    "schema_version": 1,
+    "status": "DIAGNOSTIC",
+    "created_epoch": 1796748153.1956325,
+    "batch_wall_s": 684.9590001999895,
+    "selection_sha256": "bd0a43e9ca21e57f24fc0691043afb285653ec4e4a20008d6cbfc2a13377c418",
+    "settings": {
+      "confidence": 0.25,
+      "imgsz": 640
+    },
+    "code_hash": "3a7911862cbafe8235fc46fa45530deb7e2ecfc9bf51733ddb950a6312b5d2ae",
+    "five_class_accuracy": null,
+    "runs": [
+      {
+        "clip_id": "MVI_20011_0_663",
+        "source_id": "MVI_20011",
+        "model_id": "yolo11n",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11n\\MVI_20011_0_663\\36b146c763a4d0e1d2e6af7cb8dc2b6f8c4ba0c802aa225c95191ba0c0fc119e",
+        "cached": true,
+        "identity": "36b146c763a4d0e1d2e6af7cb8dc2b6f8c4ba0c802aa225c95191ba0c0fc119e",
+        "worker_wall_s": 46.20074929999828,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 38.63681050000014,
+        "frames": 664,
+        "source_fps": 25,
+        "pipeline_fps": 17.185683585346613,
+        "predicted_crossings": 25,
+        "raw_xml_crossings": 26,
+        "count_difference_diagnostic_only": -1,
+        "by_class": {
+          "car": 24,
+          "bus": 0,
+          "truck": 1,
+          "motorcycle": 0,
+          "bicycle": 0
+        },
+        "tracked_ids": 120,
+        "class_switch_track_ids": [
+          "7",
+          "9",
+          "13",
+          "17",
+          "18",
+          "32",
+          "70",
+          "179",
+          "203",
+          "214",
+          "228",
+          "338",
+          "411",
+          "452",
+          "491",
+          "513",
+          "517",
+          "550",
+          "580",
+          "590",
+          "613",
+          "617",
+          "700",
+          "714",
+          "723",
+          "727",
+          "822"
+        ],
+        "vote_overrode_crossing_ids": [
+          "203",
+          "550"
+        ],
+        "spatially_matched_xml_crossings": 24,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [
+          "pred:MVI_20011_0_663:19"
+        ],
+        "unmatched_reference_ids": [
+          "gt:MVI_20011_0_663:45",
+          "gt:MVI_20011_0_663:7"
+        ],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_20011_0_663:12",
+            "reference_id": "gt:MVI_20011_0_663:5",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 130,
+            "source_frame": 130
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:122",
+            "reference_id": "gt:MVI_20011_0_663:9",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 179,
+            "source_frame": 179
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:145",
+            "reference_id": "gt:MVI_20011_0_663:16",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 238,
+            "source_frame": 238
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:160",
+            "reference_id": "gt:MVI_20011_0_663:15",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 222,
+            "source_frame": 222
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:166",
+            "reference_id": "gt:MVI_20011_0_663:14",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 221,
+            "source_frame": 221
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:192",
+            "reference_id": "gt:MVI_20011_0_663:10",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 147,
+            "source_frame": 147
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:2",
+            "reference_id": "gt:MVI_20011_0_663:2",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 51,
+            "source_frame": 51
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:203",
+            "reference_id": "gt:MVI_20011_0_663:18",
+            "raw_xml_class": "others",
+            "predicted_class": "truck",
+            "frame": 278,
+            "source_frame": 278
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:218",
+            "reference_id": "gt:MVI_20011_0_663:19",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 251,
+            "source_frame": 251
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:286",
+            "reference_id": "gt:MVI_20011_0_663:21",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 306,
+            "source_frame": 306
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:294",
+            "reference_id": "gt:MVI_20011_0_663:23",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 365,
+            "source_frame": 365
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:3",
+            "reference_id": "gt:MVI_20011_0_663:3",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 84,
+            "source_frame": 84
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:321",
+            "reference_id": "gt:MVI_20011_0_663:27",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 402,
+            "source_frame": 402
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:335",
+            "reference_id": "gt:MVI_20011_0_663:22",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 389,
+            "source_frame": 389
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:363",
+            "reference_id": "gt:MVI_20011_0_663:24",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 330,
+            "source_frame": 330
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:394",
+            "reference_id": "gt:MVI_20011_0_663:26",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 425,
+            "source_frame": 425
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:4",
+            "reference_id": "gt:MVI_20011_0_663:4",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 112,
+            "source_frame": 112
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:436",
+            "reference_id": "gt:MVI_20011_0_663:30",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 487,
+            "source_frame": 487
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:516",
+            "reference_id": "gt:MVI_20011_0_663:36",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 525,
+            "source_frame": 525
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:550",
+            "reference_id": "gt:MVI_20011_0_663:39",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 564,
+            "source_frame": 564
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:563",
+            "reference_id": "gt:MVI_20011_0_663:33",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 541,
+            "source_frame": 541
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:572",
+            "reference_id": "gt:MVI_20011_0_663:35",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 560,
+            "source_frame": 560
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:634",
+            "reference_id": "gt:MVI_20011_0_663:42",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 614,
+            "source_frame": 614
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:89",
+            "reference_id": "gt:MVI_20011_0_663:8",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 135,
+            "source_frame": 135
+          }
+        ],
+        "line_intersects_ignored_regions": 1,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_20011_0_663",
+        "source_id": "MVI_20011",
+        "model_id": "yolo11s",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11s\\MVI_20011_0_663\\d0e18737efd9435900aec035721489e5b5c3488b3e2a384dd4399a8c514a71e6",
+        "cached": true,
+        "identity": "d0e18737efd9435900aec035721489e5b5c3488b3e2a384dd4399a8c514a71e6",
+        "worker_wall_s": 65.63790690001042,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 59.962839100000565,
+        "frames": 664,
+        "source_fps": 25,
+        "pipeline_fps": 11.073525035941698,
+        "predicted_crossings": 29,
+        "raw_xml_crossings": 26,
+        "count_difference_diagnostic_only": 3,
+        "by_class": {
+          "car": 26,
+          "bus": 0,
+          "truck": 1,
+          "motorcycle": 2,
+          "bicycle": 0
+        },
+        "tracked_ids": 107,
+        "class_switch_track_ids": [
+          "4",
+          "28",
+          "64",
+          "89",
+          "113",
+          "147",
+          "178",
+          "241",
+          "242",
+          "294",
+          "312",
+          "337",
+          "388",
+          "415",
+          "417",
+          "423",
+          "440",
+          "473",
+          "484",
+          "509"
+        ],
+        "vote_overrode_crossing_ids": [],
+        "spatially_matched_xml_crossings": 26,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [
+          "pred:MVI_20011_0_663:2",
+          "pred:MVI_20011_0_663:28",
+          "pred:MVI_20011_0_663:64"
+        ],
+        "unmatched_reference_ids": [],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_20011_0_663:109",
+            "reference_id": "gt:MVI_20011_0_663:15",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 222,
+            "source_frame": 222
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:143",
+            "reference_id": "gt:MVI_20011_0_663:19",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 251,
+            "source_frame": 251
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:15",
+            "reference_id": "gt:MVI_20011_0_663:5",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 130,
+            "source_frame": 130
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:159",
+            "reference_id": "gt:MVI_20011_0_663:10",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 147,
+            "source_frame": 147
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:178",
+            "reference_id": "gt:MVI_20011_0_663:18",
+            "raw_xml_class": "others",
+            "predicted_class": "truck",
+            "frame": 278,
+            "source_frame": 278
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:207",
+            "reference_id": "gt:MVI_20011_0_663:22",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 389,
+            "source_frame": 389
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:21",
+            "reference_id": "gt:MVI_20011_0_663:9",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 179,
+            "source_frame": 179
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:211",
+            "reference_id": "gt:MVI_20011_0_663:21",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 306,
+            "source_frame": 306
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:225",
+            "reference_id": "gt:MVI_20011_0_663:23",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 365,
+            "source_frame": 365
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:233",
+            "reference_id": "gt:MVI_20011_0_663:27",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 402,
+            "source_frame": 402
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:234",
+            "reference_id": "gt:MVI_20011_0_663:24",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 330,
+            "source_frame": 330
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:258",
+            "reference_id": "gt:MVI_20011_0_663:30",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 487,
+            "source_frame": 487
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:267",
+            "reference_id": "gt:MVI_20011_0_663:26",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 425,
+            "source_frame": 425
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:3",
+            "reference_id": "gt:MVI_20011_0_663:2",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 51,
+            "source_frame": 51
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:331",
+            "reference_id": "gt:MVI_20011_0_663:33",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 541,
+            "source_frame": 541
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:337",
+            "reference_id": "gt:MVI_20011_0_663:39",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 564,
+            "source_frame": 564
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:345",
+            "reference_id": "gt:MVI_20011_0_663:35",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 560,
+            "source_frame": 560
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:362",
+            "reference_id": "gt:MVI_20011_0_663:36",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 525,
+            "source_frame": 525
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:387",
+            "reference_id": "gt:MVI_20011_0_663:45",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 663,
+            "source_frame": 663
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:414",
+            "reference_id": "gt:MVI_20011_0_663:42",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 614,
+            "source_frame": 614
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:5",
+            "reference_id": "gt:MVI_20011_0_663:3",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 84,
+            "source_frame": 84
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:7",
+            "reference_id": "gt:MVI_20011_0_663:7",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 2,
+            "source_frame": 2
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:77",
+            "reference_id": "gt:MVI_20011_0_663:8",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 135,
+            "source_frame": 135
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:78",
+            "reference_id": "gt:MVI_20011_0_663:16",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 238,
+            "source_frame": 238
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:8",
+            "reference_id": "gt:MVI_20011_0_663:4",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 112,
+            "source_frame": 112
+          },
+          {
+            "prediction_id": "pred:MVI_20011_0_663:98",
+            "reference_id": "gt:MVI_20011_0_663:14",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 221,
+            "source_frame": 221
+          }
+        ],
+        "line_intersects_ignored_regions": 1,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_39931_500_1249",
+        "source_id": "MVI_39931",
+        "model_id": "yolo11n",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11n\\MVI_39931_500_1249\\74bae3302a77eebfad962fc4534776b87f3deb9d02048263d817050c77118f9f",
+        "cached": true,
+        "identity": "74bae3302a77eebfad962fc4534776b87f3deb9d02048263d817050c77118f9f",
+        "worker_wall_s": 40.64900879999914,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 35.556475000004866,
+        "frames": 750,
+        "source_fps": 25,
+        "pipeline_fps": 21.093204542910886,
+        "predicted_crossings": 11,
+        "raw_xml_crossings": 5,
+        "count_difference_diagnostic_only": 6,
+        "by_class": {
+          "car": 5,
+          "bus": 0,
+          "truck": 0,
+          "motorcycle": 5,
+          "bicycle": 1
+        },
+        "tracked_ids": 49,
+        "class_switch_track_ids": [
+          "4",
+          "122",
+          "139",
+          "153",
+          "172",
+          "329"
+        ],
+        "vote_overrode_crossing_ids": [],
+        "spatially_matched_xml_crossings": 5,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [
+          "pred:MVI_39931_500_1249:122",
+          "pred:MVI_39931_500_1249:139",
+          "pred:MVI_39931_500_1249:164",
+          "pred:MVI_39931_500_1249:172",
+          "pred:MVI_39931_500_1249:329",
+          "pred:MVI_39931_500_1249:451"
+        ],
+        "unmatched_reference_ids": [],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_39931_500_1249:2",
+            "reference_id": "gt:MVI_39931_500_1249:20",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 161,
+            "source_frame": 661
+          },
+          {
+            "prediction_id": "pred:MVI_39931_500_1249:203",
+            "reference_id": "gt:MVI_39931_500_1249:22",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 469,
+            "source_frame": 969
+          },
+          {
+            "prediction_id": "pred:MVI_39931_500_1249:313",
+            "reference_id": "gt:MVI_39931_500_1249:23",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 566,
+            "source_frame": 1066
+          },
+          {
+            "prediction_id": "pred:MVI_39931_500_1249:327",
+            "reference_id": "gt:MVI_39931_500_1249:24",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 617,
+            "source_frame": 1117
+          },
+          {
+            "prediction_id": "pred:MVI_39931_500_1249:406",
+            "reference_id": "gt:MVI_39931_500_1249:26",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 731,
+            "source_frame": 1231
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_39931_500_1249",
+        "source_id": "MVI_39931",
+        "model_id": "yolo11s",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11s\\MVI_39931_500_1249\\26050afbc725a63d59b0b9c334c6a84fe4cfc51195c9402f3930379180f0c728",
+        "cached": true,
+        "identity": "26050afbc725a63d59b0b9c334c6a84fe4cfc51195c9402f3930379180f0c728",
+        "worker_wall_s": 68.46062820000225,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 63.6388072000118,
+        "frames": 750,
+        "source_fps": 25,
+        "pipeline_fps": 11.785261745129958,
+        "predicted_crossings": 10,
+        "raw_xml_crossings": 5,
+        "count_difference_diagnostic_only": 5,
+        "by_class": {
+          "car": 5,
+          "bus": 0,
+          "truck": 0,
+          "motorcycle": 4,
+          "bicycle": 1
+        },
+        "tracked_ids": 61,
+        "class_switch_track_ids": [
+          "1",
+          "92",
+          "111",
+          "129",
+          "331",
+          "370"
+        ],
+        "vote_overrode_crossing_ids": [],
+        "spatially_matched_xml_crossings": 5,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [
+          "pred:MVI_39931_500_1249:101",
+          "pred:MVI_39931_500_1249:102",
+          "pred:MVI_39931_500_1249:128",
+          "pred:MVI_39931_500_1249:129",
+          "pred:MVI_39931_500_1249:255"
+        ],
+        "unmatched_reference_ids": [],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_39931_500_1249:139",
+            "reference_id": "gt:MVI_39931_500_1249:22",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 469,
+            "source_frame": 969
+          },
+          {
+            "prediction_id": "pred:MVI_39931_500_1249:221",
+            "reference_id": "gt:MVI_39931_500_1249:24",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 617,
+            "source_frame": 1117
+          },
+          {
+            "prediction_id": "pred:MVI_39931_500_1249:226",
+            "reference_id": "gt:MVI_39931_500_1249:23",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 566,
+            "source_frame": 1066
+          },
+          {
+            "prediction_id": "pred:MVI_39931_500_1249:3",
+            "reference_id": "gt:MVI_39931_500_1249:20",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 160,
+            "source_frame": 660
+          },
+          {
+            "prediction_id": "pred:MVI_39931_500_1249:315",
+            "reference_id": "gt:MVI_39931_500_1249:26",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 731,
+            "source_frame": 1231
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_20052_0_693",
+        "source_id": "MVI_20052",
+        "model_id": "yolo11n",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11n\\MVI_20052_0_693\\f84a4bc991c74381d03dbf4f34b64afa73bd3eadaf1b8f790fd8a9a7458cb4b9",
+        "cached": false,
+        "identity": "f84a4bc991c74381d03dbf4f34b64afa73bd3eadaf1b8f790fd8a9a7458cb4b9",
+        "worker_wall_s": 41.56379210000159,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 35.88391980000597,
+        "frames": 694,
+        "source_fps": 25,
+        "pipeline_fps": 19.340139089260937,
+        "predicted_crossings": 27,
+        "raw_xml_crossings": 27,
+        "count_difference_diagnostic_only": 0,
+        "by_class": {
+          "car": 26,
+          "bus": 0,
+          "truck": 1,
+          "motorcycle": 0,
+          "bicycle": 0
+        },
+        "tracked_ids": 101,
+        "class_switch_track_ids": [
+          "4",
+          "5",
+          "12",
+          "17",
+          "111",
+          "113",
+          "270",
+          "286",
+          "333",
+          "364",
+          "396",
+          "397",
+          "405",
+          "487",
+          "600",
+          "633",
+          "676",
+          "706",
+          "757"
+        ],
+        "vote_overrode_crossing_ids": [
+          "12",
+          "396"
+        ],
+        "spatially_matched_xml_crossings": 27,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [],
+        "unmatched_reference_ids": [],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_20052_0_693:1",
+            "reference_id": "gt:MVI_20052_0_693:1",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 27,
+            "source_frame": 27
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:111",
+            "reference_id": "gt:MVI_20052_0_693:15",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 219,
+            "source_frame": 219
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:12",
+            "reference_id": "gt:MVI_20052_0_693:5",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 88,
+            "source_frame": 88
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:130",
+            "reference_id": "gt:MVI_20052_0_693:8",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 285,
+            "source_frame": 285
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:14",
+            "reference_id": "gt:MVI_20052_0_693:7",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 166,
+            "source_frame": 166
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:144",
+            "reference_id": "gt:MVI_20052_0_693:19",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 106,
+            "source_frame": 106
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:15",
+            "reference_id": "gt:MVI_20052_0_693:6",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 111,
+            "source_frame": 111
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:164",
+            "reference_id": "gt:MVI_20052_0_693:21",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 315,
+            "source_frame": 315
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:188",
+            "reference_id": "gt:MVI_20052_0_693:17",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 235,
+            "source_frame": 235
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:236",
+            "reference_id": "gt:MVI_20052_0_693:24",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 416,
+            "source_frame": 416
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:3",
+            "reference_id": "gt:MVI_20052_0_693:2",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 53,
+            "source_frame": 53
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:331",
+            "reference_id": "gt:MVI_20052_0_693:20",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 373,
+            "source_frame": 373
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:364",
+            "reference_id": "gt:MVI_20052_0_693:26",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 233,
+            "source_frame": 233
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:367",
+            "reference_id": "gt:MVI_20052_0_693:27",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 396,
+            "source_frame": 396
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:379",
+            "reference_id": "gt:MVI_20052_0_693:23",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 363,
+            "source_frame": 363
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:396",
+            "reference_id": "gt:MVI_20052_0_693:28",
+            "raw_xml_class": "van",
+            "predicted_class": "truck",
+            "frame": 462,
+            "source_frame": 462
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:415",
+            "reference_id": "gt:MVI_20052_0_693:32",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 290,
+            "source_frame": 290
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:432",
+            "reference_id": "gt:MVI_20052_0_693:39",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 595,
+            "source_frame": 595
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:445",
+            "reference_id": "gt:MVI_20052_0_693:34",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 502,
+            "source_frame": 502
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:500",
+            "reference_id": "gt:MVI_20052_0_693:30",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 676,
+            "source_frame": 676
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:505",
+            "reference_id": "gt:MVI_20052_0_693:37",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 589,
+            "source_frame": 589
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:588",
+            "reference_id": "gt:MVI_20052_0_693:38",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 558,
+            "source_frame": 558
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:6",
+            "reference_id": "gt:MVI_20052_0_693:3",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 71,
+            "source_frame": 71
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:625",
+            "reference_id": "gt:MVI_20052_0_693:41",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 504,
+            "source_frame": 504
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:67",
+            "reference_id": "gt:MVI_20052_0_693:16",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 50,
+            "source_frame": 50
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:706",
+            "reference_id": "gt:MVI_20052_0_693:42",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 635,
+            "source_frame": 635
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:90",
+            "reference_id": "gt:MVI_20052_0_693:14",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 145,
+            "source_frame": 145
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_20052_0_693",
+        "source_id": "MVI_20052",
+        "model_id": "yolo11s",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11s\\MVI_20052_0_693\\2ef9d66736950a691f3cc7fee12c49ddcd82fae4095de3a49214a9d76fc53b93",
+        "cached": false,
+        "identity": "2ef9d66736950a691f3cc7fee12c49ddcd82fae4095de3a49214a9d76fc53b93",
+        "worker_wall_s": 66.48675250000088,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 61.14104750000115,
+        "frames": 694,
+        "source_fps": 25,
+        "pipeline_fps": 11.350803239018548,
+        "predicted_crossings": 27,
+        "raw_xml_crossings": 27,
+        "count_difference_diagnostic_only": 0,
+        "by_class": {
+          "car": 27,
+          "bus": 0,
+          "truck": 0,
+          "motorcycle": 0,
+          "bicycle": 0
+        },
+        "tracked_ids": 85,
+        "class_switch_track_ids": [
+          "7",
+          "9",
+          "18",
+          "252",
+          "270",
+          "314",
+          "415",
+          "436"
+        ],
+        "vote_overrode_crossing_ids": [
+          "9"
+        ],
+        "spatially_matched_xml_crossings": 27,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [],
+        "unmatched_reference_ids": [],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_20052_0_693:116",
+            "reference_id": "gt:MVI_20052_0_693:17",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 235,
+            "source_frame": 235
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:13",
+            "reference_id": "gt:MVI_20052_0_693:7",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 166,
+            "source_frame": 166
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:130",
+            "reference_id": "gt:MVI_20052_0_693:23",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 362,
+            "source_frame": 362
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:144",
+            "reference_id": "gt:MVI_20052_0_693:21",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 315,
+            "source_frame": 315
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:16",
+            "reference_id": "gt:MVI_20052_0_693:6",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 111,
+            "source_frame": 111
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:163",
+            "reference_id": "gt:MVI_20052_0_693:30",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 676,
+            "source_frame": 676
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:204",
+            "reference_id": "gt:MVI_20052_0_693:20",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 373,
+            "source_frame": 373
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:247",
+            "reference_id": "gt:MVI_20052_0_693:26",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 233,
+            "source_frame": 233
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:265",
+            "reference_id": "gt:MVI_20052_0_693:27",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 396,
+            "source_frame": 396
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:270",
+            "reference_id": "gt:MVI_20052_0_693:28",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 462,
+            "source_frame": 462
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:278",
+            "reference_id": "gt:MVI_20052_0_693:32",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 291,
+            "source_frame": 291
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:3",
+            "reference_id": "gt:MVI_20052_0_693:1",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 27,
+            "source_frame": 27
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:308",
+            "reference_id": "gt:MVI_20052_0_693:34",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 502,
+            "source_frame": 502
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:312",
+            "reference_id": "gt:MVI_20052_0_693:38",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 557,
+            "source_frame": 557
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:342",
+            "reference_id": "gt:MVI_20052_0_693:37",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 589,
+            "source_frame": 589
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:347",
+            "reference_id": "gt:MVI_20052_0_693:39",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 594,
+            "source_frame": 594
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:398",
+            "reference_id": "gt:MVI_20052_0_693:41",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 504,
+            "source_frame": 504
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:436",
+            "reference_id": "gt:MVI_20052_0_693:42",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 635,
+            "source_frame": 635
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:49",
+            "reference_id": "gt:MVI_20052_0_693:16",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 50,
+            "source_frame": 50
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:5",
+            "reference_id": "gt:MVI_20052_0_693:2",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 53,
+            "source_frame": 53
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:50",
+            "reference_id": "gt:MVI_20052_0_693:14",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 144,
+            "source_frame": 144
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:6",
+            "reference_id": "gt:MVI_20052_0_693:3",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 71,
+            "source_frame": 71
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:65",
+            "reference_id": "gt:MVI_20052_0_693:15",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 219,
+            "source_frame": 219
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:79",
+            "reference_id": "gt:MVI_20052_0_693:24",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 416,
+            "source_frame": 416
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:88",
+            "reference_id": "gt:MVI_20052_0_693:8",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 284,
+            "source_frame": 284
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:9",
+            "reference_id": "gt:MVI_20052_0_693:5",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 87,
+            "source_frame": 87
+          },
+          {
+            "prediction_id": "pred:MVI_20052_0_693:92",
+            "reference_id": "gt:MVI_20052_0_693:19",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 106,
+            "source_frame": 106
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_40243_400_1149",
+        "source_id": "MVI_40243",
+        "model_id": "yolo11n",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11n\\MVI_40243_400_1149\\25f74f7a1771146488694582f54b395ae1b1ac03fd6ef01eda4b4b19af5e7f28",
+        "cached": false,
+        "identity": "25f74f7a1771146488694582f54b395ae1b1ac03fd6ef01eda4b4b19af5e7f28",
+        "worker_wall_s": 44.19522250001319,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 38.88245309999911,
+        "frames": 750,
+        "source_fps": 25,
+        "pipeline_fps": 19.288906439908164,
+        "predicted_crossings": 76,
+        "raw_xml_crossings": 76,
+        "count_difference_diagnostic_only": 0,
+        "by_class": {
+          "car": 76,
+          "bus": 0,
+          "truck": 0,
+          "motorcycle": 0,
+          "bicycle": 0
+        },
+        "tracked_ids": 147,
+        "class_switch_track_ids": [
+          "5",
+          "8",
+          "9",
+          "13",
+          "14",
+          "24",
+          "136",
+          "147",
+          "200",
+          "276",
+          "322",
+          "328",
+          "336",
+          "343",
+          "374",
+          "408",
+          "419",
+          "527",
+          "535",
+          "539",
+          "594",
+          "632",
+          "691",
+          "695"
+        ],
+        "vote_overrode_crossing_ids": [
+          "632"
+        ],
+        "spatially_matched_xml_crossings": 59,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [
+          "pred:MVI_40243_400_1149:204",
+          "pred:MVI_40243_400_1149:27",
+          "pred:MVI_40243_400_1149:302",
+          "pred:MVI_40243_400_1149:348",
+          "pred:MVI_40243_400_1149:444",
+          "pred:MVI_40243_400_1149:472",
+          "pred:MVI_40243_400_1149:485",
+          "pred:MVI_40243_400_1149:502",
+          "pred:MVI_40243_400_1149:508",
+          "pred:MVI_40243_400_1149:533",
+          "pred:MVI_40243_400_1149:559",
+          "pred:MVI_40243_400_1149:565",
+          "pred:MVI_40243_400_1149:640",
+          "pred:MVI_40243_400_1149:642",
+          "pred:MVI_40243_400_1149:68",
+          "pred:MVI_40243_400_1149:684",
+          "pred:MVI_40243_400_1149:94"
+        ],
+        "unmatched_reference_ids": [
+          "gt:MVI_40243_400_1149:103",
+          "gt:MVI_40243_400_1149:115",
+          "gt:MVI_40243_400_1149:117",
+          "gt:MVI_40243_400_1149:121",
+          "gt:MVI_40243_400_1149:123",
+          "gt:MVI_40243_400_1149:124",
+          "gt:MVI_40243_400_1149:129",
+          "gt:MVI_40243_400_1149:132",
+          "gt:MVI_40243_400_1149:134",
+          "gt:MVI_40243_400_1149:144",
+          "gt:MVI_40243_400_1149:145",
+          "gt:MVI_40243_400_1149:151",
+          "gt:MVI_40243_400_1149:63",
+          "gt:MVI_40243_400_1149:64",
+          "gt:MVI_40243_400_1149:69",
+          "gt:MVI_40243_400_1149:71",
+          "gt:MVI_40243_400_1149:83"
+        ],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:13",
+            "reference_id": "gt:MVI_40243_400_1149:66",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 79,
+            "source_frame": 479
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:136",
+            "reference_id": "gt:MVI_40243_400_1149:73",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 147,
+            "source_frame": 547
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:147",
+            "reference_id": "gt:MVI_40243_400_1149:75",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 116,
+            "source_frame": 516
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:148",
+            "reference_id": "gt:MVI_40243_400_1149:77",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 164,
+            "source_frame": 564
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:157",
+            "reference_id": "gt:MVI_40243_400_1149:76",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 168,
+            "source_frame": 568
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:166",
+            "reference_id": "gt:MVI_40243_400_1149:79",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 141,
+            "source_frame": 541
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:168",
+            "reference_id": "gt:MVI_40243_400_1149:78",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 133,
+            "source_frame": 533
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:2",
+            "reference_id": "gt:MVI_40243_400_1149:59",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 26,
+            "source_frame": 426
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:200",
+            "reference_id": "gt:MVI_40243_400_1149:84",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 228,
+            "source_frame": 628
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:214",
+            "reference_id": "gt:MVI_40243_400_1149:87",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 247,
+            "source_frame": 647
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:239",
+            "reference_id": "gt:MVI_40243_400_1149:86",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 214,
+            "source_frame": 614
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:24",
+            "reference_id": "gt:MVI_40243_400_1149:62",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 23,
+            "source_frame": 423
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:261",
+            "reference_id": "gt:MVI_40243_400_1149:97",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 333,
+            "source_frame": 733
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:263",
+            "reference_id": "gt:MVI_40243_400_1149:88",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 219,
+            "source_frame": 619
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:276",
+            "reference_id": "gt:MVI_40243_400_1149:92",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 285,
+            "source_frame": 685
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:281",
+            "reference_id": "gt:MVI_40243_400_1149:91",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 253,
+            "source_frame": 653
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:294",
+            "reference_id": "gt:MVI_40243_400_1149:93",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 259,
+            "source_frame": 659
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:295",
+            "reference_id": "gt:MVI_40243_400_1149:102",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 367,
+            "source_frame": 767
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:312",
+            "reference_id": "gt:MVI_40243_400_1149:95",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 285,
+            "source_frame": 685
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:328",
+            "reference_id": "gt:MVI_40243_400_1149:96",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 298,
+            "source_frame": 698
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:336",
+            "reference_id": "gt:MVI_40243_400_1149:100",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 343,
+            "source_frame": 743
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:338",
+            "reference_id": "gt:MVI_40243_400_1149:98",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 307,
+            "source_frame": 707
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:343",
+            "reference_id": "gt:MVI_40243_400_1149:105",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 417,
+            "source_frame": 817
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:344",
+            "reference_id": "gt:MVI_40243_400_1149:101",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 328,
+            "source_frame": 728
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:374",
+            "reference_id": "gt:MVI_40243_400_1149:113",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 464,
+            "source_frame": 864
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:381",
+            "reference_id": "gt:MVI_40243_400_1149:106",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 372,
+            "source_frame": 772
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:386",
+            "reference_id": "gt:MVI_40243_400_1149:107",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 380,
+            "source_frame": 780
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:411",
+            "reference_id": "gt:MVI_40243_400_1149:109",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 430,
+            "source_frame": 830
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:414",
+            "reference_id": "gt:MVI_40243_400_1149:119",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 493,
+            "source_frame": 893
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:419",
+            "reference_id": "gt:MVI_40243_400_1149:110",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 396,
+            "source_frame": 796
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:429",
+            "reference_id": "gt:MVI_40243_400_1149:112",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 422,
+            "source_frame": 822
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:44",
+            "reference_id": "gt:MVI_40243_400_1149:67",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 40,
+            "source_frame": 440
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:451",
+            "reference_id": "gt:MVI_40243_400_1149:116",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 437,
+            "source_frame": 837
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:469",
+            "reference_id": "gt:MVI_40243_400_1149:111",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 452,
+            "source_frame": 852
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:493",
+            "reference_id": "gt:MVI_40243_400_1149:120",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 498,
+            "source_frame": 898
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:503",
+            "reference_id": "gt:MVI_40243_400_1149:122",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 478,
+            "source_frame": 878
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:507",
+            "reference_id": "gt:MVI_40243_400_1149:130",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 570,
+            "source_frame": 970
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:527",
+            "reference_id": "gt:MVI_40243_400_1149:128",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 517,
+            "source_frame": 917
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:532",
+            "reference_id": "gt:MVI_40243_400_1149:126",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 551,
+            "source_frame": 951
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:535",
+            "reference_id": "gt:MVI_40243_400_1149:127",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 512,
+            "source_frame": 912
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:539",
+            "reference_id": "gt:MVI_40243_400_1149:133",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 605,
+            "source_frame": 1005
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:557",
+            "reference_id": "gt:MVI_40243_400_1149:131",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 551,
+            "source_frame": 951
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:558",
+            "reference_id": "gt:MVI_40243_400_1149:139",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 683,
+            "source_frame": 1083
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:582",
+            "reference_id": "gt:MVI_40243_400_1149:135",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 606,
+            "source_frame": 1006
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:594",
+            "reference_id": "gt:MVI_40243_400_1149:136",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 608,
+            "source_frame": 1008
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:613",
+            "reference_id": "gt:MVI_40243_400_1149:138",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 621,
+            "source_frame": 1021
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:62",
+            "reference_id": "gt:MVI_40243_400_1149:68",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 55,
+            "source_frame": 455
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:627",
+            "reference_id": "gt:MVI_40243_400_1149:141",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 655,
+            "source_frame": 1055
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:632",
+            "reference_id": "gt:MVI_40243_400_1149:143",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 699,
+            "source_frame": 1099
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:651",
+            "reference_id": "gt:MVI_40243_400_1149:146",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 687,
+            "source_frame": 1087
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:671",
+            "reference_id": "gt:MVI_40243_400_1149:150",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 711,
+            "source_frame": 1111
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:680",
+            "reference_id": "gt:MVI_40243_400_1149:148",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 697,
+            "source_frame": 1097
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:691",
+            "reference_id": "gt:MVI_40243_400_1149:149",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 739,
+            "source_frame": 1139
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:706",
+            "reference_id": "gt:MVI_40243_400_1149:142",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 710,
+            "source_frame": 1110
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:727",
+            "reference_id": "gt:MVI_40243_400_1149:153",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 730,
+            "source_frame": 1130
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:8",
+            "reference_id": "gt:MVI_40243_400_1149:61",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 7,
+            "source_frame": 407
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:81",
+            "reference_id": "gt:MVI_40243_400_1149:70",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 117,
+            "source_frame": 517
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:84",
+            "reference_id": "gt:MVI_40243_400_1149:72",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 141,
+            "source_frame": 541
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:93",
+            "reference_id": "gt:MVI_40243_400_1149:82",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 207,
+            "source_frame": 607
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_40243_400_1149",
+        "source_id": "MVI_40243",
+        "model_id": "yolo11s",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11s\\MVI_40243_400_1149\\b0308cdb004c5ee99063dd64f1d13fc4e99630213386817b2cd7742363420c14",
+        "cached": false,
+        "identity": "b0308cdb004c5ee99063dd64f1d13fc4e99630213386817b2cd7742363420c14",
+        "worker_wall_s": 71.62646480000694,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 66.2368478999997,
+        "frames": 750,
+        "source_fps": 25,
+        "pipeline_fps": 11.323002585091363,
+        "predicted_crossings": 77,
+        "raw_xml_crossings": 76,
+        "count_difference_diagnostic_only": 1,
+        "by_class": {
+          "car": 77,
+          "bus": 0,
+          "truck": 0,
+          "motorcycle": 0,
+          "bicycle": 0
+        },
+        "tracked_ids": 141,
+        "class_switch_track_ids": [
+          "4",
+          "6",
+          "10",
+          "14",
+          "18",
+          "37",
+          "73",
+          "88",
+          "116",
+          "129",
+          "137",
+          "204",
+          "241",
+          "246",
+          "251",
+          "325",
+          "344",
+          "374",
+          "412",
+          "419",
+          "421",
+          "438",
+          "453",
+          "533",
+          "536",
+          "549",
+          "592"
+        ],
+        "vote_overrode_crossing_ids": [
+          "73",
+          "344",
+          "419",
+          "549"
+        ],
+        "spatially_matched_xml_crossings": 57,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [
+          "pred:MVI_40243_400_1149:137",
+          "pred:MVI_40243_400_1149:18",
+          "pred:MVI_40243_400_1149:200",
+          "pred:MVI_40243_400_1149:210",
+          "pred:MVI_40243_400_1149:26",
+          "pred:MVI_40243_400_1149:277",
+          "pred:MVI_40243_400_1149:283",
+          "pred:MVI_40243_400_1149:373",
+          "pred:MVI_40243_400_1149:387",
+          "pred:MVI_40243_400_1149:39",
+          "pred:MVI_40243_400_1149:393",
+          "pred:MVI_40243_400_1149:406",
+          "pred:MVI_40243_400_1149:410",
+          "pred:MVI_40243_400_1149:424",
+          "pred:MVI_40243_400_1149:438",
+          "pred:MVI_40243_400_1149:47",
+          "pred:MVI_40243_400_1149:487",
+          "pred:MVI_40243_400_1149:504",
+          "pred:MVI_40243_400_1149:565",
+          "pred:MVI_40243_400_1149:592"
+        ],
+        "unmatched_reference_ids": [
+          "gt:MVI_40243_400_1149:101",
+          "gt:MVI_40243_400_1149:103",
+          "gt:MVI_40243_400_1149:115",
+          "gt:MVI_40243_400_1149:117",
+          "gt:MVI_40243_400_1149:121",
+          "gt:MVI_40243_400_1149:122",
+          "gt:MVI_40243_400_1149:123",
+          "gt:MVI_40243_400_1149:129",
+          "gt:MVI_40243_400_1149:131",
+          "gt:MVI_40243_400_1149:138",
+          "gt:MVI_40243_400_1149:144",
+          "gt:MVI_40243_400_1149:151",
+          "gt:MVI_40243_400_1149:153",
+          "gt:MVI_40243_400_1149:62",
+          "gt:MVI_40243_400_1149:63",
+          "gt:MVI_40243_400_1149:69",
+          "gt:MVI_40243_400_1149:71",
+          "gt:MVI_40243_400_1149:83",
+          "gt:MVI_40243_400_1149:91"
+        ],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:109",
+            "reference_id": "gt:MVI_40243_400_1149:79",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 141,
+            "source_frame": 541
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:110",
+            "reference_id": "gt:MVI_40243_400_1149:78",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 133,
+            "source_frame": 533
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:129",
+            "reference_id": "gt:MVI_40243_400_1149:92",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 285,
+            "source_frame": 685
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:13",
+            "reference_id": "gt:MVI_40243_400_1149:66",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 80,
+            "source_frame": 480
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:135",
+            "reference_id": "gt:MVI_40243_400_1149:84",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 228,
+            "source_frame": 628
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:15",
+            "reference_id": "gt:MVI_40243_400_1149:64",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 70,
+            "source_frame": 470
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:155",
+            "reference_id": "gt:MVI_40243_400_1149:87",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 247,
+            "source_frame": 647
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:168",
+            "reference_id": "gt:MVI_40243_400_1149:97",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 333,
+            "source_frame": 733
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:172",
+            "reference_id": "gt:MVI_40243_400_1149:86",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 214,
+            "source_frame": 614
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:181",
+            "reference_id": "gt:MVI_40243_400_1149:88",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 219,
+            "source_frame": 619
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:2",
+            "reference_id": "gt:MVI_40243_400_1149:59",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 26,
+            "source_frame": 426
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:227",
+            "reference_id": "gt:MVI_40243_400_1149:93",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 259,
+            "source_frame": 659
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:239",
+            "reference_id": "gt:MVI_40243_400_1149:102",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 367,
+            "source_frame": 767
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:241",
+            "reference_id": "gt:MVI_40243_400_1149:95",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 285,
+            "source_frame": 685
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:246",
+            "reference_id": "gt:MVI_40243_400_1149:105",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 417,
+            "source_frame": 817
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:251",
+            "reference_id": "gt:MVI_40243_400_1149:96",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 299,
+            "source_frame": 699
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:258",
+            "reference_id": "gt:MVI_40243_400_1149:100",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 343,
+            "source_frame": 743
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:261",
+            "reference_id": "gt:MVI_40243_400_1149:98",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 308,
+            "source_frame": 708
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:290",
+            "reference_id": "gt:MVI_40243_400_1149:113",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 464,
+            "source_frame": 864
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:304",
+            "reference_id": "gt:MVI_40243_400_1149:119",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 493,
+            "source_frame": 893
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:306",
+            "reference_id": "gt:MVI_40243_400_1149:107",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 380,
+            "source_frame": 780
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:309",
+            "reference_id": "gt:MVI_40243_400_1149:106",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 373,
+            "source_frame": 773
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:317",
+            "reference_id": "gt:MVI_40243_400_1149:109",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 430,
+            "source_frame": 830
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:34",
+            "reference_id": "gt:MVI_40243_400_1149:67",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 40,
+            "source_frame": 440
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:344",
+            "reference_id": "gt:MVI_40243_400_1149:110",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 396,
+            "source_frame": 796
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:36",
+            "reference_id": "gt:MVI_40243_400_1149:72",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 141,
+            "source_frame": 541
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:362",
+            "reference_id": "gt:MVI_40243_400_1149:111",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 452,
+            "source_frame": 852
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:364",
+            "reference_id": "gt:MVI_40243_400_1149:112",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 422,
+            "source_frame": 822
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:37",
+            "reference_id": "gt:MVI_40243_400_1149:68",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 55,
+            "source_frame": 455
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:385",
+            "reference_id": "gt:MVI_40243_400_1149:116",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 437,
+            "source_frame": 837
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:386",
+            "reference_id": "gt:MVI_40243_400_1149:120",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 498,
+            "source_frame": 898
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:403",
+            "reference_id": "gt:MVI_40243_400_1149:130",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 570,
+            "source_frame": 970
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:404",
+            "reference_id": "gt:MVI_40243_400_1149:126",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 551,
+            "source_frame": 951
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:412",
+            "reference_id": "gt:MVI_40243_400_1149:133",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 605,
+            "source_frame": 1005
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:415",
+            "reference_id": "gt:MVI_40243_400_1149:124",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 499,
+            "source_frame": 899
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:419",
+            "reference_id": "gt:MVI_40243_400_1149:127",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 512,
+            "source_frame": 912
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:42",
+            "reference_id": "gt:MVI_40243_400_1149:70",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 117,
+            "source_frame": 517
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:421",
+            "reference_id": "gt:MVI_40243_400_1149:128",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 518,
+            "source_frame": 918
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:439",
+            "reference_id": "gt:MVI_40243_400_1149:139",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 683,
+            "source_frame": 1083
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:441",
+            "reference_id": "gt:MVI_40243_400_1149:132",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 563,
+            "source_frame": 963
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:451",
+            "reference_id": "gt:MVI_40243_400_1149:142",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 710,
+            "source_frame": 1110
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:453",
+            "reference_id": "gt:MVI_40243_400_1149:134",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 569,
+            "source_frame": 969
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:465",
+            "reference_id": "gt:MVI_40243_400_1149:135",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 606,
+            "source_frame": 1006
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:472",
+            "reference_id": "gt:MVI_40243_400_1149:136",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 608,
+            "source_frame": 1008
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:486",
+            "reference_id": "gt:MVI_40243_400_1149:143",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 699,
+            "source_frame": 1099
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:498",
+            "reference_id": "gt:MVI_40243_400_1149:141",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 654,
+            "source_frame": 1054
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:522",
+            "reference_id": "gt:MVI_40243_400_1149:145",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 681,
+            "source_frame": 1081
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:536",
+            "reference_id": "gt:MVI_40243_400_1149:146",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 687,
+            "source_frame": 1087
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:549",
+            "reference_id": "gt:MVI_40243_400_1149:148",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 697,
+            "source_frame": 1097
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:559",
+            "reference_id": "gt:MVI_40243_400_1149:150",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 711,
+            "source_frame": 1111
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:574",
+            "reference_id": "gt:MVI_40243_400_1149:149",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 739,
+            "source_frame": 1139
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:6",
+            "reference_id": "gt:MVI_40243_400_1149:61",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 7,
+            "source_frame": 407
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:66",
+            "reference_id": "gt:MVI_40243_400_1149:82",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 207,
+            "source_frame": 607
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:73",
+            "reference_id": "gt:MVI_40243_400_1149:77",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 164,
+            "source_frame": 564
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:81",
+            "reference_id": "gt:MVI_40243_400_1149:73",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 147,
+            "source_frame": 547
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:88",
+            "reference_id": "gt:MVI_40243_400_1149:75",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 116,
+            "source_frame": 516
+          },
+          {
+            "prediction_id": "pred:MVI_40243_400_1149:90",
+            "reference_id": "gt:MVI_40243_400_1149:76",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 168,
+            "source_frame": 568
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_39781_1100_1849",
+        "source_id": "MVI_39781",
+        "model_id": "yolo11n",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11n\\MVI_39781_1100_1849\\ccf5b58cbc76d4f1e40fd503e59532d386a83db751081d4164db639273fdefcc",
+        "cached": false,
+        "identity": "ccf5b58cbc76d4f1e40fd503e59532d386a83db751081d4164db639273fdefcc",
+        "worker_wall_s": 43.68815919999906,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 38.242609699998866,
+        "frames": 750,
+        "source_fps": 25,
+        "pipeline_fps": 19.611632309706685,
+        "predicted_crossings": 13,
+        "raw_xml_crossings": 11,
+        "count_difference_diagnostic_only": 2,
+        "by_class": {
+          "car": 9,
+          "bus": 3,
+          "truck": 1,
+          "motorcycle": 0,
+          "bicycle": 0
+        },
+        "tracked_ids": 57,
+        "class_switch_track_ids": [
+          "1",
+          "37",
+          "91",
+          "158",
+          "235",
+          "307"
+        ],
+        "vote_overrode_crossing_ids": [
+          "235"
+        ],
+        "spatially_matched_xml_crossings": 7,
+        "unresolved_matching_ids": [
+          "gt:MVI_39781_1100_1849:47",
+          "pred:MVI_39781_1100_1849:235",
+          "pred:MVI_39781_1100_1849:307"
+        ],
+        "unmatched_prediction_ids": [
+          "pred:MVI_39781_1100_1849:108",
+          "pred:MVI_39781_1100_1849:216",
+          "pred:MVI_39781_1100_1849:235",
+          "pred:MVI_39781_1100_1849:242",
+          "pred:MVI_39781_1100_1849:293",
+          "pred:MVI_39781_1100_1849:307"
+        ],
+        "unmatched_reference_ids": [
+          "gt:MVI_39781_1100_1849:42",
+          "gt:MVI_39781_1100_1849:45",
+          "gt:MVI_39781_1100_1849:47",
+          "gt:MVI_39781_1100_1849:48"
+        ],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:158",
+            "reference_id": "gt:MVI_39781_1100_1849:34",
+            "raw_xml_class": "bus",
+            "predicted_class": "bus",
+            "frame": 510,
+            "source_frame": 1610
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:2",
+            "reference_id": "gt:MVI_39781_1100_1849:25",
+            "raw_xml_class": "bus",
+            "predicted_class": "bus",
+            "frame": 126,
+            "source_frame": 1226
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:201",
+            "reference_id": "gt:MVI_39781_1100_1849:44",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 321,
+            "source_frame": 1421
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:227",
+            "reference_id": "gt:MVI_39781_1100_1849:46",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 419,
+            "source_frame": 1519
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:294",
+            "reference_id": "gt:MVI_39781_1100_1849:43",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 589,
+            "source_frame": 1689
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:400",
+            "reference_id": "gt:MVI_39781_1100_1849:50",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 747,
+            "source_frame": 1847
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:5",
+            "reference_id": "gt:MVI_39781_1100_1849:37",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 40,
+            "source_frame": 1140
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_39781_1100_1849",
+        "source_id": "MVI_39781",
+        "model_id": "yolo11s",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11s\\MVI_39781_1100_1849\\cac3a7366bf05af3d7fdf022b20eb6fbcd2b9d416c152841fd20047c47c4257d",
+        "cached": false,
+        "identity": "cac3a7366bf05af3d7fdf022b20eb6fbcd2b9d416c152841fd20047c47c4257d",
+        "worker_wall_s": 69.67963140000938,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 64.51578919999884,
+        "frames": 750,
+        "source_fps": 25,
+        "pipeline_fps": 11.625061233847752,
+        "predicted_crossings": 13,
+        "raw_xml_crossings": 11,
+        "count_difference_diagnostic_only": 2,
+        "by_class": {
+          "car": 8,
+          "bus": 3,
+          "truck": 2,
+          "motorcycle": 0,
+          "bicycle": 0
+        },
+        "tracked_ids": 68,
+        "class_switch_track_ids": [
+          "1",
+          "9",
+          "92",
+          "104",
+          "225",
+          "259",
+          "326"
+        ],
+        "vote_overrode_crossing_ids": [],
+        "spatially_matched_xml_crossings": 9,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [
+          "pred:MVI_39781_1100_1849:104",
+          "pred:MVI_39781_1100_1849:247",
+          "pred:MVI_39781_1100_1849:259",
+          "pred:MVI_39781_1100_1849:84"
+        ],
+        "unmatched_reference_ids": [
+          "gt:MVI_39781_1100_1849:42",
+          "gt:MVI_39781_1100_1849:48"
+        ],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:1",
+            "reference_id": "gt:MVI_39781_1100_1849:25",
+            "raw_xml_class": "bus",
+            "predicted_class": "bus",
+            "frame": 125,
+            "source_frame": 1225
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:146",
+            "reference_id": "gt:MVI_39781_1100_1849:44",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 320,
+            "source_frame": 1420
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:188",
+            "reference_id": "gt:MVI_39781_1100_1849:45",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 324,
+            "source_frame": 1424
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:219",
+            "reference_id": "gt:MVI_39781_1100_1849:46",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 418,
+            "source_frame": 1518
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:325",
+            "reference_id": "gt:MVI_39781_1100_1849:47",
+            "raw_xml_class": "others",
+            "predicted_class": "truck",
+            "frame": 566,
+            "source_frame": 1666
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:328",
+            "reference_id": "gt:MVI_39781_1100_1849:43",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 589,
+            "source_frame": 1689
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:418",
+            "reference_id": "gt:MVI_39781_1100_1849:50",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 748,
+            "source_frame": 1848
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:6",
+            "reference_id": "gt:MVI_39781_1100_1849:37",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 40,
+            "source_frame": 1140
+          },
+          {
+            "prediction_id": "pred:MVI_39781_1100_1849:92",
+            "reference_id": "gt:MVI_39781_1100_1849:34",
+            "raw_xml_class": "bus",
+            "predicted_class": "bus",
+            "frame": 509,
+            "source_frame": 1609
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_40732_500_1249",
+        "source_id": "MVI_40732",
+        "model_id": "yolo11n",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11n\\MVI_40732_500_1249\\4cd899d988e2549c527dfe0ce3f45acfebade21af14ac842b61756fbe73530f1",
+        "cached": false,
+        "identity": "4cd899d988e2549c527dfe0ce3f45acfebade21af14ac842b61756fbe73530f1",
+        "worker_wall_s": 43.070612399998936,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 37.181893899993156,
+        "frames": 750,
+        "source_fps": 25,
+        "pipeline_fps": 20.171108067201978,
+        "predicted_crossings": 7,
+        "raw_xml_crossings": 6,
+        "count_difference_diagnostic_only": 1,
+        "by_class": {
+          "car": 7,
+          "bus": 0,
+          "truck": 0,
+          "motorcycle": 0,
+          "bicycle": 0
+        },
+        "tracked_ids": 59,
+        "class_switch_track_ids": [
+          "7",
+          "58",
+          "62",
+          "139",
+          "159",
+          "170",
+          "171",
+          "179",
+          "189",
+          "190",
+          "217"
+        ],
+        "vote_overrode_crossing_ids": [],
+        "spatially_matched_xml_crossings": 6,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [
+          "pred:MVI_40732_500_1249:47"
+        ],
+        "unmatched_reference_ids": [],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_40732_500_1249:203",
+            "reference_id": "gt:MVI_40732_500_1249:50",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 592,
+            "source_frame": 1092
+          },
+          {
+            "prediction_id": "pred:MVI_40732_500_1249:218",
+            "reference_id": "gt:MVI_40732_500_1249:51",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 674,
+            "source_frame": 1174
+          },
+          {
+            "prediction_id": "pred:MVI_40732_500_1249:238",
+            "reference_id": "gt:MVI_40732_500_1249:54",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 716,
+            "source_frame": 1216
+          },
+          {
+            "prediction_id": "pred:MVI_40732_500_1249:42",
+            "reference_id": "gt:MVI_40732_500_1249:40",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 181,
+            "source_frame": 681
+          },
+          {
+            "prediction_id": "pred:MVI_40732_500_1249:5",
+            "reference_id": "gt:MVI_40732_500_1249:33",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 190,
+            "source_frame": 690
+          },
+          {
+            "prediction_id": "pred:MVI_40732_500_1249:9",
+            "reference_id": "gt:MVI_40732_500_1249:34",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 109,
+            "source_frame": 609
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_40732_500_1249",
+        "source_id": "MVI_40732",
+        "model_id": "yolo11s",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11s\\MVI_40732_500_1249\\cfe526d23d6caf0cbcac051c4af77ceff9ffa6a4f64a60b131ffc9b31ccc9e73",
+        "cached": false,
+        "identity": "cfe526d23d6caf0cbcac051c4af77ceff9ffa6a4f64a60b131ffc9b31ccc9e73",
+        "worker_wall_s": 70.37553140000091,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 64.93553219999012,
+        "frames": 750,
+        "source_fps": 25,
+        "pipeline_fps": 11.54991688818582,
+        "predicted_crossings": 7,
+        "raw_xml_crossings": 6,
+        "count_difference_diagnostic_only": 1,
+        "by_class": {
+          "car": 7,
+          "bus": 0,
+          "truck": 0,
+          "motorcycle": 0,
+          "bicycle": 0
+        },
+        "tracked_ids": 66,
+        "class_switch_track_ids": [
+          "26",
+          "83",
+          "86",
+          "96",
+          "123",
+          "131",
+          "151",
+          "190",
+          "210",
+          "216",
+          "254",
+          "267",
+          "288",
+          "291"
+        ],
+        "vote_overrode_crossing_ids": [],
+        "spatially_matched_xml_crossings": 6,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [
+          "pred:MVI_40732_500_1249:69"
+        ],
+        "unmatched_reference_ids": [],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_40732_500_1249:273",
+            "reference_id": "gt:MVI_40732_500_1249:50",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 600,
+            "source_frame": 1100
+          },
+          {
+            "prediction_id": "pred:MVI_40732_500_1249:291",
+            "reference_id": "gt:MVI_40732_500_1249:51",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 674,
+            "source_frame": 1174
+          },
+          {
+            "prediction_id": "pred:MVI_40732_500_1249:307",
+            "reference_id": "gt:MVI_40732_500_1249:54",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 717,
+            "source_frame": 1217
+          },
+          {
+            "prediction_id": "pred:MVI_40732_500_1249:4",
+            "reference_id": "gt:MVI_40732_500_1249:33",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 190,
+            "source_frame": 690
+          },
+          {
+            "prediction_id": "pred:MVI_40732_500_1249:66",
+            "reference_id": "gt:MVI_40732_500_1249:40",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 181,
+            "source_frame": 681
+          },
+          {
+            "prediction_id": "pred:MVI_40732_500_1249:7",
+            "reference_id": "gt:MVI_40732_500_1249:34",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 108,
+            "source_frame": 608
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_40752_500_1249",
+        "source_id": "MVI_40752",
+        "model_id": "yolo11n",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11n\\MVI_40752_500_1249\\599f9f8c440feb43bf7ef3d8176eaa5fea3f83554501a0d1a0793cdc763e6f51",
+        "cached": false,
+        "identity": "599f9f8c440feb43bf7ef3d8176eaa5fea3f83554501a0d1a0793cdc763e6f51",
+        "worker_wall_s": 43.249789199995575,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 37.647375799992005,
+        "frames": 750,
+        "source_fps": 25,
+        "pipeline_fps": 19.92170726545459,
+        "predicted_crossings": 33,
+        "raw_xml_crossings": 38,
+        "count_difference_diagnostic_only": -5,
+        "by_class": {
+          "car": 30,
+          "bus": 0,
+          "truck": 3,
+          "motorcycle": 0,
+          "bicycle": 0
+        },
+        "tracked_ids": 126,
+        "class_switch_track_ids": [
+          "1",
+          "83",
+          "137",
+          "283",
+          "312",
+          "933",
+          "1018"
+        ],
+        "vote_overrode_crossing_ids": [
+          "312",
+          "933"
+        ],
+        "spatially_matched_xml_crossings": 27,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [
+          "pred:MVI_40752_500_1249:1018",
+          "pred:MVI_40752_500_1249:1022",
+          "pred:MVI_40752_500_1249:476",
+          "pred:MVI_40752_500_1249:569",
+          "pred:MVI_40752_500_1249:839",
+          "pred:MVI_40752_500_1249:885"
+        ],
+        "unmatched_reference_ids": [
+          "gt:MVI_40752_500_1249:101",
+          "gt:MVI_40752_500_1249:107",
+          "gt:MVI_40752_500_1249:114",
+          "gt:MVI_40752_500_1249:55",
+          "gt:MVI_40752_500_1249:67",
+          "gt:MVI_40752_500_1249:76",
+          "gt:MVI_40752_500_1249:78",
+          "gt:MVI_40752_500_1249:81",
+          "gt:MVI_40752_500_1249:90",
+          "gt:MVI_40752_500_1249:98",
+          "gt:MVI_40752_500_1249:99"
+        ],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:1",
+            "reference_id": "gt:MVI_40752_500_1249:56",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 6,
+            "source_frame": 506
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:103",
+            "reference_id": "gt:MVI_40752_500_1249:63",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 86,
+            "source_frame": 586
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:1041",
+            "reference_id": "gt:MVI_40752_500_1249:115",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 723,
+            "source_frame": 1223
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:105",
+            "reference_id": "gt:MVI_40752_500_1249:58",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 87,
+            "source_frame": 587
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:1059",
+            "reference_id": "gt:MVI_40752_500_1249:117",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 738,
+            "source_frame": 1238
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:122",
+            "reference_id": "gt:MVI_40752_500_1249:64",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 99,
+            "source_frame": 599
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:13",
+            "reference_id": "gt:MVI_40752_500_1249:57",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 38,
+            "source_frame": 538
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:137",
+            "reference_id": "gt:MVI_40752_500_1249:65",
+            "raw_xml_class": "van",
+            "predicted_class": "truck",
+            "frame": 108,
+            "source_frame": 608
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:181",
+            "reference_id": "gt:MVI_40752_500_1249:68",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 169,
+            "source_frame": 669
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:203",
+            "reference_id": "gt:MVI_40752_500_1249:70",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 192,
+            "source_frame": 692
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:227",
+            "reference_id": "gt:MVI_40752_500_1249:71",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 193,
+            "source_frame": 693
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:26",
+            "reference_id": "gt:MVI_40752_500_1249:59",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 50,
+            "source_frame": 550
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:271",
+            "reference_id": "gt:MVI_40752_500_1249:72",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 260,
+            "source_frame": 760
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:282",
+            "reference_id": "gt:MVI_40752_500_1249:74",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 236,
+            "source_frame": 736
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:283",
+            "reference_id": "gt:MVI_40752_500_1249:73",
+            "raw_xml_class": "others",
+            "predicted_class": "truck",
+            "frame": 247,
+            "source_frame": 747
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:312",
+            "reference_id": "gt:MVI_40752_500_1249:77",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 278,
+            "source_frame": 778
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:317",
+            "reference_id": "gt:MVI_40752_500_1249:79",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 282,
+            "source_frame": 782
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:440",
+            "reference_id": "gt:MVI_40752_500_1249:85",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 368,
+            "source_frame": 868
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:515",
+            "reference_id": "gt:MVI_40752_500_1249:91",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 403,
+            "source_frame": 903
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:530",
+            "reference_id": "gt:MVI_40752_500_1249:93",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 422,
+            "source_frame": 922
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:598",
+            "reference_id": "gt:MVI_40752_500_1249:95",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 466,
+            "source_frame": 966
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:705",
+            "reference_id": "gt:MVI_40752_500_1249:100",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 526,
+            "source_frame": 1026
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:711",
+            "reference_id": "gt:MVI_40752_500_1249:97",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 532,
+            "source_frame": 1032
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:772",
+            "reference_id": "gt:MVI_40752_500_1249:104",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 574,
+            "source_frame": 1074
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:79",
+            "reference_id": "gt:MVI_40752_500_1249:61",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 70,
+            "source_frame": 570
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:933",
+            "reference_id": "gt:MVI_40752_500_1249:110",
+            "raw_xml_class": "van",
+            "predicted_class": "truck",
+            "frame": 662,
+            "source_frame": 1162
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:981",
+            "reference_id": "gt:MVI_40752_500_1249:113",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 727,
+            "source_frame": 1227
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_40752_500_1249",
+        "source_id": "MVI_40752",
+        "model_id": "yolo11s",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11s\\MVI_40752_500_1249\\b79ac497b2b3d43fe48b0a321fd21510ea17166863d6da64195b02ff8aebda05",
+        "cached": false,
+        "identity": "b79ac497b2b3d43fe48b0a321fd21510ea17166863d6da64195b02ff8aebda05",
+        "worker_wall_s": 70.79045210000186,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 65.46001830000023,
+        "frames": 750,
+        "source_fps": 25,
+        "pipeline_fps": 11.457375348763039,
+        "predicted_crossings": 36,
+        "raw_xml_crossings": 38,
+        "count_difference_diagnostic_only": -2,
+        "by_class": {
+          "car": 33,
+          "bus": 0,
+          "truck": 3,
+          "motorcycle": 0,
+          "bicycle": 0
+        },
+        "tracked_ids": 162,
+        "class_switch_track_ids": [
+          "1",
+          "9",
+          "120",
+          "315",
+          "539",
+          "548",
+          "1053"
+        ],
+        "vote_overrode_crossing_ids": [
+          "1053"
+        ],
+        "spatially_matched_xml_crossings": 32,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [
+          "pred:MVI_40752_500_1249:1091",
+          "pred:MVI_40752_500_1249:1164",
+          "pred:MVI_40752_500_1249:272",
+          "pred:MVI_40752_500_1249:969"
+        ],
+        "unmatched_reference_ids": [
+          "gt:MVI_40752_500_1249:101",
+          "gt:MVI_40752_500_1249:114",
+          "gt:MVI_40752_500_1249:67",
+          "gt:MVI_40752_500_1249:78",
+          "gt:MVI_40752_500_1249:81",
+          "gt:MVI_40752_500_1249:98"
+        ],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:1",
+            "reference_id": "gt:MVI_40752_500_1249:56",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 7,
+            "source_frame": 507
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:105",
+            "reference_id": "gt:MVI_40752_500_1249:63",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 86,
+            "source_frame": 586
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:1053",
+            "reference_id": "gt:MVI_40752_500_1249:110",
+            "raw_xml_class": "van",
+            "predicted_class": "truck",
+            "frame": 663,
+            "source_frame": 1163
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:1056",
+            "reference_id": "gt:MVI_40752_500_1249:113",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 727,
+            "source_frame": 1227
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:112",
+            "reference_id": "gt:MVI_40752_500_1249:64",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 99,
+            "source_frame": 599
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:120",
+            "reference_id": "gt:MVI_40752_500_1249:65",
+            "raw_xml_class": "van",
+            "predicted_class": "truck",
+            "frame": 108,
+            "source_frame": 608
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:1206",
+            "reference_id": "gt:MVI_40752_500_1249:115",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 723,
+            "source_frame": 1223
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:1218",
+            "reference_id": "gt:MVI_40752_500_1249:117",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 738,
+            "source_frame": 1238
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:16",
+            "reference_id": "gt:MVI_40752_500_1249:57",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 38,
+            "source_frame": 538
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:182",
+            "reference_id": "gt:MVI_40752_500_1249:68",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 169,
+            "source_frame": 669
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:190",
+            "reference_id": "gt:MVI_40752_500_1249:70",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 192,
+            "source_frame": 692
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:197",
+            "reference_id": "gt:MVI_40752_500_1249:72",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 260,
+            "source_frame": 760
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:204",
+            "reference_id": "gt:MVI_40752_500_1249:71",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 193,
+            "source_frame": 693
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:254",
+            "reference_id": "gt:MVI_40752_500_1249:73",
+            "raw_xml_class": "others",
+            "predicted_class": "truck",
+            "frame": 247,
+            "source_frame": 747
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:256",
+            "reference_id": "gt:MVI_40752_500_1249:74",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 236,
+            "source_frame": 736
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:315",
+            "reference_id": "gt:MVI_40752_500_1249:77",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 278,
+            "source_frame": 778
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:32",
+            "reference_id": "gt:MVI_40752_500_1249:59",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 50,
+            "source_frame": 550
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:331",
+            "reference_id": "gt:MVI_40752_500_1249:79",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 282,
+            "source_frame": 782
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:371",
+            "reference_id": "gt:MVI_40752_500_1249:76",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 308,
+            "source_frame": 808
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:523",
+            "reference_id": "gt:MVI_40752_500_1249:85",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 368,
+            "source_frame": 868
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:528",
+            "reference_id": "gt:MVI_40752_500_1249:90",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 348,
+            "source_frame": 848
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:575",
+            "reference_id": "gt:MVI_40752_500_1249:91",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 403,
+            "source_frame": 903
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:62",
+            "reference_id": "gt:MVI_40752_500_1249:55",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 45,
+            "source_frame": 545
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:621",
+            "reference_id": "gt:MVI_40752_500_1249:93",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 422,
+            "source_frame": 922
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:697",
+            "reference_id": "gt:MVI_40752_500_1249:95",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 466,
+            "source_frame": 966
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:755",
+            "reference_id": "gt:MVI_40752_500_1249:97",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 529,
+            "source_frame": 1029
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:759",
+            "reference_id": "gt:MVI_40752_500_1249:100",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 526,
+            "source_frame": 1026
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:80",
+            "reference_id": "gt:MVI_40752_500_1249:58",
+            "raw_xml_class": "van",
+            "predicted_class": "car",
+            "frame": 87,
+            "source_frame": 587
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:83",
+            "reference_id": "gt:MVI_40752_500_1249:61",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 71,
+            "source_frame": 571
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:895",
+            "reference_id": "gt:MVI_40752_500_1249:99",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 569,
+            "source_frame": 1069
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:899",
+            "reference_id": "gt:MVI_40752_500_1249:104",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 574,
+            "source_frame": 1074
+          },
+          {
+            "prediction_id": "pred:MVI_40752_500_1249:928",
+            "reference_id": "gt:MVI_40752_500_1249:107",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 676,
+            "source_frame": 1176
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_40962_500_1249",
+        "source_id": "MVI_40962",
+        "model_id": "yolo11n",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11n\\MVI_40962_500_1249\\88ebf5298b3ef12513ae3686315fd6e35f7137fe9bb02eb468358757a2144ffb",
+        "cached": false,
+        "identity": "88ebf5298b3ef12513ae3686315fd6e35f7137fe9bb02eb468358757a2144ffb",
+        "worker_wall_s": 41.2692168999929,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 36.02669289999176,
+        "frames": 750,
+        "source_fps": 25,
+        "pipeline_fps": 20.817897498445426,
+        "predicted_crossings": 28,
+        "raw_xml_crossings": 28,
+        "count_difference_diagnostic_only": 0,
+        "by_class": {
+          "car": 28,
+          "bus": 0,
+          "truck": 0,
+          "motorcycle": 0,
+          "bicycle": 0
+        },
+        "tracked_ids": 67,
+        "class_switch_track_ids": [
+          "13"
+        ],
+        "vote_overrode_crossing_ids": [
+          "13"
+        ],
+        "spatially_matched_xml_crossings": 28,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [],
+        "unmatched_reference_ids": [],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:1",
+            "reference_id": "gt:MVI_40962_500_1249:29",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 4,
+            "source_frame": 504
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:100",
+            "reference_id": "gt:MVI_40962_500_1249:43",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 470,
+            "source_frame": 970
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:105",
+            "reference_id": "gt:MVI_40962_500_1249:44",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 488,
+            "source_frame": 988
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:109",
+            "reference_id": "gt:MVI_40962_500_1249:45",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 503,
+            "source_frame": 1003
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:111",
+            "reference_id": "gt:MVI_40962_500_1249:46",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 528,
+            "source_frame": 1028
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:112",
+            "reference_id": "gt:MVI_40962_500_1249:47",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 538,
+            "source_frame": 1038
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:113",
+            "reference_id": "gt:MVI_40962_500_1249:48",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 547,
+            "source_frame": 1047
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:125",
+            "reference_id": "gt:MVI_40962_500_1249:49",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 606,
+            "source_frame": 1106
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:13",
+            "reference_id": "gt:MVI_40962_500_1249:33",
+            "raw_xml_class": "bus",
+            "predicted_class": "car",
+            "frame": 99,
+            "source_frame": 599
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:131",
+            "reference_id": "gt:MVI_40962_500_1249:50",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 634,
+            "source_frame": 1134
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:132",
+            "reference_id": "gt:MVI_40962_500_1249:51",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 642,
+            "source_frame": 1142
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:134",
+            "reference_id": "gt:MVI_40962_500_1249:52",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 660,
+            "source_frame": 1160
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:135",
+            "reference_id": "gt:MVI_40962_500_1249:53",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 683,
+            "source_frame": 1183
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:141",
+            "reference_id": "gt:MVI_40962_500_1249:54",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 682,
+            "source_frame": 1182
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:142",
+            "reference_id": "gt:MVI_40962_500_1249:55",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 688,
+            "source_frame": 1188
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:148",
+            "reference_id": "gt:MVI_40962_500_1249:56",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 737,
+            "source_frame": 1237
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:2",
+            "reference_id": "gt:MVI_40962_500_1249:30",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 23,
+            "source_frame": 523
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:29",
+            "reference_id": "gt:MVI_40962_500_1249:34",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 196,
+            "source_frame": 696
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:3",
+            "reference_id": "gt:MVI_40962_500_1249:31",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 41,
+            "source_frame": 541
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:32",
+            "reference_id": "gt:MVI_40962_500_1249:35",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 198,
+            "source_frame": 698
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:33",
+            "reference_id": "gt:MVI_40962_500_1249:36",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 203,
+            "source_frame": 703
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:5",
+            "reference_id": "gt:MVI_40962_500_1249:32",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 70,
+            "source_frame": 570
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:52",
+            "reference_id": "gt:MVI_40962_500_1249:37",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 262,
+            "source_frame": 762
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:57",
+            "reference_id": "gt:MVI_40962_500_1249:38",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 301,
+            "source_frame": 801
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:69",
+            "reference_id": "gt:MVI_40962_500_1249:39",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 363,
+            "source_frame": 863
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:86",
+            "reference_id": "gt:MVI_40962_500_1249:41",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 450,
+            "source_frame": 950
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:87",
+            "reference_id": "gt:MVI_40962_500_1249:40",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 440,
+            "source_frame": 940
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:95",
+            "reference_id": "gt:MVI_40962_500_1249:42",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 459,
+            "source_frame": 959
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      },
+      {
+        "clip_id": "MVI_40962_500_1249",
+        "source_id": "MVI_40962",
+        "model_id": "yolo11s",
+        "output_dir": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\runs\\yolo11s\\MVI_40962_500_1249\\c804eeb38db16cf7171277405e3a145f71876a8755904618520f48535a4e0c90",
+        "cached": false,
+        "identity": "c804eeb38db16cf7171277405e3a145f71876a8755904618520f48535a4e0c90",
+        "worker_wall_s": 69.18035970001074,
+        "status": "DIAGNOSTIC",
+        "model_elapsed_s": 63.75360389999696,
+        "frames": 750,
+        "source_fps": 25,
+        "pipeline_fps": 11.764040840364725,
+        "predicted_crossings": 28,
+        "raw_xml_crossings": 28,
+        "count_difference_diagnostic_only": 0,
+        "by_class": {
+          "car": 27,
+          "bus": 1,
+          "truck": 0,
+          "motorcycle": 0,
+          "bicycle": 0
+        },
+        "tracked_ids": 65,
+        "class_switch_track_ids": [
+          "7",
+          "55",
+          "109",
+          "119"
+        ],
+        "vote_overrode_crossing_ids": [],
+        "spatially_matched_xml_crossings": 28,
+        "unresolved_matching_ids": [],
+        "unmatched_prediction_ids": [],
+        "unmatched_reference_ids": [],
+        "raw_class_comparisons": [
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:1",
+            "reference_id": "gt:MVI_40962_500_1249:29",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 4,
+            "source_frame": 504
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:107",
+            "reference_id": "gt:MVI_40962_500_1249:50",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 634,
+            "source_frame": 1134
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:108",
+            "reference_id": "gt:MVI_40962_500_1249:51",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 642,
+            "source_frame": 1142
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:111",
+            "reference_id": "gt:MVI_40962_500_1249:52",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 660,
+            "source_frame": 1160
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:112",
+            "reference_id": "gt:MVI_40962_500_1249:53",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 683,
+            "source_frame": 1183
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:114",
+            "reference_id": "gt:MVI_40962_500_1249:54",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 682,
+            "source_frame": 1182
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:115",
+            "reference_id": "gt:MVI_40962_500_1249:55",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 688,
+            "source_frame": 1188
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:121",
+            "reference_id": "gt:MVI_40962_500_1249:56",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 737,
+            "source_frame": 1237
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:14",
+            "reference_id": "gt:MVI_40962_500_1249:34",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 196,
+            "source_frame": 696
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:16",
+            "reference_id": "gt:MVI_40962_500_1249:35",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 198,
+            "source_frame": 698
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:18",
+            "reference_id": "gt:MVI_40962_500_1249:36",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 203,
+            "source_frame": 703
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:2",
+            "reference_id": "gt:MVI_40962_500_1249:30",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 23,
+            "source_frame": 523
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:27",
+            "reference_id": "gt:MVI_40962_500_1249:37",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 262,
+            "source_frame": 762
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:29",
+            "reference_id": "gt:MVI_40962_500_1249:38",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 301,
+            "source_frame": 801
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:3",
+            "reference_id": "gt:MVI_40962_500_1249:31",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 41,
+            "source_frame": 541
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:36",
+            "reference_id": "gt:MVI_40962_500_1249:39",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 363,
+            "source_frame": 863
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:5",
+            "reference_id": "gt:MVI_40962_500_1249:32",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 70,
+            "source_frame": 570
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:57",
+            "reference_id": "gt:MVI_40962_500_1249:40",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 440,
+            "source_frame": 940
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:58",
+            "reference_id": "gt:MVI_40962_500_1249:41",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 450,
+            "source_frame": 950
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:63",
+            "reference_id": "gt:MVI_40962_500_1249:42",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 459,
+            "source_frame": 959
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:68",
+            "reference_id": "gt:MVI_40962_500_1249:43",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 470,
+            "source_frame": 970
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:7",
+            "reference_id": "gt:MVI_40962_500_1249:33",
+            "raw_xml_class": "bus",
+            "predicted_class": "bus",
+            "frame": 99,
+            "source_frame": 599
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:74",
+            "reference_id": "gt:MVI_40962_500_1249:44",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 488,
+            "source_frame": 988
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:81",
+            "reference_id": "gt:MVI_40962_500_1249:45",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 503,
+            "source_frame": 1003
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:83",
+            "reference_id": "gt:MVI_40962_500_1249:46",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 528,
+            "source_frame": 1028
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:88",
+            "reference_id": "gt:MVI_40962_500_1249:47",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 538,
+            "source_frame": 1038
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:89",
+            "reference_id": "gt:MVI_40962_500_1249:48",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 547,
+            "source_frame": 1047
+          },
+          {
+            "prediction_id": "pred:MVI_40962_500_1249:96",
+            "reference_id": "gt:MVI_40962_500_1249:49",
+            "raw_xml_class": "car",
+            "predicted_class": "car",
+            "frame": 606,
+            "source_frame": 1106
+          }
+        ],
+        "line_intersects_ignored_regions": 0,
+        "five_class_accuracy": null,
+        "warning": "UA XML lacks motorcycle/bicycle references and van/others need review. Unmatched predictions are review candidates, not verified false positives."
+      }
+    ]
+  },
+  "selection": {
+    "schema_version": 1,
+    "scope": "diagnostic_development_only",
+    "source_split": "official_train",
+    "class_scope": [
+      "car",
+      "bus",
+      "truck",
+      "motorcycle",
+      "bicycle"
+    ],
+    "clips": [
+      {
+        "id": "MVI_20011_0_663",
+        "source_id": "MVI_20011",
+        "camera_group": "urban_corridor_train",
+        "role": "development",
+        "previous_regression": true,
+        "frame_start": 0,
+        "frame_end": 664,
+        "fps": 25,
+        "width": 960,
+        "height": 540,
+        "line": [
+          0.05,
+          0.65,
+          0.95,
+          0.65
+        ],
+        "video_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_20011_0_663\\clip.avi",
+        "annotation_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_20011_0_663\\annotations.xml",
+        "video_sha256": "5d2c655b05ba6290a17457fb1bee081240a16c9a167ad737182f7cdebdea27b9",
+        "annotation_sha256": "19b80e0417699f5bec689455b03a13e6f28ef7a3712d231685764dd85100331b",
+        "source_annotation": "C:\\Users\\tahab\\OneDrive\\Masaüstü\\Bilgisayar Müh.Tasarım\\UA-DETRAC DATASET\\archive\\DETRAC-Train-Annotations-XML\\DETRAC-Train-Annotations-XML\\MVI_20011.xml",
+        "source_annotation_sha256": "19b82f03f779023ec9b585dc47f334f6fe817fc9c56d816779a6c65685b1da08",
+        "source_frame_index_sha256": "17f60eb02cd87e51bf10abbf8a85b6f40b49eae57dd0491f0fc23aaa476d85dc",
+        "source_frame_index": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_20011_0_663\\source-frames.json",
+        "input_codec": "FFV1 lossless"
+      },
+      {
+        "id": "MVI_39931_500_1249",
+        "source_id": "MVI_39931",
+        "camera_group": "city_397_399_val",
+        "role": "development",
+        "previous_regression": true,
+        "frame_start": 500,
+        "frame_end": 1250,
+        "fps": 25,
+        "width": 960,
+        "height": 540,
+        "line": [
+          0.05,
+          0.65,
+          0.95,
+          0.65
+        ],
+        "video_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_39931_500_1249\\clip.avi",
+        "annotation_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_39931_500_1249\\annotations.xml",
+        "video_sha256": "152d8e0b1865b33baa95d1f4834e69fa5a8449f0d79e0693f5c66dab7a32ead8",
+        "annotation_sha256": "fecb52b787d0e913726c97e01b5b35e083707e79a7342a4852f162c4f2430edc",
+        "source_annotation": "C:\\Users\\tahab\\OneDrive\\Masaüstü\\Bilgisayar Müh.Tasarım\\UA-DETRAC DATASET\\archive\\DETRAC-Train-Annotations-XML\\DETRAC-Train-Annotations-XML\\MVI_39931.xml",
+        "source_annotation_sha256": "4a66b37de57e3ce91eb14ffea371e1599d72d0fb2e9ddbf9b18998c5017da8fa",
+        "source_frame_index_sha256": "83275664ed11f7e858403919dcd2eb67e34594b98d23b2bb168b6cc16c5f2f2e",
+        "source_frame_index": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_39931_500_1249\\source-frames.json",
+        "input_codec": "FFV1 lossless"
+      },
+      {
+        "id": "MVI_20052_0_693",
+        "source_id": "MVI_20052",
+        "camera_group": "urban_corridor_train",
+        "role": "development",
+        "previous_regression": false,
+        "frame_start": 0,
+        "frame_end": 694,
+        "fps": 25,
+        "width": 960,
+        "height": 540,
+        "line": [
+          0.05,
+          0.65,
+          0.95,
+          0.65
+        ],
+        "video_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_20052_0_693\\clip.avi",
+        "annotation_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_20052_0_693\\annotations.xml",
+        "video_sha256": "8a3ca4346c8049580c5a3ad291be796022310a9c15a5497a3127dc90d80a5fc0",
+        "annotation_sha256": "b1d15c9aba7100f01cc7eece5b46a6fa0b56dc7b4648079d40f049bc8c5502da",
+        "source_annotation": "C:\\Users\\tahab\\OneDrive\\Masaüstü\\Bilgisayar Müh.Tasarım\\UA-DETRAC DATASET\\archive\\DETRAC-Train-Annotations-XML\\DETRAC-Train-Annotations-XML\\MVI_20052.xml",
+        "source_annotation_sha256": "cc63f2c67492a9673a5817e5beab4f87cfa29055e5d3d6706a91f4894cb69136",
+        "source_frame_index_sha256": "1b2bcddef3f5a91b4d8b9ee0ffda217c0a1835a07953eb08711d54eb7757d7a1",
+        "source_frame_index": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_20052_0_693\\source-frames.json",
+        "input_codec": "FFV1 lossless",
+        "prepare_elapsed_s": 36.079
+      },
+      {
+        "id": "MVI_40243_400_1149",
+        "source_id": "MVI_40243",
+        "camera_group": "urban_corridor_train",
+        "role": "development",
+        "previous_regression": true,
+        "frame_start": 400,
+        "frame_end": 1150,
+        "fps": 25,
+        "width": 960,
+        "height": 540,
+        "line": [
+          0.05,
+          0.65,
+          0.95,
+          0.65
+        ],
+        "video_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_40243_400_1149\\clip.avi",
+        "annotation_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_40243_400_1149\\annotations.xml",
+        "video_sha256": "ede7897837adb7fd6a9c12aba31804836f85526dd45883aece34deb554f94890",
+        "annotation_sha256": "911e40366fcd48dbb6040a69c4b53bf36e02e3b9a76c38752bb53401f7eb85c1",
+        "source_annotation": "C:\\Users\\tahab\\OneDrive\\Masaüstü\\Bilgisayar Müh.Tasarım\\UA-DETRAC DATASET\\archive\\DETRAC-Train-Annotations-XML\\DETRAC-Train-Annotations-XML\\MVI_40243.xml",
+        "source_annotation_sha256": "2a14e132766e4f8eb72b2324dc993bba581c65ab5700dd0ab2e2e284fe3b6d6b",
+        "source_frame_index_sha256": "7a97cdb7147b6d852f1373ab10274850beac5ae91839b3ae77c0ff1b71aad77b",
+        "source_frame_index": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_40243_400_1149\\source-frames.json",
+        "input_codec": "FFV1 lossless",
+        "prepare_elapsed_s": 38.776
+      },
+      {
+        "id": "MVI_39781_1100_1849",
+        "source_id": "MVI_39781",
+        "camera_group": "city_397_399_val",
+        "role": "development",
+        "previous_regression": false,
+        "frame_start": 1100,
+        "frame_end": 1850,
+        "fps": 25,
+        "width": 960,
+        "height": 540,
+        "line": [
+          0.05,
+          0.65,
+          0.95,
+          0.65
+        ],
+        "video_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_39781_1100_1849\\clip.avi",
+        "annotation_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_39781_1100_1849\\annotations.xml",
+        "video_sha256": "85c420d7c60cb401d852e2a6a8569a8d69e1abdf72d40459a2d4b67690b1c406",
+        "annotation_sha256": "dab25fade39e2f3119a6addb0a71ea51e99cdab7e6c3354d0bfb58d94e9bf275",
+        "source_annotation": "C:\\Users\\tahab\\OneDrive\\Masaüstü\\Bilgisayar Müh.Tasarım\\UA-DETRAC DATASET\\archive\\DETRAC-Train-Annotations-XML\\DETRAC-Train-Annotations-XML\\MVI_39781.xml",
+        "source_annotation_sha256": "340bd5b6a546c589a0dc20d21bf78e791fd2ffc324018f3f1d70eb9d06bc9461",
+        "source_frame_index_sha256": "175370164bd1351581659edc36f817cca514e6d1d02e35a2543752852500d4e1",
+        "source_frame_index": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_39781_1100_1849\\source-frames.json",
+        "input_codec": "FFV1 lossless",
+        "prepare_elapsed_s": 30.79
+      },
+      {
+        "id": "MVI_40732_500_1249",
+        "source_id": "MVI_40732",
+        "camera_group": "civic_407_train",
+        "role": "development",
+        "previous_regression": false,
+        "frame_start": 500,
+        "frame_end": 1250,
+        "fps": 25,
+        "width": 960,
+        "height": 540,
+        "line": [
+          0.05,
+          0.65,
+          0.95,
+          0.65
+        ],
+        "video_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_40732_500_1249\\clip.avi",
+        "annotation_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_40732_500_1249\\annotations.xml",
+        "video_sha256": "5994ea37467c499c257f5c4fc3a48e9019ca8511d8e8f15e87c1497bec1d7e86",
+        "annotation_sha256": "ba8de1a714ae03815ba00186946c71872889cd7523fb46f0b8038077a317c54c",
+        "source_annotation": "C:\\Users\\tahab\\OneDrive\\Masaüstü\\Bilgisayar Müh.Tasarım\\UA-DETRAC DATASET\\archive\\DETRAC-Train-Annotations-XML\\DETRAC-Train-Annotations-XML\\MVI_40732.xml",
+        "source_annotation_sha256": "522941c869c7fce9c3c424fd3606b9149799ed7bff27b66023bff1b85ba8daaa",
+        "source_frame_index_sha256": "4c446326a9a8480d2098a4ab526627454c5e60ac74ec5919f177eb355fe7301f",
+        "source_frame_index": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_40732_500_1249\\source-frames.json",
+        "input_codec": "FFV1 lossless",
+        "prepare_elapsed_s": 41.103
+      },
+      {
+        "id": "MVI_40752_500_1249",
+        "source_id": "MVI_40752",
+        "camera_group": "overpass_40752_val",
+        "role": "development",
+        "previous_regression": false,
+        "frame_start": 500,
+        "frame_end": 1250,
+        "fps": 25,
+        "width": 960,
+        "height": 540,
+        "line": [
+          0.05,
+          0.65,
+          0.95,
+          0.65
+        ],
+        "video_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_40752_500_1249\\clip.avi",
+        "annotation_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_40752_500_1249\\annotations.xml",
+        "video_sha256": "0386d3cefa2beb5428cec1e44ec71d4bc4ad6ed56d38762e62199df861a26d80",
+        "annotation_sha256": "6b4ac9baa534fd718f373b74a8bc96028a08be2b3da404ea00d606928abe12a5",
+        "source_annotation": "C:\\Users\\tahab\\OneDrive\\Masaüstü\\Bilgisayar Müh.Tasarım\\UA-DETRAC DATASET\\archive\\DETRAC-Train-Annotations-XML\\DETRAC-Train-Annotations-XML\\MVI_40752.xml",
+        "source_annotation_sha256": "0691686a60a429333ca73747f47f8e6dcf1a630a3038f71f3c535ea4196090f1",
+        "source_frame_index_sha256": "3fc783204c904b8c0147d8bd11549911e581b4a958bec8ff1729b370e1713e13",
+        "source_frame_index": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_40752_500_1249\\source-frames.json",
+        "input_codec": "FFV1 lossless",
+        "prepare_elapsed_s": 42.079
+      },
+      {
+        "id": "MVI_40962_500_1249",
+        "source_id": "MVI_40962",
+        "camera_group": "evening_corridor_train",
+        "role": "development",
+        "previous_regression": false,
+        "frame_start": 500,
+        "frame_end": 1250,
+        "fps": 25,
+        "width": 960,
+        "height": 540,
+        "line": [
+          0.05,
+          0.65,
+          0.95,
+          0.65
+        ],
+        "video_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_40962_500_1249\\clip.avi",
+        "annotation_path": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_40962_500_1249\\annotations.xml",
+        "video_sha256": "53ac34bbc834b508bc21cee528edff9d46cb7ce1cd8167b547b6f8062c07b25d",
+        "annotation_sha256": "6eed0ff24eb7c4af3d780b5281cb8667bc6159fc042d3ce74428eedb61127890",
+        "source_annotation": "C:\\Users\\tahab\\OneDrive\\Masaüstü\\Bilgisayar Müh.Tasarım\\UA-DETRAC DATASET\\archive\\DETRAC-Train-Annotations-XML\\DETRAC-Train-Annotations-XML\\MVI_40962.xml",
+        "source_annotation_sha256": "482eb6a65f05cf8fe9b27e3b43f77540a623c8d8d690e3723c7461cf10c3cafa",
+        "source_frame_index_sha256": "15877d07f1fad3866adf421bede71ee312b74d60d42b20f3c36f49b459cf3735",
+        "source_frame_index": "C:\\Users\\tahab\\AppData\\Local\\visionflow\\experiments\\deadline-20261208\\baseline-0f0d445e\\inputs\\MVI_40962_500_1249\\source-frames.json",
+        "input_codec": "FFV1 lossless",
+        "prepare_elapsed_s": 42.754
+      }
+    ],
+    "models": [
+      {
+        "id": "yolo11n",
+        "weights": "C:\\Users\\tahab\\OneDrive\\Masaüstü\\Projects\\Automatic-Vehicle-Counting-from-Video-Footage\\yolo11n.pt",
+        "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+      },
+      {
+        "id": "yolo11s",
+        "weights": "C:\\Users\\tahab\\AppData\\Local\\Temp\\visionflow-week8-pilot\\yolo11s.pt",
+        "sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5"
+      }
+    ],
+    "confidence": 0.25,
+    "imgsz": 640,
+    "reference_limitations": "UA raw XML does not provide five-class truth; no bicycle/motorcycle accuracy claim. Lines chosen on raw previews before model outputs."
+  },
+  "source_alignment": {
+    "status": "PASS",
+    "sampled_frames": 24,
+    "clips": [
+      {
+        "clip_id": "MVI_20011_0_663",
+        "checks": [
+          {
+            "clip_frame": 0,
+            "source_frame": 0,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 332,
+            "source_frame": 332,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 663,
+            "source_frame": 663,
+            "pixel_exact": true
+          }
+        ]
+      },
+      {
+        "clip_id": "MVI_39931_500_1249",
+        "checks": [
+          {
+            "clip_frame": 0,
+            "source_frame": 500,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 375,
+            "source_frame": 875,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 749,
+            "source_frame": 1249,
+            "pixel_exact": true
+          }
+        ]
+      },
+      {
+        "clip_id": "MVI_20052_0_693",
+        "checks": [
+          {
+            "clip_frame": 0,
+            "source_frame": 0,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 347,
+            "source_frame": 347,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 693,
+            "source_frame": 693,
+            "pixel_exact": true
+          }
+        ]
+      },
+      {
+        "clip_id": "MVI_40243_400_1149",
+        "checks": [
+          {
+            "clip_frame": 0,
+            "source_frame": 400,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 375,
+            "source_frame": 775,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 749,
+            "source_frame": 1149,
+            "pixel_exact": true
+          }
+        ]
+      },
+      {
+        "clip_id": "MVI_39781_1100_1849",
+        "checks": [
+          {
+            "clip_frame": 0,
+            "source_frame": 1100,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 375,
+            "source_frame": 1475,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 749,
+            "source_frame": 1849,
+            "pixel_exact": true
+          }
+        ]
+      },
+      {
+        "clip_id": "MVI_40732_500_1249",
+        "checks": [
+          {
+            "clip_frame": 0,
+            "source_frame": 500,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 375,
+            "source_frame": 875,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 749,
+            "source_frame": 1249,
+            "pixel_exact": true
+          }
+        ]
+      },
+      {
+        "clip_id": "MVI_40752_500_1249",
+        "checks": [
+          {
+            "clip_frame": 0,
+            "source_frame": 500,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 375,
+            "source_frame": 875,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 749,
+            "source_frame": 1249,
+            "pixel_exact": true
+          }
+        ]
+      },
+      {
+        "clip_id": "MVI_40962_500_1249",
+        "checks": [
+          {
+            "clip_frame": 0,
+            "source_frame": 500,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 375,
+            "source_frame": 875,
+            "pixel_exact": true
+          },
+          {
+            "clip_frame": 749,
+            "source_frame": 1249,
+            "pixel_exact": true
+          }
+        ]
+      }
+    ]
+  },
+  "raw_predict_check": {
+    "status": "DIAGNOSTIC",
+    "mode": "predict on clean frame, no tracker",
+    "confidence": 0.1,
+    "track_high_threshold": 0.25,
+    "imgsz": 640,
+    "agnostic_nms": true,
+    "model_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+    "frames": [
+      {
+        "clip_frame": 45,
+        "source_frame": 45,
+        "boxes": [
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.8890795707702637,
+            "bbox": [
+              576.153076171875,
+              223.26434326171875,
+              661.3674926757812,
+              310.76434326171875
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.8638812899589539,
+            "bbox": [
+              846.85986328125,
+              164.9824676513672,
+              934.9998779296875,
+              225.98524475097656
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.8043327927589417,
+            "bbox": [
+              543.5253295898438,
+              132.5161895751953,
+              597.6610717773438,
+              181.27268981933594
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.7356950044631958,
+            "bbox": [
+              496.8652038574219,
+              95.55326843261719,
+              534.714111328125,
+              128.93536376953125
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.7162036895751953,
+            "bbox": [
+              0.0,
+              257.74212646484375,
+              88.70189666748047,
+              352.18829345703125
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.7055330872535706,
+            "bbox": [
+              119.14361572265625,
+              179.94305419921875,
+              210.91021728515625,
+              248.13409423828125
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.6297705769538879,
+            "bbox": [
+              717.4392700195312,
+              106.82440185546875,
+              776.7828979492188,
+              154.2794952392578
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.5989744067192078,
+            "bbox": [
+              913.3271484375,
+              67.82211303710938,
+              953.32470703125,
+              92.53162384033203
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.5941394567489624,
+            "bbox": [
+              561.4185791015625,
+              91.8925552368164,
+              597.1585693359375,
+              122.74825286865234
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.529564619064331,
+            "bbox": [
+              572.4814453125,
+              73.73120880126953,
+              604.656005859375,
+              101.78617858886719
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.5273932814598083,
+            "bbox": [
+              180.77682495117188,
+              159.42324829101562,
+              245.62513732910156,
+              211.17160034179688
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.49703529477119446,
+            "bbox": [
+              683.2072143554688,
+              72.56196594238281,
+              713.9758911132812,
+              97.2436294555664
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.49416831135749817,
+            "bbox": [
+              216.7209930419922,
+              141.49960327148438,
+              278.3398132324219,
+              188.34532165527344
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.46684348583221436,
+            "bbox": [
+              253.07203674316406,
+              123.0413818359375,
+              308.7023010253906,
+              167.6578369140625
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.45854854583740234,
+            "bbox": [
+              931.522216796875,
+              90.3504638671875,
+              959.6195678710938,
+              119.10054016113281
+            ]
+          },
+          {
+            "coco_class": 3,
+            "class": "motorcycle",
+            "confidence": 0.36692240834236145,
+            "bbox": [
+              80.87244415283203,
+              302.838623046875,
+              113.77983856201172,
+              355.58343505859375
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.3587862551212311,
+            "bbox": [
+              588.3378295898438,
+              62.441871643066406,
+              616.7318725585938,
+              84.7844467163086
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.35816845297813416,
+            "bbox": [
+              520.081787109375,
+              39.28246307373047,
+              535.9024658203125,
+              56.27119445800781
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.3424740135669708,
+            "bbox": [
+              547.7228393554688,
+              56.79349136352539,
+              573.7359619140625,
+              80.8060531616211
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.33631783723831177,
+            "bbox": [
+              287.3041076660156,
+              110.30463409423828,
+              333.3203430175781,
+              147.30177307128906
+            ]
+          },
+          {
+            "coco_class": 3,
+            "class": "motorcycle",
+            "confidence": 0.2907809913158417,
+            "bbox": [
+              0.0,
+              215.5818328857422,
+              24.32238006591797,
+              245.5254364013672
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.22527295351028442,
+            "bbox": [
+              565.0098876953125,
+              84.5252914428711,
+              602.114013671875,
+              117.98648834228516
+            ]
+          },
+          {
+            "coco_class": 3,
+            "class": "motorcycle",
+            "confidence": 0.21996159851551056,
+            "bbox": [
+              94.41309356689453,
+              244.4288330078125,
+              147.97743225097656,
+              275.18414306640625
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.19252511858940125,
+            "bbox": [
+              305.287841796875,
+              71.28009033203125,
+              339.8787536621094,
+              99.37154388427734
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.16720212996006012,
+            "bbox": [
+              652.180908203125,
+              36.40378189086914,
+              669.8732299804688,
+              55.94526672363281
+            ]
+          },
+          {
+            "coco_class": 3,
+            "class": "motorcycle",
+            "confidence": 0.15462204813957214,
+            "bbox": [
+              77.41224670410156,
+              295.4782409667969,
+              123.81964874267578,
+              355.2278137207031
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.15051019191741943,
+            "bbox": [
+              848.1368408203125,
+              66.80510711669922,
+              895.11767578125,
+              95.57647705078125
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.14868874847888947,
+            "bbox": [
+              540.4171142578125,
+              23.932310104370117,
+              567.4777221679688,
+              44.889827728271484
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.1256466507911682,
+            "bbox": [
+              576.2109375,
+              37.31391906738281,
+              595.1057739257812,
+              57.360260009765625
+            ]
+          },
+          {
+            "coco_class": 3,
+            "class": "motorcycle",
+            "confidence": 0.11985328048467636,
+            "bbox": [
+              79.09248352050781,
+              275.7886962890625,
+              137.9697265625,
+              353.6553039550781
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.11696682125329971,
+            "bbox": [
+              548.0282592773438,
+              44.50814437866211,
+              570.9580688476562,
+              58.25412368774414
+            ]
+          },
+          {
+            "coco_class": 3,
+            "class": "motorcycle",
+            "confidence": 0.10379199683666229,
+            "bbox": [
+              67.61380004882812,
+              276.4246520996094,
+              137.96653747558594,
+              337.18170166015625
+            ]
+          }
+        ],
+        "region_of_interest": [
+          40,
+          260,
+          165,
+          390
+        ]
+      },
+      {
+        "clip_frame": 48,
+        "source_frame": 48,
+        "boxes": [
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.8956736326217651,
+            "bbox": [
+              579.7154541015625,
+              238.2052459716797,
+              669.1264038085938,
+              332.3468017578125
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.8443527221679688,
+            "bbox": [
+              543.7322387695312,
+              137.88565063476562,
+              601.3386840820312,
+              190.35586547851562
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.831272304058075,
+            "bbox": [
+              834.6196899414062,
+              158.81900024414062,
+              915.3521728515625,
+              213.19839477539062
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.7683302164077759,
+            "bbox": [
+              496.66497802734375,
+              98.13977813720703,
+              535.3352661132812,
+              134.2745361328125
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.740240216255188,
+            "bbox": [
+              119.80929565429688,
+              179.7421112060547,
+              211.13279724121094,
+              248.7075958251953
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.6883723139762878,
+            "bbox": [
+              713.0429077148438,
+              102.99108123779297,
+              768.7181396484375,
+              150.10777282714844
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.6534807085990906,
+            "bbox": [
+              0.12464332580566406,
+              255.11805725097656,
+              89.59549713134766,
+              352.91302490234375
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.6006479859352112,
+            "bbox": [
+              562.6680908203125,
+              93.97860717773438,
+              598.64404296875,
+              127.28125762939453
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.5836426019668579,
+            "bbox": [
+              217.4246063232422,
+              140.9474639892578,
+              278.53814697265625,
+              187.89524841308594
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.5380986928939819,
+            "bbox": [
+              574.7842407226562,
+              75.40109252929688,
+              607.6075439453125,
+              104.0185546875
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.534361720085144,
+            "bbox": [
+              913.5274658203125,
+              68.14083099365234,
+              952.748291015625,
+              92.66222381591797
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.48596036434173584,
+            "bbox": [
+              181.75167846679688,
+              160.4268035888672,
+              246.28578186035156,
+              211.65806579589844
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.4490724205970764,
+            "bbox": [
+              254.1625213623047,
+              122.94625854492188,
+              309.50347900390625,
+              168.13412475585938
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.4399329423904419,
+            "bbox": [
+              931.773193359375,
+              90.72290802001953,
+              959.5929565429688,
+              119.72138977050781
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.4000723361968994,
+            "bbox": [
+              287.29718017578125,
+              109.73316192626953,
+              333.8197937011719,
+              147.9878692626953
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.3808925449848175,
+            "bbox": [
+              591.106201171875,
+              64.31120300292969,
+              619.0241088867188,
+              86.867919921875
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.37037393450737,
+            "bbox": [
+              548.55419921875,
+              60.891197204589844,
+              572.8841552734375,
+              82.03152465820312
+            ]
+          },
+          {
+            "coco_class": 3,
+            "class": "motorcycle",
+            "confidence": 0.36686214804649353,
+            "bbox": [
+              76.49254608154297,
+              279.2409973144531,
+              134.1475830078125,
+              357.8615417480469
+            ]
+          },
+          {
+            "coco_class": 1,
+            "class": "bicycle",
+            "confidence": 0.3546982407569885,
+            "bbox": [
+              93.28580474853516,
+              241.26686096191406,
+              148.05653381347656,
+              274.11419677734375
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.35168716311454773,
+            "bbox": [
+              681.40966796875,
+              71.6233901977539,
+              711.8295288085938,
+              95.59400939941406
+            ]
+          },
+          {
+            "coco_class": 3,
+            "class": "motorcycle",
+            "confidence": 0.2623666822910309,
+            "bbox": [
+              0.0,
+              209.44921875,
+              25.17568016052246,
+              245.55661010742188
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.26110178232192993,
+            "bbox": [
+              549.9527587890625,
+              46.93984603881836,
+              572.8890991210938,
+              68.92560577392578
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.2350085824728012,
+            "bbox": [
+              577.7625732421875,
+              39.03718185424805,
+              597.529541015625,
+              58.31056594848633
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.22072523832321167,
+            "bbox": [
+              306.1497497558594,
+              71.49694061279297,
+              342.0311279296875,
+              98.7161865234375
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.21187269687652588,
+            "bbox": [
+              520.33251953125,
+              39.65856170654297,
+              536.91015625,
+              57.57872772216797
+            ]
+          },
+          {
+            "coco_class": 7,
+            "class": "truck",
+            "confidence": 0.20435385406017303,
+            "bbox": [
+              839.194580078125,
+              64.09200286865234,
+              895.1902465820312,
+              97.80359649658203
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.18212687969207764,
+            "bbox": [
+              541.6970825195312,
+              24.526044845581055,
+              568.0877075195312,
+              47.594139099121094
+            ]
+          },
+          {
+            "coco_class": 3,
+            "class": "motorcycle",
+            "confidence": 0.17592057585716248,
+            "bbox": [
+              79.44428253173828,
+              298.713134765625,
+              133.1766357421875,
+              353.5690612792969
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.14558877050876617,
+            "bbox": [
+              548.2025756835938,
+              44.97747802734375,
+              571.30078125,
+              59.307701110839844
+            ]
+          },
+          {
+            "coco_class": 2,
+            "class": "car",
+            "confidence": 0.10227672755718231,
+            "bbox": [
+              551.1885375976562,
+              45.251380920410156,
+              575.3545532226562,
+              65.19758605957031
+            ]
+          }
+        ],
+        "region_of_interest": [
+          40,
+          260,
+          165,
+          390
+        ]
+      }
+    ]
+  },
+  "tests": {
+    "passed": 438,
+    "skipped": 1,
+    "deselected": 1,
+    "seconds": 35.49,
+    "coverage_percent": 91.47640791476408
+  },
+  "remaining": [
+    "targeted physical event review",
+    "majority vote and multi-ID regression/fix",
+    "separate final holdout selection",
+    "complete independent five-class acceptance references",
+    "product end-to-end delivery check"
+  ]
+}

@@ -4,14 +4,15 @@ Güncelleme: 2026-12-08. Bir sonraki ajan için kısa, olgusal durum. Kurallar: 
 
 
 
-## Teslim planı — 2026-12-08
-- **Kesin teslim:10 Aralık2026 09.15 Türkiye saati.** Güncel plan: kök PLAN.md. Eski docs/PLAN.md tarihsel bağlamdır.
-- 9Aralık16.00 aday model/kod dondurma;21.00 teslim paketi hazır. 10Aralık08.15 son kontrol;09.15 teslim.
-- Önce mevcut n/s modellerini8 temsilî klipte (bütçe daralırsa6) karşılaştır; tespit/sınıf/takip/sayım hatalarını ayır. Geniş manuel etiketlemeyi sürdürmeden hedefli insan kontrolü yap. Önceki etiketler korunur.
-- Beş sınıflı kabul eşikleri ve veri desteği koşulları düşürülmedi. Veri eksikse INCOMPLETE; çalışan demo genel bağımsız doğruluk kanıtı değildir.
-- Fine-tuning/GPU kurulumu teslim önkoşulu değil. Eğitim ancak eksiksiz etiket/veri/ortam ve son kontrol süresi birlikte varsa düşünülür.
-- Bu görev plan/belge güncellemesidir; gerçek model koşusu/eğitim başlatılmadı. Yazılım testleri tekrar çalıştırılmadı;429test/%91,48 önceki7Aralık kaydıdır.
-- Sıradaki uygulama: PLAN.md Görev1 envanteri ve iki klipte gerçek model/süre ölçümü.
+## Teslim planı ve ilk gerçek ölçüm — 2026-12-08
+- Kesin teslim 10 Aralık 2026 09.15 TR. Kök PLAN.md geçerli; aday dondurma 9 Aralık16.00, paket21.00.
+- Başlangıç karşılaştırması tamam: 8 geliştirme klibi/5 sahne grubu,16 gerçek n/s koşusu,5.858 kaynak/11.716 model karesi.640,0.25; mevcut ByteTrack/sayaç/oylama.16/16 DIAGNOSTIC; beş sınıf kabul INCOMPLETE. Ürün kodu/model varsayılanı değişmedi; eğitim/GPU kurulumu yok.
+- Kanıt: docs/reports/2026-12-08-deadline-baseline.md ve .json. Deney: %LOCALAPPDATA%/visionflow/experiments/deadline-20261208/baseline-0f0d445e. Seçimler/hashler,iz/geçişler,zamanlar,24kare piksel/ofset denetimi ve24 insan onaysız aday/HTML hazır. Aday sayısı bağımsız fiziksel araç sayısı değildir. Eski JSON yedeği korundu; tarayıcı ilerlemesi okunmadı.
+- Bulgular: MVI40962 nano track13 kare99/source599: anlık bus→son car; iz oyları car50/bus22/truck1. Small aynı otobüsü bus tutuyor. MVI20011 small28/64 kare45/48 aynı bölgeyi0.12sn arayla sayıyor; takipsiz predict de üst üste kutular üretiyor. Fiziksel kimlik/alt tür insan onaysız. XML'deki etiketsiz iki tekerliler otomatik FP sayılmadı.
+- eval/deadline_baseline.py: kaynak ofseti, aynı ayarlar/hash önbelleği, tek klip hata satırı, tam ardışık kare şartı, veri üstüne yazma koruması, ayrı pipeline/worker süreleri. İlk4 inceleme bulgusu regresyonla düzeltildi; ikinci bağımsız inceleme yok.
+- Son doğrulama438passed,1skipped,1deselected;35.49sn;kapsam%91.4764;Ruff/3JS/diff temiz. İlk32 test hatasının UTF8/Unicode geçici yol nedenleri yalnız test JSON okuma/JPEG yazımında düzeltildi; aynı Türkçe yolda43hedef ve438tam test geçti.
+- Eksikler: iki ayrı nihai holdout, doğrulanmış fiziksel olaylar, beş sınıflı bağımsız referans, ürün uçtan uca teslim kontrolü. İlk hazırlık ile koşu çakıştı; hızlar gözlemsel, tek kontrollü uçtan uca duvar ölçümü açık.
+- Sonraki: önce iki somut oylama/çoklu kimlik sorununu hedefli incele; kanıtlanan hata için regresyon ve tek etkili düzeltme. Small'a kör geçiş/fine-tuning/geniş etiketleme yok.16koşu yeni grafik için tekrar çalıştırılmaz; aynı kanıt kullanılır.
 
 ## Beş sınıflı sayım — 2026-12-07
 - Kullanıcı bisikleti de SAYMAYI açıkça onayladı. Güncel sınıflar car,bus,truck,motorcycle,bicycle. Canonical YOLO eğitim0/1/2/3/4; COCO eşlemesi2/5/7/3/1. AGENTS.md, CLAUDE.md, gereksinimler, README, etiketleme ve protokol güncellendi. Eski dört sınıflı tasarımlar tarihsel.

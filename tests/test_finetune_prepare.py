@@ -18,7 +18,9 @@ def source_sequence(root, seq, raw, split="train"):
     )
     images = root / f"DETRAC-Images/DETRAC-Images/{seq}"
     images.mkdir(parents=True, exist_ok=True)
-    cv2.imwrite(str(images / "img00001.jpg"), np.full((48, 64, 3), int(seq[-1]) * 30, np.uint8))
+    ok, image = cv2.imencode(".jpg", np.full((48, 64, 3), int(seq[-1]) * 30, np.uint8))
+    assert ok
+    (images / "img00001.jpg").write_bytes(image.tobytes())
 
 
 def test_prepare_only_train_sources_no_silent_mapping_and_draft_not_ready(tmp_path):
@@ -42,7 +44,7 @@ def test_prepare_only_train_sources_no_silent_mapping_and_draft_not_ready(tmp_pa
     )
     target = tmp_path / "batch"
     path = prepare_batch(root, groups, set(), target)
-    manifest = json.loads(path.read_text())
+    manifest = json.loads(path.read_text(encoding="utf-8"))
     assert len(manifest["frames"]) == 2
     assert {f["sequence_id"] for f in manifest["frames"]} == {"MVI_10001", "MVI_10002"}
     assert all(not f["reviewed"] and not f["complete"] for f in manifest["frames"])
@@ -51,7 +53,7 @@ def test_prepare_only_train_sources_no_silent_mapping_and_draft_not_ready(tmp_pa
     assert (target / "annotate.html").exists() and (target / "manifest.js").exists()
     for f in manifest["frames"]:
         assert hashlib.sha256((target / f["image"]).read_bytes()).hexdigest() == f["sha256"]
-    assert not json.loads((target / "readiness.json").read_text())["ready"]
+    assert not json.loads((target / "readiness.json").read_text(encoding="utf-8"))["ready"]
 
 
 def test_control_sequences_cannot_enter_training(tmp_path):
